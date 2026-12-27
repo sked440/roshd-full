@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة رُشد | أساسيات الإدارة والأعمال (النسخة الكاملة)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            latin: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { color-scheme: light; }
+    .dark { color-scheme: dark; }
+    body {
+      font-family: "IBM Plex Sans Arabic", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F5F5F7;
+      color: #1D1D1F;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .dark body {
+      background-color: #000000;
+      color: #F5F5F7;
+    }
+    .num { font-family: Inter, "IBM Plex Sans Arabic", sans-serif; font-variant-numeric: tabular-nums; }
+    .glass {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+    .dark .glass {
+      background: rgba(24, 24, 27, 0.82);
+    }
+    .apple-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.03);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .dark .apple-card {
+      background: #1C1C1E;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+    .apple-card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.07);
+    }
+    .dark .apple-card-hover:hover {
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .hero-glow {
+      background: radial-gradient(ellipse 75% 55% at 50% -8%, rgba(0, 113, 227, 0.13), transparent 72%);
+    }
+    .dark .hero-glow {
+      background: radial-gradient(ellipse 75% 55% at 50% -8%, rgba(41, 151, 255, 0.20), transparent 72%);
+    }
+    .mindmap-node { cursor: pointer; transition: all 0.2s ease; }
+    .mindmap-node:hover { filter: brightness(1.06); }
+    .nav-active {
+      background: #1D1D1F;
+      color: #FFFFFF !important;
+    }
+    .dark .nav-active {
+      background: #F5F5F7;
+      color: #1D1D1F !important;
+    }
+    .subtab-active {
+      background: #0071E3;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.26s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#0071E3] selection:text-white">
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-2 px-5 py-3 rounded-full bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] text-sm font-medium shadow-2xl">
+    <span id="toastMsg">تم</span>
+  </div>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="sticky top-0 z-40 glass border-b border-black/[0.06] dark:border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand (Clicking returns to Home) -->
+      <button onclick="setView('home')" class="flex items-center gap-3 min-w-0 text-right group">
+        <svg viewBox="0 0 100 100" class="w-9 h-9 shrink-0 rounded-[10px] shadow-sm ring-1 ring-black/10 dark:ring-white/15" aria-label="شعار منصة رُشد">
+  <rect width="100" height="100" rx="26" fill="#141416"/>
+  <path d="M36 45 L48 33 L60 45" fill="none" stroke="#8E8E93" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31 62 C47 60, 57 49, 63 31" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round"/>
+  <line x1="31" y1="73" x2="67" y2="73" stroke="#78787D" stroke-width="6" stroke-linecap="round"/>
+</svg>
+        <div class="leading-tight truncate">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-base sm:text-lg tracking-tight group-hover:text-[#0071E3] transition">منصة رُشد</span>
+          </div>
+          <p class="text-[11px] text-[#6E6E73] dark:text-[#A1A1A6] truncate">أساسيات الإدارة والأعمال</p>
+        </div>
+      </button>
+
+      <!-- Desktop Single-Line Navigation (Home is its own dedicated tab!) -->
+      <nav class="hidden lg:flex items-center gap-1 bg-black/[0.04] dark:bg-white/[0.07] p-1 rounded-full">
+        <button data-nav="home" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#6E6E73] dark:text-[#A1A1A6] transition">الرئيسية</button>
+        <button data-nav="chapters" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#6E6E73] dark:text-[#A1A1A6] transition">الفصول التسعة</button>
+        <button data-nav="essays" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#6E6E73] dark:text-[#A1A1A6] transition">محاكي المقالي</button>
+        <button data-nav="bank" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#6E6E73] dark:text-[#A1A1A6] transition">بنك الأسئلة</button>
+        <button data-nav="traps" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#6E6E73] dark:text-[#A1A1A6] transition">رادار الفخاخ</button>
+        <button data-nav="mock" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#6E6E73] dark:text-[#A1A1A6] transition">الفاينل التجريبي</button>
+        <button data-nav="rescue" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#6E6E73] dark:text-[#A1A1A6] transition">خطة الإنقاذ</button>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2">
+        <button id="pomoHeaderBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-black/[0.05] dark:bg-white/[0.09] hover:bg-black/[0.09] dark:hover:bg-white/[0.14] transition" title="مؤقت بومودورو للتركيز">
+          <span class="w-2 h-2 rounded-full bg-neutral-400" id="pomoDot"></span>
+          <span class="num" id="pomoHeaderDisplay">25:00</span>
+        </button>
+
+        <button id="themeToggleBtn" class="w-9 h-9 rounded-full flex items-center justify-center bg-black/[0.05] dark:bg-white/[0.09] hover:bg-black/[0.09] dark:hover:bg-white/[0.14] transition" aria-label="تبديل المظهر">
+          <span id="themeIcon" class="text-sm">🌙</span>
+        </button>
+
+        <button onclick="openCharterModal()" class="px-3.5 py-2 rounded-full bg-red-600/10 text-red-700 dark:text-red-400 border border-red-600/20 text-xs font-bold hover:bg-red-600/15 transition">ميثاق الأمانة</button>
+      </div>
+    </div>
+
+    <!-- Mobile Horizontal Nav -->
+    <div class="lg:hidden border-t border-black/[0.05] dark:border-white/[0.06] px-4 py-2 overflow-x-auto no-scrollbar flex items-center gap-1.5">
+      <button data-nav="home" class="nav-link shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#6E6E73] dark:text-[#A1A1A6] transition">الرئيسية</button>
+      <button data-nav="chapters" class="nav-link shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#6E6E73] dark:text-[#A1A1A6] transition">الفصول</button>
+      <button data-nav="essays" class="nav-link shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#6E6E73] dark:text-[#A1A1A6] transition">محاكي المقالي</button>
+      <button data-nav="bank" class="nav-link shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#6E6E73] dark:text-[#A1A1A6] transition">بنك الأسئلة</button>
+      <button data-nav="traps" class="nav-link shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#6E6E73] dark:text-[#A1A1A6] transition">رادار الفخاخ</button>
+      <button data-nav="mock" class="nav-link shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#6E6E73] dark:text-[#A1A1A6] transition">الفاينل التجريبي</button>
+      <button data-nav="rescue" class="nav-link shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#6E6E73] dark:text-[#A1A1A6] transition">خطة الإنقاذ</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 w-full">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 0: DEDICATED STANDALONE HOME / LANDING PAGE          -->
+    <!-- ========================================================= -->
+    <section id="view-home" class="app-view animate-fade-up">
+      <!-- Hero Block -->
+      <div class="hero-glow pt-12 pb-12 sm:pt-16 sm:pb-16 px-4 sm:px-6 border-b border-black/[0.05] dark:border-white/[0.07]">
+        <div class="max-w-6xl mx-auto">
+          <div class="max-w-3xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#1C1C1E] border border-black/[0.07] dark:border-white/[0.1] shadow-sm text-xs font-semibold text-[#0071E3] dark:text-[#2997FF] mb-6">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0071E3] dark:bg-[#2997FF]"></span>
+              <span>ROSHD ACADEMIC • مقرر أساسيات الإدارة والأعمال • دفعة الاختبار النهائي</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-tight leading-[1.2] text-[#1D1D1F] dark:text-white mb-5">
+              إتقان <span class="text-[#0071E3] dark:text-[#2997FF]">أساسيات الإدارة والأعمال</span>
+              <br class="hidden sm:block" /> بمنهجية أكاديمية وتصميم عالمي.
+            </h1>
+
+            <p class="text-sm sm:text-lg text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed max-w-2xl mx-auto mb-8">
+              منظومة مذاكرة جامعية متكاملة تجمع الفصول التسعة الكاملة بخرائط ذهنية تفاعلية، محاكي للأسئلة المقالية بالكلمات المفتاحية، بنك 104 أسئلة، رادار فخاخ الكتاب، وفاينل تجريبي.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3.5 mb-12">
+              <button id="heroStartBtn" class="px-7 py-3.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-bold shadow-lg shadow-[#0071E3]/25 transition">
+                ابدأ المذاكرة من الفصل الأول
+              </button>
+              <button onclick="setView('mock')" class="px-7 py-3.5 rounded-full bg-white dark:bg-[#1C1C1E] border border-black/10 dark:border-white/15 text-sm font-bold hover:bg-black/[0.03] dark:hover:bg-white/[0.06] transition">دخول الفاينل التجريبي</button>
+            </div>
+          </div>
+
+          <!-- 3-Card Live Executive Command Strip -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            <!-- 1. Exam Countdown -->
+            <div class="apple-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-9 h-9 rounded-2xl bg-[#0071E3]/10 text-[#0071E3] dark:text-[#2997FF] flex items-center justify-center text-sm font-bold">⏱</span>
+                  <div>
+                    <h2 class="text-xs font-bold">العد التنازلي للاختبار النهائي</h2>
+                    <p id="examDateLabel" class="text-[11px] text-[#6E6E73] dark:text-[#A1A1A6]">الخميس 31 ديسمبر 2026 • 1:00 م</p>
+                  </div>
+                </div>
+                <button id="editExamDateBtn" class="text-[11px] font-bold text-[#0071E3] dark:text-[#2997FF] hover:underline shrink-0">تعديل</button>
+              </div>
+              <div class="grid grid-cols-4 gap-2 text-center" dir="ltr">
+                <div class="rounded-2xl bg-[#F5F5F7] dark:bg-[#2C2C2E] py-2.5 px-1">
+                  <div id="cdDays" class="num text-xl sm:text-2xl font-bold">--</div>
+                  <div class="text-[10px] text-[#6E6E73] dark:text-[#A1A1A6]">يوم</div>
+                </div>
+                <div class="rounded-2xl bg-[#F5F5F7] dark:bg-[#2C2C2E] py-2.5 px-1">
+                  <div id="cdHours" class="num text-xl sm:text-2xl font-bold">--</div>
+                  <div class="text-[10px] text-[#6E6E73] dark:text-[#A1A1A6]">ساعة</div>
+                </div>
+                <div class="rounded-2xl bg-[#F5F5F7] dark:bg-[#2C2C2E] py-2.5 px-1">
+                  <div id="cdMins" class="num text-xl sm:text-2xl font-bold">--</div>
+                  <div class="text-[10px] text-[#6E6E73] dark:text-[#A1A1A6]">دقيقة</div>
+                </div>
+                <div class="rounded-2xl bg-[#F5F5F7] dark:bg-[#2C2C2E] py-2.5 px-1">
+                  <div id="cdSecs" class="num text-xl sm:text-2xl font-bold text-[#0071E3] dark:text-[#2997FF]">--</div>
+                  <div class="text-[10px] text-[#6E6E73] dark:text-[#A1A1A6]">ثانية</div>
+                </div>
+              </div>
+              <div id="examDateEditor" class="hidden mt-3 pt-3 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center gap-2">
+                <input id="examDateInput" type="datetime-local" class="flex-1 text-xs rounded-xl px-3 py-2 bg-[#F5F5F7] dark:bg-[#2C2C2E] border border-black/10 dark:border-white/10 num" />
+                <button id="saveExamDateBtn" class="px-3.5 py-2 rounded-xl bg-[#0071E3] text-white text-xs font-bold">حفظ</button>
+              </div>
+            </div>
+
+            <!-- 2. Readiness Gauge -->
+            <div class="apple-card rounded-3xl p-5 sm:p-6 flex items-center justify-between gap-4">
+              <div class="space-y-2">
+                <h2 class="text-xs font-bold">مؤشر الجاهزية للاختبار</h2>
+                <p class="text-[11px] text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">يتحدث تلقائياً مع تقدمك في الفصول وبنك الأسئلة والمقالي.</p>
+                <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+                  <span class="px-2.5 py-1 rounded-full bg-[#F5F5F7] dark:bg-[#2C2C2E] font-semibold">الفصول: <strong id="statChapters" class="num">0/9</strong></span>
+                  <span class="px-2.5 py-1 rounded-full bg-[#F5F5F7] dark:bg-[#2C2C2E] font-semibold">الأسئلة: <strong id="statQuiz" class="num">0</strong></span>
+                  <span class="px-2.5 py-1 rounded-full bg-[#F5F5F7] dark:bg-[#2C2C2E] font-semibold">المقالي: <strong id="statEssays" class="num">0</strong></span>
+                </div>
+              </div>
+              <div class="relative w-20 h-20 shrink-0">
+                <svg viewBox="0 0 80 80" class="w-20 h-20 -rotate-90">
+                  <circle cx="40" cy="40" r="33" fill="none" stroke="currentColor" class="text-black/[0.07] dark:text-white/[0.1]" stroke-width="7"></circle>
+                  <circle id="readinessArc" cx="40" cy="40" r="33" fill="none" stroke="#0071E3" stroke-width="7" stroke-linecap="round" stroke-dasharray="207.35" stroke-dashoffset="207.35" class="transition-all duration-500"></circle>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span id="readinessPct" class="num text-base font-bold">0%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Smart Pomodoro -->
+            <div class="apple-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <h2 class="text-xs font-bold">تقنية بومودورو للتركيز العميق</h2>
+                  <p class="text-[11px] text-[#6E6E73] dark:text-[#A1A1A6]">جلسات منجزة: <strong id="pomoSessions" class="num text-[#1D1D1F] dark:text-white">0</strong> • <span id="pomoModeLabel">جلسة تركيز</span></p>
+                </div>
+                <div class="flex items-center gap-1 bg-[#F5F5F7] dark:bg-[#2C2C2E] p-0.5 rounded-full text-[11px]">
+                  <button data-pomo-preset="25" class="pomo-preset px-2.5 py-1 rounded-full font-semibold bg-white dark:bg-[#1C1C1E] shadow-sm">25/5</button>
+                  <button data-pomo-preset="50" class="pomo-preset px-2.5 py-1 rounded-full font-semibold text-[#6E6E73] dark:text-[#A1A1A6]">50/10</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <div id="pomoMainDisplay" class="num text-3xl font-bold tracking-tight">25:00</div>
+                <div class="flex items-center gap-2">
+                  <button id="pomoToggleBtn" class="px-4 py-2 rounded-full bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] text-xs font-bold hover:opacity-90 transition">ابدأ</button>
+                  <button id="pomoResetBtn" class="px-3 py-2 rounded-full bg-[#F5F5F7] dark:bg-[#2C2C2E] text-xs font-semibold hover:opacity-80 transition">إعادة</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Home Section 2: Platform Modules Bento Grid -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-14">
+        <div class="space-y-6">
+          <div class="text-center max-w-2xl mx-auto space-y-2">
+            <span class="text-xs font-bold text-[#0071E3] dark:text-[#2997FF]">أقسام المنصة المتكاملة</span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">كل ما تحتاجه لتفوّقك في مكان واحد منظّم</h2>
+            <p class="text-sm text-[#6E6E73] dark:text-[#A1A1A6]">اختر أي قسم أدناه للانتقال مباشرة إلى مساحة عمل مستقلة وخالية من التشتيت.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <button onclick="setView('chapters')" class="text-right apple-card apple-card-hover rounded-3xl p-6 space-y-3 group">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-[#0071E3]/10 text-[#0071E3] dark:text-[#2997FF] flex items-center justify-center text-xl">📚</span>
+                <span class="text-xs font-bold text-[#6E6E73] dark:text-[#A1A1A6] group-hover:text-[#0071E3] transition">دخول القسم ←</span>
+              </div>
+              <h3 class="text-lg font-bold">الفصول التسعة وخرائطها التفاعلية</h3>
+              <p class="text-xs sm:text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">شرح جامعي عميق ومنظّم لـ 214 صفحة مع خريطة ذهنية تفاعلية وجداول مقارنة لكل فصل.</p>
+            </button>
+
+            <button onclick="setView('essays')" class="text-right apple-card apple-card-hover rounded-3xl p-6 space-y-3 group">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl">✍️</span>
+                <span class="text-xs font-bold text-[#6E6E73] dark:text-[#A1A1A6] group-hover:text-[#0071E3] transition">دخول القسم ←</span>
+              </div>
+              <h3 class="text-lg font-bold">محاكي الأسئلة المقالية</h3>
+              <p class="text-xs sm:text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">تدرّب على كتابة إجابتك ثم اكشف الإجابة النموذجية والكلمات المفتاحية التي تضمن الدرجة الكاملة.</p>
+            </button>
+
+            <button onclick="setView('bank')" class="text-right apple-card apple-card-hover rounded-3xl p-6 space-y-3 group">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl">🎯</span>
+                <span class="text-xs font-bold text-[#6E6E73] dark:text-[#A1A1A6] group-hover:text-[#0071E3] transition">دخول القسم ←</span>
+              </div>
+              <h3 class="text-lg font-bold">بنك الأسئلة الشامل (104 سؤال)</h3>
+              <p class="text-xs sm:text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">صح وخطأ + اختيار من متعدد مصنفة حسب الفصول مع تصحيح فوري وتعليل أكاديمي لكل سؤال.</p>
+            </button>
+
+            <button onclick="setView('traps')" class="text-right apple-card apple-card-hover rounded-3xl p-6 space-y-3 group">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl">⚡</span>
+                <span class="text-xs font-bold text-[#6E6E73] dark:text-[#A1A1A6] group-hover:text-[#0071E3] transition">دخول القسم ←</span>
+              </div>
+              <h3 class="text-lg font-bold">رادار الفخاخ وأخطاء الكتاب</h3>
+              <p class="text-xs sm:text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">12 مقارنة قاتلة وتنبيهات دقيقة على الأخطاء المطبعية المكتشفة في صفحات الكتاب.</p>
+            </button>
+
+            <button onclick="setView('mock')" class="text-right apple-card apple-card-hover rounded-3xl p-6 space-y-3 group">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl">🎓</span>
+                <span class="text-xs font-bold text-[#6E6E73] dark:text-[#A1A1A6] group-hover:text-[#0071E3] transition">دخول القسم ←</span>
+              </div>
+              <h3 class="text-lg font-bold">الاختبار التجريبي المحاكي للفاينل</h3>
+              <p class="text-xs sm:text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">20 سؤالاً عشوائياً بمؤقت 30 دقيقة مع تقرير تشخيصي يكشف نقاط ضعفك في كل فصل.</p>
+            </button>
+
+            <button onclick="setView('rescue')" class="text-right apple-card apple-card-hover rounded-3xl p-6 space-y-3 group">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xl">🚀</span>
+                <span class="text-xs font-bold text-[#6E6E73] dark:text-[#A1A1A6] group-hover:text-[#0071E3] transition">دخول القسم ←</span>
+              </div>
+              <h3 class="text-lg font-bold">خطة الإنقاذ (15 دقيقة)</h3>
+              <p class="text-xs sm:text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">ملخص تكتيكي مضغوط للمراجعة السريعة ليلة الاختبار وقبل دخول القاعة بدقائق.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Home Section 3: Edition-Specific Highlight (Marketing/Pricing for Free, Honor Charter for Paid) -->
+        
+        <!-- Prominent Executive Honor Charter Block -->
+        <div class="rounded-3xl border-2 border-red-600/35 bg-gradient-to-l from-red-600/[0.07] via-white to-white dark:from-red-950/40 dark:via-[#1C1C1E] dark:to-[#1C1C1E] p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center text-xl font-bold shrink-0 shadow-lg shadow-red-600/25">⚖️</div>
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="text-base sm:text-lg font-bold text-red-700 dark:text-red-400">ميثاق الأمانة العلمية والترخيص الشخصي الحصري</h2>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-600 text-white">ملزم للمشترك</span>
+                </div>
+                <p class="text-xs sm:text-sm text-[#1D1D1F] dark:text-[#E5E5EA] leading-7 max-w-3xl">
+                  هذه النسخة الكاملة مرخّصة للاستخدام الأكاديمي الشخصي لمشترك واحد فقط. يُحظر شرعاً ونظاماً إعادة إرسال الملف أو تداوله أو نشره في القروبات أو مشاركته مع غير المشتركين؛ وحفظ الحقوق الفكرية أمانةٌ في الذمة أمام الله تعالى قبل كل شيء.
+                </p>
+              </div>
+            </div>
+            <button onclick="openCharterModal()" class="shrink-0 px-5 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition shadow-md">استعراض الميثاق كاملاً</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: DEDICATED CHAPTERS LMS WORKSPACE                  -->
+    <!-- ========================================================= -->
+    <section id="view-chapters" class="app-view hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 animate-fade-up">
+      <!-- Top Breadcrumb Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div class="flex items-center gap-2 text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+          <button onclick="setView('home')" class="hover:text-[#0071E3] font-semibold">الرئيسية</button>
+          <span>/</span>
+          <span class="font-bold text-[#1D1D1F] dark:text-white">المسار الأكاديمي (الفصول التسعة)</span>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-white dark:bg-[#1C1C1E] border border-black/[0.07] dark:border-white/[0.1] text-xs font-semibold">3 أبواب • 9 فصول • 214 صفحة</span>
+      </div>
+
+      <!-- Mobile Horizontal Chapter Selector -->
+      <div id="chapterMobileBar" class="lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-2"></div>
+
+      <!-- Two-Column LMS Layout (Desktop Sidebar + Spacious Reader) -->
+      <div class="grid grid-cols-1 lg:grid-cols-[290px_1fr] gap-6 items-start">
+        <!-- Desktop Sticky Chapter Sidebar -->
+        <aside class="hidden lg:block sticky top-20 apple-card rounded-3xl p-4 space-y-2 max-h-[calc(100vh-6.5rem)] overflow-y-auto no-scrollbar">
+          <div class="px-2 pb-2 border-b border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between">
+            <span class="text-xs font-bold">فهرس الفصول</span>
+            <span class="text-[11px] text-[#6E6E73] dark:text-[#A1A1A6]">9 فصول</span>
+          </div>
+          <div id="chapterSidebar" class="space-y-1.5"></div>
+        </aside>
+
+        <!-- Clean Spacious Chapter Reader -->
+        <div id="chapterReader" class="apple-card rounded-3xl p-5 sm:p-8 space-y-6 min-w-0"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: ESSAY SIMULATOR                                   -->
+    <!-- ========================================================= -->
+    <section id="view-essays" class="app-view hidden max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6 animate-fade-up">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-black/[0.06] dark:border-white/[0.08]">
+        <div>
+          <button onclick="setView('home')" class="text-xs font-semibold text-[#0071E3] dark:text-[#2997FF] hover:underline mb-2 inline-block">→ العودة للرئيسية</button>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">محاكي الأسئلة المقالية للفاينل</h2>
+          <p class="text-sm text-[#6E6E73] dark:text-[#A1A1A6] mt-1">تدرّب على الصياغة النموذجية واكشف الكلمات المفتاحية التي يبحث عنها المصحح.</p>
+        </div>
+        <select id="essayChapterFilter" class="text-xs font-semibold px-4 py-2.5 rounded-full bg-white dark:bg-[#1C1C1E] border border-black/10 dark:border-white/15">
+          <option value="all">جميع الفصول</option>
+        </select>
+      </div>
+      <div id="essayContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: QUESTION BANK                                     -->
+    <!-- ========================================================= -->
+    <section id="view-bank" class="app-view hidden max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6 animate-fade-up">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-black/[0.06] dark:border-white/[0.08]">
+        <div>
+          <button onclick="setView('home')" class="text-xs font-semibold text-[#0071E3] dark:text-[#2997FF] hover:underline mb-2 inline-block">→ العودة للرئيسية</button>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">بنك الأسئلة الشامل (104 سؤال)</h2>
+          <p class="text-sm text-[#6E6E73] dark:text-[#A1A1A6] mt-1">صح وخطأ + اختيار من متعدد مع تصحيح فوري وتعليل أكاديمي دقيق لكل عبارة.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="bankChapterFilter" class="text-xs font-semibold px-3.5 py-2 rounded-full bg-white dark:bg-[#1C1C1E] border border-black/10 dark:border-white/15">
+            <option value="all">جميع الفصول (1–9)</option>
+          </select>
+          <select id="bankTypeFilter" class="text-xs font-semibold px-3.5 py-2 rounded-full bg-white dark:bg-[#1C1C1E] border border-black/10 dark:border-white/15">
+            <option value="all">الكل (صح وخطأ + اختيارات)</option>
+            <option value="tf">صح وخطأ فقط</option>
+            <option value="mcq">اختيار من متعدد فقط</option>
+          </select>
+          <button id="resetBankBtn" class="text-xs font-semibold px-3.5 py-2 rounded-full bg-black/[0.06] dark:bg-white/[0.1] hover:opacity-80 transition">تصفير الإجابات</button>
+        </div>
+      </div>
+
+      <div id="bankScoreBar" class="apple-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold"></div>
+      <div id="bankContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 4: EXAM TRAP RADAR                                   -->
+    <!-- ========================================================= -->
+    <section id="view-traps" class="app-view hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6 animate-fade-up">
+      <div class="pb-4 border-b border-black/[0.06] dark:border-white/[0.08]">
+        <button onclick="setView('home')" class="text-xs font-semibold text-[#0071E3] dark:text-[#2997FF] hover:underline mb-2 inline-block">→ العودة للرئيسية</button>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">رادار الفخاخ والفروقات القاتلة</h2>
+        <p class="text-sm text-[#6E6E73] dark:text-[#A1A1A6] mt-1">أخطر 12 فخاً اختبارياً ومقارنة دقيقة، بالإضافة إلى تنبيهات الأخطاء المطبعية المكتشفة في الكتاب.</p>
+      </div>
+      <div id="trapsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 5: TIMED MOCK FINAL EXAM                             -->
+    <!-- ========================================================= -->
+    <section id="view-mock" class="app-view hidden max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6 animate-fade-up">
+      <div class="pb-4 border-b border-black/[0.06] dark:border-white/[0.08]">
+        <button onclick="setView('home')" class="text-xs font-semibold text-[#0071E3] dark:text-[#2997FF] hover:underline mb-2 inline-block">→ العودة للرئيسية</button>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">الاختبار التجريبي المحاكي للفاينل</h2>
+        <p class="text-sm text-[#6E6E73] dark:text-[#A1A1A6] mt-1">20 سؤالاً متنوعاً بوقت محدد 30 دقيقة مع تحليل فوري لنقاط الضعف حسب كل فصل.</p>
+      </div>
+      <div id="mockContainer" class="apple-card rounded-3xl p-6 sm:p-8"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 6: 15-MIN RESCUE PLAN                                -->
+    <!-- ========================================================= -->
+    <section id="view-rescue" class="app-view hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6 animate-fade-up">
+      <div class="pb-4 border-b border-black/[0.06] dark:border-white/[0.08]">
+        <button onclick="setView('home')" class="text-xs font-semibold text-[#0071E3] dark:text-[#2997FF] hover:underline mb-2 inline-block">→ العودة للرئيسية</button>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">خطة الإنقاذ السريعة — 15 دقيقة قبل القاعة</h2>
+        <p class="text-sm text-[#6E6E73] dark:text-[#A1A1A6] mt-1">مراجعة مركزة لأهم القوانين والمقارنات والتواريخ والأسماء في الفصول التسعة بأكملها خلال ربع ساعة فقط.</p>
+      </div>
+      <div id="rescueContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="border-t border-black/[0.06] dark:border-white/[0.08] py-8 px-4 sm:px-6 text-center bg-white/50 dark:bg-[#111113]">
+    <div class="max-w-4xl mx-auto flex flex-col items-center gap-3">
+      <div class="flex items-center gap-2.5">
+        <svg viewBox="0 0 100 100" class="w-9 h-9 shrink-0 rounded-[10px] shadow-sm ring-1 ring-black/10 dark:ring-white/15" aria-label="شعار منصة رُشد">
+  <rect width="100" height="100" rx="26" fill="#141416"/>
+  <path d="M36 45 L48 33 L60 45" fill="none" stroke="#8E8E93" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31 62 C47 60, 57 49, 63 31" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round"/>
+  <line x1="31" y1="73" x2="67" y2="73" stroke="#78787D" stroke-width="6" stroke-linecap="round"/>
+</svg>
+        <span class="font-bold text-base">منصة رُشد الأكاديمية • ROSHD</span>
+      </div>
+      <p class="text-xs text-[#6E6E73] dark:text-[#A1A1A6] max-w-xl leading-relaxed">
+        إصدار أكاديمي متخصص لمقرر أساسيات الإدارة والأعمال. جميع الحقوق الفكرية محفوظة لمنصة رُشد.
+      </p>
+      <span class="text-[11px] font-semibold text-red-600 dark:text-red-400">مرخّصة للاستخدام الشخصي الحصري فقط — يُحظر إعادة التوزيع</span>
+    </div>
+  </footer>
+
+  
+  <!-- Formal Honor Charter Modal (Full Paid Version) -->
+  <div id="charterModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-md p-4">
+    <div class="w-full max-w-xl rounded-3xl bg-white dark:bg-[#1C1C1E] border-2 border-red-600/40 shadow-2xl overflow-hidden animate-fade-up">
+      <div class="bg-red-600 px-6 py-5 text-white flex items-center gap-3">
+        <span class="text-2xl">⚖️</span>
+        <div>
+          <h3 class="text-lg font-bold">ميثاق الأمانة العلمية والترخيص الشخصي</h3>
+          <p class="text-xs text-red-100">منصة رُشد الأكاديمية — النسخة الكاملة المرخّصة</p>
+        </div>
+      </div>
+      <div class="p-6 space-y-4 text-sm leading-7 text-[#1D1D1F] dark:text-[#E5E5EA]">
+        <p class="font-semibold">
+          عزيزي الطالب، قبل الشروع في الانتفاع بمحتوى هذه المنصة، نذكّرك بأن إعداد هذا العمل العلمي وتنظيمه استغرق جهداً ووقتاً معتبرين ليُقدَّم لك بقيمة رمزية في متناول الجميع (10 ريال).
+        </p>
+        <div class="rounded-2xl bg-red-500/[0.07] border border-red-500/25 p-4 space-y-2 text-xs sm:text-sm">
+          <div class="font-bold text-red-700 dark:text-red-400">شروط الترخيص الشخصي والأمانة:</div>
+          <ul class="space-y-1.5 list-disc pr-4">
+            <li>الترخيص مخصص <strong>لاستخدامك الشخصي الحصري</strong> ولا يخولك نقل الملف أو إتاحته لطرف ثالث.</li>
+            <li>يُحظر تداول النسخة أو رفعها أو مشاركتها عبر تطبيقات المراسلة أو مجموعات الشعب الدراسية بأي صورة.</li>
+            <li>الالتزام بهذا الميثاق عهدٌ وأمانةٌ في الذمة أمام الله عز وجل، وصونٌ لحق الجهد الفكري والأكاديمي.</li>
+          </ul>
+        </div>
+        <button onclick="acceptCharter()" class="w-full py-3.5 rounded-2xl bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] text-sm font-bold hover:opacity-90 transition shadow-lg">
+          أُقرّ بالتزامي التام بميثاق الأمانة العلمية والترخيص الشخصي
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    const IS_FREE_SAMPLE = false;
+    const CHAPTERS = [{"id": 1, "part": "الباب الأول: الأساسيات والتطور", "title": "الإدارة الفعالة", "subtitle": "مفهوم الإدارة، الكفاءة والفاعلية، المستويات والمهارات، الأنماط القيادية، والأشكال القانونية للمشروعات", "pages": "ص 9 – 37", "est_minutes": 35, "summary": "يضع هذا الفصل حجر الأساس لعلم الإدارة؛ يوضح كيف تحوّل الإدارة الموارد الأربعة إلى أهداف محققة بكفاءة وفاعلية، ويميّز بين المستويات الإدارية الثلاثة، وممارسات بيتر دراكر الثماني، وأنماط المدير الفعال، ثم يربط بين وظائف الإدارة ووظائف المشروع ويختم بالأشكال القانونية لشركات الأعمال.", "mindmap": {"center": "الإدارة الفعالة", "nodes": [{"title": "الموارد والفاعلية والكفاءة", "color": "#0071E3", "points": ["4 موارد: بشرية، مادية، مالية، معلوماتية", "الفاعلية: عمل الأشياء الصحيحة (تحقيق الأهداف)", "الكفاءة: عمل الأشياء بطريقة صحيحة (أقل تكلفة ووقت)"], "tip": "فخ متكرر في الصح والخطأ: الخلط بين تعريف الكفاءة (الموارد/التكلفة) والفاعلية (الأهداف/النتائج)."}, {"title": "المستويات والتصنيفات", "color": "#5856D6", "points": ["إدارة عليا: استراتيجيات وسياسات عامة (رئيس تنفيذي)", "إدارة وسطى: حلقة وصل وترجمة خطط (مديرو إدارات)", "إدارة تنفيذية/إشرافية: إشراف مباشر على التنفيذ اليومي"], "tip": "تنبيه خطأ مطبعي بالكتاب ص15: كُتب تحت الإدارة التنفيذية عبارة «الإدارة الوسطى» سهواً؛ المقصود فعلياً الإدارة الإشرافية/الدنيا."}, {"title": "المدير الفعال وممارساته", "color": "#0D9488", "points": ["ممارسات بيتر دراكر الـ 8 (المعرفة، القرار، التواصل)", "4 مهارات: فنية، إنسانية، فكرية/إدراكية، وتصميمية", "4 أنماط: التمكين، المشاركة، الإرشاد، السلطة بالموافقة"], "tip": "المهارة الفكرية تزداد أهميتها في الإدارة العليا، والفنية في الإدارة التنفيذية، بينما الإنسانية مطلوبة بالتساوي في كل المستويات."}, {"title": "وظائف الإدارة والمشروع", "color": "#D97706", "points": ["وظائف الإدارة (4): التخطيط، التنظيم، التوجيه، الرقابة", "وظائف المشروع (5): الإنتاج، التسويق، المالية، الموارد البشرية، البحوث والتطوير", "كل وظيفة مشروع تمارس داخلها وظائف الإدارة الأربع"], "tip": "في المقالي: فرّق بدقة بين وظائف الإدارة (العملية الإدارية) ووظائف المشروع (الأنشطة التشغيلية)."}, {"title": "الأشكال القانونية للمشروعات", "color": "#DC2626", "points": ["المشروع الفردي: مالك واحد ومسؤولية غير محدودة", "شركات الأشخاص: تضامن، توصية بسيطة، محاصة", "شركات الأموال: مساهمة، ذات مسؤولية محدودة، توصية بالأسهم"], "tip": "مثال محمد سعيد (رأس مال 250,000 ومديونية 100,000): في المشروع الفردي وشركة التضامن تمتد المسؤولية لأمواله الشخصية."}]}, "lessons": [{"title": "1. مفهوم الإدارة، مواردها، والفرق الجوهري بين الكفاءة والفاعلية", "badge": "أساسي جداً", "blocks": [{"type": "concept", "heading": "ما هي الإدارة؟", "text": "الإدارة هي عملية مستمرة لتخطيط وتنظيم وتوجيه ورقابة الموارد المتاحة لتحقيق أهداف المنظمة بأعلى درجة من الكفاءة والفاعلية. ولا تتحقق الإدارة دون أربعة موارد رئيسية: (1) الموارد البشرية (العنصر الأهم والأثمن)، (2) الموارد المادية (مبانٍ، آلات، خامات)، (3) الموارد المالية (رأس المال والسيولة)، (4) الموارد المعلوماتية (البيانات والمعرفة والأنظمة)."}, {"type": "compare", "headers": ["المعيار", "الفاعلية (Effectiveness)", "الكفاءة (Efficiency)"], "rows": [["الجوهر", "عمل الأشياء الصحيحة (Doing the right things)", "عمل الأشياء بطريقة صحيحة (Doing things right)"], ["التركيز", "تحقيق الأهداف والنتائج النهائية (المخرجات)", "الاستغلال الأمثل للموارد وتقليل الهدر (المدخلات)"], ["مثال عملي", "إطلاق منتج يحقق مبيعات مليون ريال كما خُطط له", "تصنيع المنتج بتكلفة أقل 20% وبوقت أقصر دون إخلال بالجودة"]]}, {"type": "trap", "text": "احذر في الاختبار: قد تكون المنظمة «كفؤة» (تنتج بتكلفة منخفضة جداً) لكنها «غير فعالة» (تنتج منتجاً لا يريده السوق)! الإدارة الناجحة تجمع بين الكفاءة والفاعلية معاً."}, {"type": "example", "heading": "قاعدة ذهبية لا تُنسى في القاعة", "text": "اربطها بكلمتين فقط: الفاعلية = «الهدف» (هل وصلت لما تريد؟)، والكفاءة = «التكلفة والوقت» (كم صرفت حتى تصل؟). لو ذاكرت 10 ساعات في موضوع خارج الاختبار فأنت بذلت جهداً لكنك غير فعّال؛ ولو ذاكرت المنهج المطلوب في ساعتين بتركيز فأنت كفؤ وفعّال معاً."}]}, {"title": "2. المستويات الإدارية الثلاثة وتصنيف المديرين حسب النشاط", "badge": "موضع أسئلة", "blocks": [{"type": "list", "heading": "المستويات الإدارية الثلاثة:", "items": ["الإدارة العليا (Top Management): تمثل قمة الهرم (رئيس مجلس الإدارة، الرئيس التنفيذي، المدير العام). مهمتها وضع الرؤية والأهداف الاستراتيجية والسياسات العامة طويلة الأجل، وتحتاج أعلى قدر من المهارات الفكرية والإدراكية.", "الإدارة الوسطى (Middle Management): حلقة الوصل بين العليا والتنفيذية (مديرو الإدارات والأقسام والفروع). تترجم الخطط الاستراتيجية إلى خطط تكتيكية وبرامج عمل متوسطة الأجل.", "الإدارة التنفيذية / الإشرافية (First-line / Lower Management): تشرف مباشرة على العاملين غير الإداريين وتتابع التنفيذ اليومي (المشرفون، رؤساء الوحدات)، وتحتاج أعلى قدر من المهارات الفنية."]}, {"type": "concept", "heading": "تصنيف المديرين حسب النشاط الوظيفي", "text": "يُصنّف المديرون أفقياً حسب مجال عملهم إلى: مدير التسويق، مدير العمليات والإنتاج، المدير المالي، مدير الموارد البشرية، مدير البحوث والتطوير، والمدير الإداري العام الذي لا يرتبط بتخصص واحد بل يشرف على التنسيق الشامل."}, {"type": "trap", "text": "خطأ مطبعي بالكتاب (ص15): وردت عبارة «الإدارة الوسطى» خطأً تحت عنوان الإدارة التنفيذية في سطر الشرح. القاعدة العلمية الثابتة: الإدارة التنفيذية هي المستوى الأدنى المشرف مباشرة على العمال والتنفيذ اليومي."}]}, {"title": "3. هل الإدارة علم أم فن؟ وممارسات بيتر دراكر والمدير الفعال", "badge": "مقالي متوقع", "blocks": [{"type": "concept", "heading": "الإدارة علم وفن معاً", "text": "الإدارة «علم» لأن لها نظريات ومبادئ وقواعد منهجية قابلة للدراسة والبحث والاختبار، وهي «فن» لأن تطبيقها يعتمد على المهارة الشخصية، الحدس، الخبرة، والإبداع في التعامل مع البشر والمواقف المتغيرة. وكذلك المدير «يُصنع» بالتعليم والتدريب والخبرة والتحفيز، مع دور للاستعداد الشخصي."}, {"type": "list", "heading": "ممارسات بيتر دراكر الثماني (8) للمدير الفعال:", "items": ["1) يسأل: ما الذي يجب عمله؟ (وليس ما الذي أريد عمله).", "2) يسأل: ما الذي يصب في مصلحة المنظمة؟", "3) يضع خطط عمل واضحة وقابلة للتنفيذ.", "4) يتحمل مسؤولية القرارات التي يتخذها.", "5) يتحمل مسؤولية التواصل الفعّال ونقل المعلومات.", "6) يركّز على الفرص بدلاً من الغرق في المشكلات فقط.", "7) يدير اجتماعات مثمرة ومنضبطة بجدول أعمال.", "8) يفكر ويتحدث بضمير «نحن» بدلاً من «أنا»."]}, {"type": "list", "heading": "سمات المدير الفعال الـ 7 ومهاراته الـ 4 وأنماطه الـ 4:", "items": ["السمات السبع: الثقة بالنفس، النزاهة والأمانة، تحمل المسؤولية، القدرة على التواصل، الذكاء العاطفي، المرونة والتكيف، والرؤية الواضحة.", "المهارات الأربع: الفنية (Technical)، الإنسانية (Human)، الفكرية/الإدراكية (Conceptual)، والتصميمية/التحليلية (Design) لابتكار حلول عملية.", "الأنماط الأربعة للمدير الفعال: (1) نمط التمكين (تفويض واسع وثقة)، (2) نمط المشاركة (إشراك الفريق بالرأي)، (3) نمط الإرشاد/التوجيه (توضيح الخطوات)، (4) نمط السلطة بالموافقة (حسم القرار بعد إقناع أو موافقة).", "حالة جاك ويلش (جنرال إلكتريك): طبّق قاعدة (20 / 70 / 10) لتقييم المديرين؛ أعلى 20% يُكافؤون ويُرقّون، الـ 70% الوسطى يُطوّرون ويُحفّزون، وأدنى 10% يُستبعدون أو يُعاد تأهيلهم لرفع كفاءة المنظمة."]}]}, {"title": "4. عناصر الإدارة، وظائف الإدارة vs وظائف المشروع، والأشكال القانونية للشركات", "badge": "مهم جداً للفاينل", "blocks": [{"type": "concept", "heading": "العلاقة بين وظائف الإدارة ووظائف المشروع (جدول 1-1)", "text": "تقوم الإدارة على 4 عناصر أساسية (العمل الهادف، الموارد، الوظائف الإدارية، والبيئة المحيطة). وتمارس الإدارة 4 وظائف أساسية: (التخطيط، التنظيم، التوجيه، الرقابة) داخل 5 وظائف للمشروع هي: (الإنتاج والعمليات، التسويق، الإدارة المالية، الموارد البشرية، والبحوث والتطوير). أي أن مدير التسويق مثلاً يخطط وينظم ويوجه ويراقب نشاط التسويق."}, {"type": "compare", "headers": ["الشكل القانوني", "الخصائص الرئيسية", "المسؤولية القانونية"], "rows": [["المشروع الفردي", "يملكه ويديره شخص واحد، سهل التأسيس، رأس مال محدود", "غير محدودة (تمتد للأموال الشخصية للمالك)"], ["شركة التضامن (أشخاص)", "شريكان فأكثر تجمعهم ثقة شخصية، لا تُنقل الحصص إلا بموافقة الشركاء", "تضامنية وغير محدودة لجميع الشركاء"], ["التوصية البسيطة (أشخاص)", "شركاء متضامنون (يديرون) + شركاء موصون (يمولون فقط ولا يديرون)", "غير محدودة للمتضامن، ومحدودة بحصته للموصي"], ["شركة المحاصة (أشخاص)", "شركة مستترة بدون شخصية اعتبارية ولا سجل تجاري، غالباً لصفقة محددة", "يتحمل الشريك الظاهر المسؤولية أمام الغير"], ["شركة المساهمة (أموال)", "رأس مال ضخم مقسم لأسهم قابلة للتداول، إدارة عبر مجلس إدارة", "محدودة بقيمة الأسهم المكتتب فيها"], ["ذات المسؤولية المحدودة (أموال)", "تجمع مزايا الأشخاص والأموال، عدد شركاء محدود، حصص غير متداولة بالبورصة", "محدودة بمقدار حصة كل شريك في رأس المال"], ["التوصية بالأسهم (أموال)", "شركاء متضامنون + مساهمون يكتتبون بأسهم", "غير محدودة للمتضامن، ومحدودة بقيمة الأسهم للمساهم"]]}, {"type": "example", "heading": "مثال محمد سعيد التوضيحي من الكتاب", "text": "استثمر محمد سعيد 250,000 ريال في مشروع، وتعرض المشروع لخسارة ومديونية بقيمة 100,000 ريال إضافية فوق أصوله. إذا كان المشروع «فردياً» أو «تضامناً» يُلزم محمد بسداد الـ 100,000 من أمواله الخاصة (سيارته/منزله). أما لو كان «مساهمة» أو «ذات مسؤولية محدودة» فتقتصر خسارته على حصته المستثمرة فقط ولا يُطالب بأمواله الشخصية."}]}], "essays": [{"q": "عرّف الإدارة الفعالة، ووضح الفرق الجوهري بين الكفاءة والفاعلية مع ذكر مثال تطبيقي.", "keywords": ["عمل الأشياء الصحيحة", "عمل الأشياء بطريقة صحيحة", "الأهداف", "الموارد", "أقل تكلفة"], "answer": "الإدارة الفعالة هي العملية التي تنجح في توجيه الموارد الأربعة (البشرية، المادية، المالية، المعلوماتية) عبر وظائف الإدارة لتحقيق أهداف المنظمة بأعلى جودة وأقل تكلفة.\n• الفاعلية (Effectiveness): تعني «عمل الأشياء الصحيحة»، وتركز على مدى تحقيق الأهداف والنتائج المخططة.\n• الكفاءة (Efficiency): تعني «عمل الأشياء بطريقة صحيحة»، وتركز على حسن استغلال الموارد وتقليل الهدر والوقت والتكلفة.\n• مثال: مصنع استهدف إنتاج 1000 وحدة بجودة عالية وحققها (فعال)، وإذا أنتجها بتكلفة أقل 15% وبدون تالف أصبح (كفؤاً وفعالاً معاً)."}, {"q": "قارن بين المستويات الإدارية الثلاثة من حيث المهام والمهارات الإدارية المطلوبة لكل مستوى.", "keywords": ["الإدارة العليا", "الإدارة الوسطى", "الإدارة التنفيذية", "الفكرية", "الإنسانية", "الفنية"], "answer": "1) الإدارة العليا: تضع الرؤية والأهداف الاستراتيجية والسياسات العامة طويلة الأجل، وتحتاج أعلى نسبة من المهارات الفكرية والإدراكية.\n2) الإدارة الوسطى: حلقة وصل تترجم الخطط الاستراتيجية إلى خطط تكتيكية وتنسق بين الأقسام، وتحتاج توازناً بين المهارات.\n3) الإدارة التنفيذية (الإشرافية): تشرف مباشرة على العاملين والتنفيذ اليومي، وتحتاج أعلى نسبة من المهارات الفنية.\n• ملاحظة جوهرية: المهارة الإنسانية (التعامل والتحفيز والتواصل) مطلوبة بدرجة عالية ومتساوية في جميع المستويات الثلاثة."}, {"q": "هل الإدارة علم أم فن؟ وهل المدير يولد أم يُصنع؟ ناقش ذلك بأسلوب أكاديمي.", "keywords": ["نظريات ومبادئ", "مهارة شخصية", "التعليم والتدريب", "الخبرة", "التحفيز"], "answer": "الإدارة علم وفن في آن واحد:\n• علم: لأن لها أصولاً ونظريات ومبادئ منهجية قابلة للتدريس والاختبار والتطوير.\n• فن: لأن تطبيقها العملي يتطلب موهبة ومرونة وحدساً وقدرة إبداعية على قيادة البشر في مواقف متغيرة.\n• وبناءً على ذلك، فالمدير «يُصنع» عبر التعليم الإداري والتدريب المستمر والخبرة العملية والتحفيز، وإن كانت السمات الشخصية الفطرية تساعده على التميز."}, {"q": "اذكر خمساً من ممارسات بيتر دراكر الثماني للمدير الفعال، واذكر أنماط المدير الفعال الأربعة.", "keywords": ["مصلحة المنظمة", "خطط عمل", "مسؤولية القرارات", "نحن", "التمكين", "المشاركة", "الإرشاد", "السلطة بالموافقة"], "answer": "من ممارسات بيتر دراكر الثماني:\n1) يسأل: ما الذي يجب عمله؟\n2) يسأل: ما الذي يحقق مصلحة المنظمة؟\n3) يضع خطط عمل واضحة.\n4) يتحمل مسؤولية القرارات والتواصل.\n5) يركز على الفرص ويتحدث بضمير «نحن» لا «أنا».\n\nأنماط المدير الفعال الأربعة:\n1) نمط التمكين، 2) نمط المشاركة، 3) نمط الإرشاد، 4) نمط السلطة بالموافقة."}, {"q": "قارن بين شركات الأشخاص وشركات الأموال مع ذكر أنواع كل منهما وتوضيح أثر المسؤولية القانونية.", "keywords": ["التضامن", "التوصية البسيطة", "المحاصة", "المساهمة", "المسؤولية المحدودة", "التوصية بالأسهم", "غير محدودة", "محدودة"], "answer": "• شركات الأشخاص (تقوم على الثقة الشخصية بين الشركاء): تشمل (شركة التضامن، شركة التوصية البسيطة، شركة المحاصة). وتكون مسؤولية الشريك المتضامن فيها «غير محدودة» تمتد إلى أمواله الخاصة لسداد ديون الشركة.\n• شركات الأموال (تقوم على الاعتبار المالي وتجميع رؤوس الأموال): تشمل (شركة المساهمة، الشركة ذات المسؤولية المحدودة، شركة التوصية بالأسهم). وتكون مسؤولية المساهم/الشريك «محدودة» بقيمة أسهمه أو حصته فقط دون المساس بأمواله الشخصية."}]}, {"id": 2, "part": "الباب الأول: الأساسيات والتطور", "title": "تطور الفكر الإداري", "subtitle": "من الحضارات القديمة والكلاسيكية والعلاقات الإنسانية والسلوكية حتى الكمية والنظم والموقفية والجودة والإدارة الرشيقة", "pages": "ص 38 – 64", "est_minutes": 45, "summary": "يرسم الفصل خريطة تطور الإدارة عبر التاريخ: بدءاً من الحضارات القديمة والإسلامية، ثم المدارس الإدارية الكبرى (الكلاسيكية، العلاقات الإنسانية، السلوكية، الكمية، النظم، الموقفية، إدارة الجودة)، وصولاً إلى الإدارة المعاصرة (الإدارة الرشيقة Lean، إدارة المعرفة، واقتصاد المعرفة).", "mindmap": {"center": "تطور الفكر الإداري", "nodes": [{"title": "المدرسة الكلاسيكية (1800–1950)", "color": "#0071E3", "points": ["فريديريك تايلور: الإدارة العلمية (دراسة الحركة والزمن)", "هنري فايول: 5 وظائف إدارية + 14 مبدأ إدارياً", "ماكس فيبر: النموذج البيروقراطي (قواعد وتدرج رسمي)", "هنري غانت (خرائط غانت) + فرانك وليليان جيلبريث"], "tip": "فخ خطأ مطبعي ص43: الكتاب كتب «هنري تايلور» بدلاً من «هنري فايول» في تقسيم أنشطة المنظمة؛ احفظ أن فايول هو صاحب الـ 14 مبدأ، وتايلور هو أبو الإدارة العلمية."}, {"title": "العلاقات الإنسانية والسلوكية", "color": "#0D9488", "points": ["إلتون مايو: تجارب الهاوثورن (العامل الاجتماعي والإنتاجية)", "روبرت أوين وماري باركر فولت", "أبراهام ماسلو: هرم الحاجات الخمس", "ماكريغور: نظرية X (متشائمة) و Y (متفائلة) + أرغيريس (النضج)"], "tip": "العلاقات الإنسانية ركزت على المشاعر والجماعات غير الرسمية، بينما السلوكية استندت لعلوم النفس والاجتماع في الدافعية والقيادة."}, {"title": "الكمية، النظم، والموقفية", "color": "#5856D6", "points": ["الكمية: بحوث العمليات، إدارة العمليات، هيربرت سايمون (IMCC)", "النظم: فون بيرتالانفي + تشيستر برنارد (النظام التعاوني)", "الموقفية/الظرفية: فراد فيدلر (لا توجد طريقة مثلى واحدة)"], "tip": "الموقفية تلغي مبدأ «القالب الواحد الثابت»؛ الحل الإداري الصحيح يعتمد على طبيعة الموقف والبيئة."}, {"title": "إدارة الجودة الشاملة", "color": "#D97706", "points": ["علاقة المورد والزبون (داخلي وخارجي)", "كايزن (Kaizen): التحسين المستمر التدريجي", "إعادة الهندسة (الهندرة): التغيير الجذري الشامل", "عجلة ديمينج (PDCA): خطط، نفّذ، افحص، صحّح"], "tip": "فرّق في الاختبار: «كايزن» تحسين تدريجي مستمر، بينما «إعادة الهندسة» إعادة تصميم جذرية شاملة."}, {"title": "الإدارة المعاصرة والرشيقة", "color": "#DC2626", "points": ["بيتر دراكر: الإدارة بالأهداف والابتكار", "الإدارة الرشيقة (Lean): إزالة الهدر (5S, JIT, SMED, Jidoka, Kanban)", "إدارة المعرفة واقتصاد المعرفة (تحويل المعرفة لقيمة)"], "tip": "أداة JIT تعني الإنتاج في الوقت المحدد لتقليل المخزون، وKanban بطاقات السحب لضبط تدفق العمل."}]}, "lessons": [{"title": "1. البدايات التاريخية والمدرسة الكلاسيكية (1800 – 1950)", "badge": "محوري جداً", "blocks": [{"type": "concept", "heading": "الحضارات القديمة والإسلامية", "text": "ظهرت الممارسات الإدارية في الحضارة الفرعونية (الأهرامات)، والبابلية (شريعة حمورابي)، والصينية، ثم بلغت نضجاً تنظيمياً في الحضارة الإسلامية (الشورى، الدواوين في عهد عمر بن الخطاب، مبدأ الكفاءة والأمانة، والرقابة المالية عبر الحسبة وبيت المال)."}, {"type": "list", "heading": "أبرز رواد المدرسة الكلاسيكية (ركزت على الكفاءة والهيكل الرسمي والعامل الاقتصادي):", "items": ["فريديريك تايلور (الإدارة العلمية): ركز على مستوى المصنع والعامل، استخدم دراسة الوقت والحركة، الاختيار العلمي للعمال، ونظام الأجر بالقطعة.", "هنري فايول (النظرية الإدارية): ركز على الإدارة العليا، حدد 5 وظائف إدارية (التخطيط، التنظيم، الأمر، التنسيق، الرقابة) ووضع 14 مبدأً إدارياً شهيراً (تقسيم العمل، السلطة والمسؤولية، وحدة الأمر، وحدة التوجيه، المركزية، التدرج الهرمي، روح الفريق...).", "هنري غانت: ابتكر «خرائط غانت» لجدولة الإنتاج وربط الأجر بالمكافأة التشجيعية.", "فرانك وليليان جيلبريث: طوّرا دراسات الحركة لتقليل الإرهاق وزيادة الكفاءة (مبادئ الثيربليج).", "ماكس فيبر (النموذج البيروقراطي): دعا لمنظمة مثالية قائمة على القواعد المكتوبة، التدرج الوظيفي، التخصص الدقيق، والاختيار حسب الكفاءة؛ ومزاياها الدقة والانضباط، لكن عيوبها الجمود والروتين وقتل الإبداع."]}, {"type": "trap", "text": "تنبيه خطأ مطبعي بالكتاب (ص43): ذُكر اسم «هنري تايلور» بدلاً من «هنري فايول» عند الحديث عن الأنشطة الستة للمنظمة. تذكّر دائماً: فريديريك تايلور = الإدارة العلمية، هنري فايول = التقسيم الإداري والمبادئ الـ 14."}]}, {"title": "2. مدرسة العلاقات الإنسانية والمدرسة السلوكية", "badge": "مقارنة شهيرة", "blocks": [{"type": "list", "heading": "مدرسة العلاقات الإنسانية (رد فعل على إهمال الكلاسيكية للإنسان):", "items": ["روبرت أوين: نادى بتحسين ظروف العمل ورعاية العمال باعتبارهم «الآلات الحية».", "ماري باركر فولت: ركزت على القيادة التشاركية وحل النزاعات بالتكامل لا بالسيطرة.", "إلتون مايو وتجارب الهاوثورن (مصانع ويسترن إلكتريك): أثبتت أن الإنتاجية ترتفع بسبب الاهتمام المعنوي بالعاملين والعلاقات الاجتماعية والجماعات غير الرسمية أكثر من مجرد الإضاءة أو الأجر المادي."]}, {"type": "list", "heading": "المدرسة السلوكية (تعمق علمي في الدافعية والسلوك):", "items": ["أبراهام ماسلو (هرم الحاجات الخمس): فسيولوجية ← أمان ← اجتماعية ← تقدير ← تحقيق الذات. ومن انتقاداته أن ترتيب الحاجات ليس ثابتاً عند كل البشر ويمكن إشباع أكثر من حاجة في وقت واحد.", "دوغلاس ماكريغور (نظرية X و Y): نظرية X تفترض أن الإنسان كسول بطبعه ويحتاج رقابة وعقاباً، بينما نظرية Y تفترض أنه يحب العمل ومبدع إذا توفرت له بيئة محفزة.", "كريس أرغيريس: وضع «نظرية النضج» (المنظمة البيروقراطية تعامل الموظف كطفل فتعيق نضجه)، وأشار لمفهوم «التكلفة الغارقة» وتأثيرها السلوكي."]}]}, {"title": "3. المدارس الكمية، النظم، الموقفية، وإدارة الجودة", "badge": "موضع صح وخطأ", "blocks": [{"type": "list", "heading": "التطورات الحديثة في الفكر الإداري:", "items": ["المدرسة الكمية واتخاذ القرارات: تستخدم النماذج الرياضية والإحصائية وبحوث العمليات وإدارة العمليات. وبرز فيها «هيربرت سايمون» بنموذج اتخاذ القرار (IMCC: الاستخبارات، التصميم/النمذجة، الاختيار، المراجعة/التطبيق).", "مدرسة النظم (لودفيغ فون بيرتالانفي): تنظر للمنظمة كـ «نظام مفتوح» يتفاعل مع البيئة (مدخلات ← عمليات ← مخرجات ← تغذية راجعة). وقدم «تشيستر برنارد» نظرية النظام التعاوني.", "المدرسة الموقفية / الظرفية (فراد إدوارد فيدلر): تؤكد أنه لا توجد طريقة إدارية واحدة مثلى تصلح لكل المواقف، بل الأسلوب الأمثل يعتمد على الظروف والمتغيرات الموقفية.", "مدرسة إدارة الجودة: تقوم على علاقة المورد والزبون (داخلياً وخارجياً)، وتشمل: كايزن (التحسين المستمر التدريجي)، إعادة الهندسة (التغيير الجذري للعمليات)، وعجلة ديمينج الرباعية (PDCA: خطط Plan، نفّذ Do، افحص Check، صحّح Act)."]}]}, {"title": "4. الإدارة المعاصرة والمستقبلية (Lean وإدارة المعرفة)", "badge": "حديث ومهم", "blocks": [{"type": "concept", "heading": "الإدارة الرشيقة (Lean Management) وأدواتها الست", "text": "تهدف لتعظيم القيمة للعميل عبر القضاء التام على كل أشكال الهدر (الوقت، المخزون، الحركة، العيوب). ومن أبرز أدواتها: (1) منهجية 5S لترتيب وتنظيم بيئة العمل، (2) الإنتاج في الوقت المحدد JIT، (3) التبديل السريع للقوالب SMED، (4) الأتمتة الذكية وإيقاف الخط عند الخطأ Jidoka، (5) خلايا العمل Work Cells، (6) نظام بطاقات السحب Kanban."}, {"type": "example", "heading": "كيف تفرّق بين رواد المدارس بدون لخبطة؟", "text": "اربط كل عالم بكلمة مفتاحية واحدة: تايلور ← المصنع والوقت والحركة | فايول ← 14 مبدأ و5 وظائف | فيبر ← البيروقراطية واللوائح | مايو ← الهاوثورن والعلاقات | ماسلو ← هرم الحاجات | ماكريغور ← X المتشائمة و Y المتفائلة | فيدلر ← الموقفية | ديمينج ← عجلة الجودة PDCA."}, {"type": "concept", "heading": "إدارة المعرفة واقتصاد المعرفة", "text": "إدارة المعرفة هي عملية توليد وتخزين ومشاركة وتطبيق المعرفة (الضمنية والصريحة) داخل المنظمة لتحقيق ميزة تنافسية. أما اقتصاد المعرفة فهو الاقتصاد الذي يشكل فيه رأس المال الفكري والمعلومات والابتكار المحرك الرئيسي للنمو والثروة بدلاً من الموارد المادية التقليدية."}]}], "essays": [{"q": "قارن بين إسهامات فريديريك تايلور، وهنري فايول، وماكس فيبر ضمن المدرسة الكلاسيكية.", "keywords": ["الإدارة العلمية", "الوقت والحركة", "14 مبدأ", "5 وظائف", "البيروقراطية", "القواعد الرسمية"], "answer": "• فريديريك تايلور (الإدارة العلمية): ركز على كفاءة العامل والمصنع باستخدام دراسة الوقت والحركة، التدريب العلمي، ونظام الأجر بالقطعة.\n• هنري فايول (النظرية الإدارية): ركز على الإدارة العليا ووضع 5 وظائف إدارية و14 مبدأً إدارياً (كوحدة الأمر وتقسيم العمل).\n• ماكس فيبر (البيروقراطية): صمم نموذجاً تنظيمياً مثالياً يقوم على القواعد المكتوبة والتدرج الهرمي والحيادية والتخصص؛ يحقق الدقة لكنه يعاني من الجمود والروتين."}, {"q": "ما النتائج الأساسية لتجارب الهاوثورن لإلتون مايو؟ وما الفرق بين نظرية X ونظرية Y لماكريغور؟", "keywords": ["العلاقات الاجتماعية", "الجماعات غير الرسمية", "الاهتمام المعنوي", "نظرية X", "نظرية Y"], "answer": "• نتائج تجارب الهاوثورن: أثبتت أن إنتاجية العامل لا تتحدد بالظروف المادية والأجر فقط، بل تتأثر بقوة بالروح المعنوية، وشعور العامل بالاهتمام، والعلاقات داخل الجماعات غير الرسمية.\n• نظرية X (نظرة سلبية): تفترض أن العامل يكره العمل ويتهرب من المسؤولية ويحتاج رقابة لصيقة وتهديداً.\n• نظرية Y (نظرة إيجابية): تفترض أن العمل طبيعي للإنسان، وأنه يميل للابتكار وتحمل المسؤولية والرقابة الذاتية متى توفرت له بيئة محفزة."}, {"q": "اشرح الفرق بين أسلوب «كايزن» و«إعادة الهندسة»، ووضح مراحل عجلة ديمينج (PDCA).", "keywords": ["تحسين مستمر تدريجي", "تغيير جذري", "خطط", "نفذ", "افحص", "صحح"], "answer": "• كايزن (Kaizen): فلسفة يابانية تعتمد على التحسين المستمر التدريجي الصغير بمشاركة جميع العاملين.\n• إعادة الهندسة (الهندرة): إعادة التفكير الجذري وإعادة التصميم الشامل للعمليات لتحقيق قفزات هائلة في الأداء.\n• عجلة ديمينج (PDCA): 1) خطط (Plan)، 2) نفّذ (Do)، 3) افحص وراقب (Check)، 4) صحّح وعدّل (Act)."}, {"q": "ما المقصود بالإدارة الرشيقة (Lean)؟ اذكر أربعاً من أدواتها الرئيسية مع توضيح وظيفة كل منها.", "keywords": ["إزالة الهدر", "5S", "JIT", "Kanban", "Jidoka", "SMED"], "answer": "الإدارة الرشيقة منهجية تهدف لتعظيم القيمة المقدمة للعميل مع التخلص من كل أشكال الهدر في العمليات والموارد.\nأبرز أدواتها:\n1) 5S: تنظيم وترتيب وتنظيف مكان العمل.\n2) JIT (الإنتاج في الوقت المحدد): إنتاج المطلوب بالكمية والوقت المحددين لتصفير هدر المخزون.\n3) Kanban: نظام بطاقات مرئية لتنظيم تدفق الإنتاج بالسحب.\n4) Jidoka: التوقف الذاتي الذكي للآلة فور اكتشاف أي عيب لمنع تراكم المنتجات المعيبة."}]}, {"id": 3, "part": "الباب الثاني: وظائف الإدارة", "title": "وظيفة التخطيط", "subtitle": "المفهوم، الخصائص، الأنواع الزمنية والمستوية، عناصر التخطيط (SMART)، الخطوات، ومعوقات التخطيط", "pages": "ص 66 – 86", "est_minutes": 30, "summary": "يتناول الفصل أولى وظائف الإدارة وأساسها؛ يوضح ماهية التخطيط وخصائصه وفوائده، وتصنيفاته حسب الزمن والمستوى، ويشرح عناصره الأربعة (الأهداف، السياسات، القواعد، الإجراءات) وهرم الشمول والتفصيل، ثم الخطوات الخمس، ومعايير الفاعلية والمعوقات.", "mindmap": {"center": "وظيفة التخطيط", "nodes": [{"title": "المفهوم والخصائص الـ 5", "color": "#0071E3", "points": ["أولى وظائف الإدارة وأساس الوظائف الأخرى", "مستقبلي، مستمر، شامل، هادف، ومرن", "يحقق 7 فوائد (تقليل المخاطر، ترشيد الموارد، سهولة الرقابة)"], "tip": "سؤال صح وخطأ شهير: «التخطيط عملية مؤقتة تنتهي بوضع الخطة» ← خطأ! التخطيط عملية مستمرة ومتجددة."}, {"title": "أنواع التخطيط", "color": "#5856D6", "points": ["حسب الزمن: طويل (3–10 سنوات)، متوسط (1–أقل من 3)، قصير (≤ سنة)", "حسب المستوى: استراتيجي (عليا)، تكتيكي (وسطى)، تشغيلي (تنفيذية)"], "tip": "احفظ المدد الزمنية بدقة كما في الكتاب: طويل (3 إلى 10 سنوات)، متوسط (سنة لأقل من 3)، قصير (سنة فأقل)."}, {"title": "عناصر التخطيط الـ 4", "color": "#0D9488", "points": ["الأهداف: نتائج مطلوبة وفق معيار SMART", "السياسات: خطوط عريضة مرنة توجه التفكير واتخاذ القرار", "القواعد: أوامر ونواهٍ صارمة محددة لا تحتمل الاجتهاد", "الإجراءات: خطوات تفصيلية متسلسلة لتنفيذ عمل معين"], "tip": "فخ قاتل: السياسة مرنة وتسمح بالاجتهاد في إطارها، بينما القاعدة صارمة ومحددة (مثل: ممنوع التدخين)."}, {"title": "خطوات التخطيط الـ 5", "color": "#D97706", "points": ["1) تحديد الأهداف بدقة", "2) جمع المعلومات وتحليل الموقف والتنبؤ", "3) وضع البدائل وتقييمها", "4) اختيار البديل الأنسب وصياغة الخطة", "5) التنفيذ والمتابعة والتقييم"], "tip": "ترتيب الخطوات منطقي ومترابط؛ يبدأ بتحديد الأهداف وينتهي بالمتابعة والتقويم."}, {"title": "المعايير والمعوقات", "color": "#DC2626", "points": ["7 صفات ومعايير: الوضوح، المرونة، الواقعية، الشمول، التكامل، الاقتصادية، القابلية للقياس", "معوقات: نقص المعلومات، التكلفة، مقاومة التغيير، التغيرات البيئية السريعة، وسوء التقدير"], "tip": "المرونة في التخطيط تعني القدرة على تعديل الخطة عند تغير الظروف دون فقدان الهدف الأساسي."}]}, "lessons": [{"title": "1. مفهوم التخطيط، خصائصه الـ 5، وفوائده الـ 7", "badge": "أساسي", "blocks": [{"type": "concept", "heading": "جوهر التخطيط", "text": "التخطيط هو التقرير المسبق لما يجب عمله، وكيف يُعمل، ومتى، ومن يقوم به. وهو الوظيفة الأولى التي تسبق التنظيم والتوجيه والرقابة؛ فلا يمكن الرقابة بدون معايير موضوعة مسبقاً في الخطة."}, {"type": "list", "heading": "خصائص التخطيط الخمس:", "items": ["1) التوجه نحو المستقبل (يربط الحاضر بالمستقبل عبر التنبؤ).", "2) الاستمرارية (عملية دائرية متجددة لا تتوقف).", "3) الشمولية (يشمل جميع مستويات وأقسام المنظمة).", "4) الهادفة والمنهجية (يستند لأهداف محددة وأسلوب علمي).", "5) المرونة (القابلية للتعديل عند الطوارئ)."]}, {"type": "concept", "heading": "الفوائد السبع للتخطيط", "text": "يوضح الأهداف، يقلل المخاطر وعدم التأكد، يمنع الازدواجية والهدر، يرفع كفاءة استخدام الموارد، يسهل التنسيق بين الأقسام، يضع معايير للرقابة، ويساعد على مواجهة التغيرات البيئية."}]}, {"title": "2. أنواع التخطيط (زمنياً ومستوياً) والمبادئ الـ 7", "badge": "موضع أرقام", "blocks": [{"type": "compare", "headers": ["التصنيف", "النوع", "المدى / المستوى الإداري"], "rows": [["حسب الزمن", "تخطيط طويل الأجل", "من 3 إلى 10 سنوات (تتولاه الإدارة العليا)"], ["حسب الزمن", "تخطيط متوسط الأجل", "من سنة إلى أقل من 3 سنوات (تتولاه الإدارة الوسطى)"], ["حسب الزمن", "تخطيط قصير الأجل", "سنة فأقل (تتولاه الإدارة التنفيذية/الإشرافية)"], ["حسب المستوى", "التخطيط الاستراتيجي", "شامل للمنظمة بأكملها ومرتبط بالبيئة الخارجية (الإدارة العليا)"], ["حسب المستوى", "التخطيط التكتيكي", "موجّه للإدارات والأقسام لترجمة الاستراتيجية (الإدارة الوسطى)"], ["حسب المستوى", "التخطيط التشغيلي", "تفصيلي يومي وأسبوعي لتنفيذ العمليات (الإدارة التنفيذية)"]]}, {"type": "concept", "heading": "مبادئ التخطيط السبعة", "text": "المساهمة في تحقيق الأهداف، أولوية التخطيط، شمولية التخطيط، كفاءة التخطيط (العائد أكبر من التكلفة)، المرونة، الالتزام، والتوقيت المناسب."}]}, {"title": "3. عناصر التخطيط الأربعة ومعيار SMART وهرم الشمول والتفصيل", "badge": "فخ اختباري", "blocks": [{"type": "list", "heading": "العناصر الأربعة للتخطيط (تتدرج من الأعم للأدق):", "items": ["1) الأهداف (Objectives): النتائج النهائية المراد الوصول إليها. ويجب أن تحقق معيار SMART: محدد (Specific)، قابل للقياس (Measurable)، قابل للتحقيق (Achievable)، واقعي (Realistic)، ومحدد بزمن (Time-bound).", "2) السياسات (Policies): خطوط عريضة ومبادئ عامة توجه تفكير المديرين عند اتخاذ القرارات (مرنة وتسمح بالاجتهاد؛ مثل: سياسة الترقية من الداخل).", "3) القواعد (Rules): تعليمات وأوامر صارمة تحدد ما يجب فعله أو الامتناع عنه بدقة دون مجال للاجتهاد (مثل: ممنوع التدخين داخل المصنع).", "4) الإجراءات (Procedures): سلسلة خطوات تفصيلية مرتبة زمنياً لتنفيذ عمل روتيني محدد (مثل: إجراءات صرف فاتورة أو تسجيل طالب)."]}, {"type": "trap", "text": "هرم الشمول والتفصيل: كلما اتجهنا لقمة الهرم (الأهداف والسياسات) زاد «الشمول» وقلّ «التفصيل»، وكلما نزلنا للقاعدة (القواعد والإجراءات) زاد «التفصيل» وقلّ «الشمول»."}, {"type": "example", "heading": "مثال يفرّق لك بين السياسة والقاعدة والإجراء في ثوانٍ", "text": "تخيّل شركة توظيف: «نفضّل الترقية من داخل الشركة» هذه (سياسة) لأنها مرنة وتوجّه القرار. أما «يُمنع التأخر عن 8:00 صباحاً» فهذه (قاعدة) صارمة لا اجتهاد فيها. أما «تعبئة النموذج ثم توقيع المدير ثم رفعه للموارد البشرية» فهذه (إجراءات) لأنها خطوات متتابعة."}]}, {"title": "4. خطوات التخطيط الـ 5، صفات التخطيط الفعال، والمعوقات", "badge": "مقالي متوقع", "blocks": [{"type": "list", "heading": "الخطوات الخمس لعملية التخطيط:", "items": ["1) تحديد الأهداف بدقة ووضوح.", "2) دراسة الموقف الحالي وجمع المعلومات والتنبؤ بالظروف المستقبلية.", "3) وضع الخطط والبدائل الممكنة وتقييم مزايا وعيوب كل بديل.", "4) اختيار البديل الأنسب وصياغة الخطة الرسمية والميزانيات.", "5) تنفيذ الخطة ومتابعتها وتقويم نتائجها."]}, {"type": "concept", "heading": "معوقات التخطيط وأسباب فشله", "text": "عدم دقة البيانات والمعلومات، التغيرات البيئية المفاجئة، ارتفاع تكلفة التخطيط ووقته، مقاومة العاملين للتغيير، الجمود وعدم المرونة، إضافة إلى سوء التقدير والمبالغة في التفاؤل أو التشاؤم عند التنبؤ."}]}], "essays": [{"q": "فرّق بدقة بين عناصر التخطيط الأربعة: الأهداف، السياسات، القواعد، والإجراءات.", "keywords": ["SMART", "مرنة", "الاجتهاد", "صارمة", "خطوات متسلسلة"], "answer": "• الأهداف: النتائج النهائية المطلوب تحقيقها وتُصاغ وفق معيار SMART.\n• السياسات: إرشادات وخطوط عريضة مرنة توجه القرارات وتسمح بقدر من الاجتهاد.\n• القواعد: أوامر ونواهٍ محددة وصارمة لا تحتمل الاجتهاد (افعل أو لا تفعل).\n• الإجراءات: خطوات عملية تفصيلية مرتبة زمنياً لتنفيذ مهمة محددة."}, {"q": "اذكر خطوات عملية التخطيط الخمس، وبيّن أبرز أربعة معوقات قد تواجه التخطيط.", "keywords": ["تحديد الأهداف", "جمع المعلومات", "وضع البدائل", "اختيار البديل", "التنفيذ والمتابعة", "نقص المعلومات", "مقاومة التغيير"], "answer": "الخطوات الخمس:\n1) تحديد الأهداف، 2) جمع المعلومات والتنبؤ، 3) وضع وتقييم البدائل، 4) اختيار البديل الأنسب، 5) التنفيذ والمتابعة.\n\nأبرز المعوقات:\n1) نقص أو عدم دقة المعلومات، 2) سرعة التغيرات البيئية، 3) مقاومة التغيير من العاملين، 4) ارتفاع التكلفة وسوء التقدير والمبالغة."}]}, {"id": 4, "part": "الباب الثاني: وظائف الإدارة", "title": "وظيفة التنظيم", "subtitle": "مفهوم التنظيم وزوايا سايمون، التنظيم الرسمي وغير الرسمي، بناء الهيكل التنظيمي، الخرائط التنظيمية، والدليل التنظيمي", "pages": "ص 87 – 110", "est_minutes": 35, "summary": "يشرح الفصل وظيفة التنظيم بوصفها الوعاء الذي ينقل الخطط إلى حيز التنفيذ؛ يستعرض زوايا هيربرت سايمون الخمس، والمبادئ الـ 11 للتنظيم الرسمي ومقارنته بغير الرسمي، ومراحل بناء الهيكل التسع، وأشكال وطرق تصميم الخرائط التنظيمية، ثم الدليل التنظيمي.", "mindmap": {"center": "وظيفة التنظيم", "nodes": [{"title": "المفهوم وزوايا سايمون الـ 5", "color": "#0071E3", "points": ["تحديد الأنشطة وتوزيع المهام وتفويض السلطات والتنسيق", "5 زوايا لسايمون: الهيكل، الوظائف، السلطات، العلاقات، والأفراد", "يحقق الانسجام ويمنع التضارب والازدواجية"], "tip": "التنظيم لا يعني رسم مربعات على الورق فقط، بل تحديد من يفعل ماذا، ومن يرجع لمن، وبأي سلطة."}, {"title": "الرسمي vs غير الرسمي", "color": "#0D9488", "points": ["الرسمي: مقصود، مخطط، مكتوب، تحكمه 11 مبدأ (وحدة الأمر، تكافؤ السلطة والمسؤولية، نطاق الإشراف)", "غير الرسمي: تلقائي، نابع من العلاقات الاجتماعية والمصالح المشتركة", "له 6 خصائص: سريع التواصل، لا يظهر بالخريطة، قد يدعم أو يعيق الرسمي"], "tip": "فخ اختباري: «يمكن إلغاء التنظيم غير الرسمي بقرار إداري» ← خطأ! هو ظاهرة طبيعية لا تُلغى بل تُوجّه إيجابياً."}, {"title": "مراحل بناء الهيكل الـ 9", "color": "#5856D6", "points": ["تحديد الأهداف ← حصر الأنشطة ← تجميعها في وحدات", "تحديد العلاقات والسلطات ← اختيار الموارد البشرية", "رسم الخريطة التنظيمية ← إعداد الدليل التنظيمي ← المتابعة والتطوير"], "tip": "يبدأ بناء الهيكل دائماً من «أهداف المنظمة» وليس من «الأفراد الموجودين»."}, {"title": "أشكال وطرق الخرائط", "color": "#D97706", "points": ["الأشكال: رأسية (الأكثر شيوعاً)، أفقية، دائرية", "طرق التصميم: تحليل الأهداف أو تجميع الأنشطة", "التجميع: وظيفي (Functional)، قطاعي/منتج/جغرافي/عملاء (Divisional)، ومختلط (Hybrid)"], "tip": "الهيكل الوظيفي يناسب المنظمات الصغيرة والمتوسطة ذات المنتج الواحد؛ والقطاعي يناسب الشركات الكبرى متعددة المنتجات أو المناطق."}, {"title": "الدليل التنظيمي", "color": "#DC2626", "points": ["وثيقة رسمية شاملة تضم الخريطة والوصف الوظيفي واللوائح", "مزاياه: الوضوح، مرجع للتدريب، منع تضارب الصلاحيات", "عيوبه: الجمود وتكلفة التحديث المستمر إذا لم يُراجَع"], "tip": "الدليل التنظيمي أشمل من الخريطة التنظيمية؛ فالخريطة رسم بصري، أما الدليل فهو كتاب تفصيلي."}]}, "lessons": [{"title": "1. مفهوم التنظيم، زوايا سايمون الـ 5، والتنظيم الرسمي vs غير الرسمي", "badge": "أساسي جداً", "blocks": [{"type": "concept", "heading": "مفهوم التنظيم وزوايا هيربرت سايمون", "text": "التنظيم هو عملية تحديد وتقسيم الأعمال والأنشطة وتجميعها في وحدات إدارية، وتوزيع السلطات والمسؤوليات، وإرساء علاقات التنسيق بينها لتحقيق الأهداف. وينظر سايمون للتنظيم من 5 زوايا: الهيكل الرسمي، الوظائف والمهام، خطوط السلطة والمسؤولية، شبكة العلاقات والاتصالات، والأفراد المنفذين."}, {"type": "list", "heading": "أبرز مبادئ التنظيم الرسمي الـ 11:", "items": ["1) وحدة الهدف، 2) تقسيم العمل والتخصص، 3) وحدة الأمر (كل موظف يتلقى أوامره من رئيس واحد فقط)، 4) تكافؤ السلطة والمسؤولية (لا مسؤولية بلا سلطة مقابلة)، 5) التدرج الرئاسي، 6) نطاق الإشراف (عدد المرؤوسين الذين يشرف عليهم مدير واحد بكفاءة)، 7) التفويض (تفويض السلطة مع بقاء المسؤولية النهائية على المدير)، 8) المركزية واللامركزية المتوازنة، 9) المرونة، 10) الكفاءة، 11) التنسيق."]}, {"type": "compare", "headers": ["وجه المقارنة (جدول 4-1)", "التنظيم الرسمي", "التنظيم غير الرسمي"], "rows": [["النشأة", "مقصود ومخطط بقرار من الإدارة العليا", "تلقائي وعفوي نتيجة التفاعل الاجتماعي بين العاملين"], ["الهدف", "تحقيق أهداف المنظمة الإنتاجية والربحية", "إشباع الحاجات الاجتماعية والنفسية للعاملين"], ["مصدر السلطة", "المنصب والمركز الوظيفي (من أعلى لأسفل)", "القبول الشخصي والتأثير القيادي (أفقي وتطوعي)"], ["الاستقرار والتوثيق", "مكتوب في الخريطة والدليل التنظيمي", "مرن ومتغير وغير مكتوب، وقنوات اتصاله سريعة"]]}]}, {"title": "2. الهياكل التنظيمية، أشكال الخرائط، وطرق تصميمها", "badge": "مقالي متوقع", "blocks": [{"type": "concept", "heading": "مراحل بناء الهيكل التنظيمي التسع (9)", "text": "1) تحديد الأهداف الرئيسية، 2) تحديد الأنشطة اللازمة، 3) تقسيم الأنشطة وتجميع المتشابه منها في وحدات، 4) تحديد الاختصاصات والمسؤوليات، 5) تحديد العلاقات وخطوط السلطة، 6) تحديد الموارد البشرية اللازمة، 7) رسم الخريطة التنظيمية، 8) إعداد الدليل التنظيمي، 9) مراجعة الهيكل وتطويره دورياً."}, {"type": "list", "heading": "أشكال الخرائط التنظيمية الثلاثة:", "items": ["الخريطة الرأسية (الهرمية): تتدرج السلطة من الأعلى للأسفل، وهي الأكثر شيوعاً ووضوحاً.", "الخريطة الأفقية: تتدرج من اليمين إلى اليسار (أو العكس)، وتقلل الإحساس بالفوارق الطبقية.", "الخريطة الدائرية: تضع الإدارة العليا في المركز وتتسع الدوائر نحو المستويات التنفيذية لتأكيد العمل الجماعي."]}, {"type": "compare", "headers": ["طريقة التصميم (التجميع)", "الفكرة الأساسية", "المزايا والعيوب"], "rows": [["الوظيفي (Functional)", "تجميع الأنشطة حسب التخصص (تسويق، مالية، إنتاج)", "مزايا: تخصص عميق وكفاءة. عيوب: بطء التنسيق بين الإدارات وضيق الرؤية الشاملة"], ["القطاعي (Divisional)", "التجميع حسب المنتج أو المنطقة الجغرافية أو نوع العملاء", "مزايا: سرعة الاستجابة والتركيز على العميل/المنطقة. عيوب: ازدواجية الموارد وارتفاع التكلفة"], ["المختلط (Hybrid)", "يدمج بين الوظيفي في المقر الرئيسي والقطاعي في الفروع", "مزايا: يجمع المرونة والتخصص. عيوب: تعقيد التنسيق واحتمال تضارب الصلاحيات"]]}]}, {"title": "3. الدليل التنظيمي (المفهوم، المزايا، والعيوب)", "badge": "مهم", "blocks": [{"type": "example", "heading": "مثال واقعي للتنظيم الرسمي وغير الرسمي", "text": "الهيكل المعلّق على جدار الشركة والذي يحدد أن مدير المبيعات يرجع للمدير العام هو «التنظيم الرسمي». أما مجموعة الموظفين الذين يتناولون القهوة معاً ويتبادلون النصائح والأخبار بسرعة فهذا «التنظيم غير الرسمي»؛ المدير الذكي لا يحاربه بل يكسب ثقته."}, {"type": "concept", "heading": "ما هو الدليل التنظيمي؟", "text": "وثيقة مكتوبة ومعتمدة تشرح بالتفصيل البناء التنظيمي للمنظمة؛ وتشمل الرؤية والأهداف، الخريطة التنظيمية، الوصف الوظيفي لكل وظيفة، الصلاحيات، وإجراءات العمل. مزاياه: توحيد الفهم، منع تضارب الاختصاصات، وتدريب الموظفين الجدد. وعيوبه: ارتفاع تكلفة إعداده، والحاجة لتحديثه المستمر وإلا تحول إلى وثيقة جامدة معوقة للعمل."}]}], "essays": [{"q": "قارن بين التنظيم الرسمي والتنظيم غير الرسمي من حيث النشأة، الهدف، مصدر السلطة، والتوثيق.", "keywords": ["مقصود ومخطط", "تلقائي", "أهداف المنظمة", "الحاجات الاجتماعية", "المنصب", "القبول الشخصي"], "answer": "• التنظيم الرسمي: ينشأ بقرار إداري مخطط، هدفه تحقيق أهداف المنظمة، سلطته مستمدة من المنصب الوظيفي (من أعلى لأسفل)، وموثق في الخريطة والدليل التنظيمي.\n• التنظيم غير الرسمي: ينشأ تلقائياً من العلاقات الاجتماعية، هدفه إشباع الحاجات النفسية والاجتماعية، سلطته مستمدة من القبول الشخصي والتأثير، وهو غير مكتوب وسريع التغير."}, {"q": "اشرح بإيجاز طرق تصميم الخارطة التنظيمية (الوظيفي، القطاعي، المختلط) مع ذكر ميزة وعيب لكل منها.", "keywords": ["التخصص", "المنتج أو الجغرافيا أو العملاء", "ازدواجية الموارد", "تضارب الصلاحيات"], "answer": "1) الوظيفي: يجمع الأنشطة حسب التخصص (مالية، تسويق...). ميزته: عمق التخصص والكفاءة. عيبه: ضعف التنسيق بين الإدارات.\n2) القطاعي (منتج/جغرافي/عملاء): يقسم المنظمة لوحدات شبه مستقلة. ميزته: سرعة الاستجابة للسوق والعميل. عيبه: ازدواجية الوظائف وارتفاع التكلفة.\n3) المختلط: يدمج بين الوظيفي والقطاعي. ميزته: التوازن بين التخصص والمرونة. عيبه: تعقيد الهيكل واحتمال تضارب الصلاحيات."}, {"q": "ما المقصود بالدليل التنظيمي؟ واذكر ثلاثاً من مزاياه واثنين من عيوبه.", "keywords": ["وثيقة مكتوبة", "الوصف الوظيفي", "منع التضارب", "التدريب", "الجمود", "التحديث المستمر"], "answer": "الدليل التنظيمي وثيقة رسمية شاملة توضح الهيكل التنظيمي والخرائط والوصف الوظيفي والصلاحيات.\n• المزايا: (1) منع تضارب الاختصاصات، (2) مرجع سريع لتدريب الموظفين الجدد، (3) وضوح خطوط السلطة والمسؤولية.\n• العيوب: (1) الجمود البيروقراطي إن طُبّق بحرفية جامدة، (2) تكلفة وجهد تحديثه المستمر مع كل تغيير تنظيمي."}]}, {"id": 5, "part": "الباب الثاني: وظائف الإدارة", "title": "وظيفة التوجيه والقيادة", "subtitle": "طبيعة التوجيه، القيادة vs الرئاسة والمدير، مصادر قوة القائد، نظريات القيادة، والاتجاهات الحديثة والاتصالات", "pages": "ص 111 – 124", "est_minutes": 35, "summary": "يتناول الفصل قلب العمل الإداري المتعلق بالعنصر البشري؛ يشرح التوجيه وكسب الثقة، ويميّز بدقة بين القائد والمدير، ويصنف مصادر قوة القائد، ثم يعرض نظريات القيادة الكلاسيكية والموقفية، مع استكمال أكاديمي منظم للاتجاهات الحديثة والاتصالات الإدارية لتغطية كامل أسئلة الفصل.", "mindmap": {"center": "التوجيه والقيادة", "nodes": [{"title": "طبيعة التوجيه وعلاقات العمل", "color": "#0071E3", "points": ["إرشاد وتحفيز المرؤوسين لتحقيق الأهداف", "أدوات التوجيه: القيادة، التحفيز، والاتصالات", "4 نماذج للعلاقة وكسب ثقة المرؤوسين"], "tip": "التوجيه هو الوظيفة الإدارية التي تضع الخطة والتنظيم موضع التنفيذ الفعلي عبر البشر."}, {"title": "القائد vs المدير (7 محاور)", "color": "#DC2626", "points": ["القيادة: تأثير وإقناع طوعي نحو رؤية (القائد يصنع التغيير)", "الرئاسة/الإدارة: سلطة رسمية وتنفيذ خطط وإجراءات (المدير يحافظ على الاستقرار)", "3 عناصر للقيادة: القائد، الأتباع، والهدف/الموقف"], "tip": "جدول ص118 (القائد vs المدير) من أكثر مواضع أسئلة الصح والخطأ والمقالي تكراراً!"}, {"title": "مصادر قوة القائد (9 مصادر)", "color": "#5856D6", "points": ["وظيفية/رسمية (4): الشرعية، المكافأة، الإكراه/العقاب، المعلومات", "شخصية (5): الخبرة، المرجعية/الإعجاب، الكاريزما، الإقناع، العلاقات"], "tip": "القوة الوظيفية تزول بزوال المنصب، بينما القوة الشخصية (الخبرة والمرجعية) تبقى مع القائد."}, {"title": "نظريات القيادة", "color": "#0D9488", "points": ["نظرية السمات: تركز على الصفات الفطرية والشخصية للقائد", "النظرية السلوكية: تركز على سلوك القائد (مهتم بالعمل vs مهتم بالعلاقات)", "النظرية الموقفية (8 خصائص): الأسلوب الأمثل يتغير حسب الموقف ونضج الأتباع", "الاتجاهات الحديثة: التحويلية، التبادلية، الكاريزمية، التشاركية، الخادمة"], "tip": "تمت إضافة شرح تكميلي مركز للاتجاهات الحديثة والاتصالات لتغطية س7–س10 في الكتاب ص124."}, {"title": "الاتصالات الإدارية (تكميلي)", "color": "#D97706", "points": ["عناصرها: المرسل، الرسالة، القناة، المستقبل، التغذية الراجعة، والتشويش", "اتجاهاتها: نازلة، صاعدة، وأفقية", "معوقاتها: لغوية، نفسية، تنظيمية، وبيئية"], "tip": "تنبيه خطأ مطبعي ص124: السؤالان 4 و5 في نهاية الفصل مكرران نصياً في الكتاب."}]}, "lessons": [{"title": "1. طبيعة التوجيه، الفرق بين القيادة والرئاسة، وجدول القائد vs المدير", "badge": "فخاخ كثيرة", "blocks": [{"type": "concept", "heading": "مفهوم التوجيه والقيادة", "text": "التوجيه هو إرشاد وتحفيز المرؤوسين والتواصل معهم لتنفيذ الأعمال بكفاءة. وتقوم القيادة على 3 عناصر: (القائد، الأتباع/المرؤوسين، والموقف/الهدف المشترك). والفرق الجوهري بين القيادة والرئاسة أن «الرئاسة» تُمنح بقرار رسمي من أعلى وتعتمد على سلطة المنصب، أما «القيادة» فتُكتسب بالقبول والتأثير الطوعي في قلوب وعقول الأتباع."}, {"type": "compare", "headers": ["المحور (جدول ص118)", "المدير (Manager)", "القائد (Leader)"], "rows": [["التركيز", "يركز على الأنظمة والهياكل واللوائح", "يركز على البشر وإلهامهم وتطويرهم"], ["الأسلوب", "يعتمد على الرقابة والسلطة الرسمية", "يعتمد على بناء الثقة والتأثير والإقناع"], ["الأفق الزمني", "نظرة قصيرة ومتوسطة المدى (اليوم والربع)", "نظرة بعيدة المدى ورؤية استراتيجية"], ["السؤال الأهم", "يسأل: كيف ومتى ننفذ؟", "يسأل: ماذا ولماذا ننفذ؟"], ["العلاقة بالواقع", "يقبل الوضع الراهن ويحافظ على استقراره", "يتحدى الوضع الراهن ويبتكر ويُحدث التغيير"], ["الكفاءة والفاعلية", "يفعل الأشياء بطريقة صحيحة (الكفاءة)", "يفعل الأشياء الصحيحة (الفاعلية)"], ["الموقف", "يقلد ويلتزم بالتعليمات", "يبدع ويصنع النموذج والقدوة"]]}]}, {"title": "2. مصادر قوة القائد (الوظيفية 4 والشخصية 5)", "badge": "مهم جداً", "blocks": [{"type": "compare", "headers": ["النوع", "المصادر بالتفصيل", "طبيعتها"], "rows": [["القوة الوظيفية / الرسمية (4)", "1) القوة الشرعية (السلطة الرسمية)، 2) قوة المكافأة (الترقية والحوافز)، 3) قوة الإكراه/العقاب (الجزاءات)، 4) قوة المعلومات/الموقع", "مرتبطة بالمنصب الإداري وتنتهي بانتهاء التكليف"], ["القوة الشخصية (5)", "1) قوة الخبرة والمعرفة، 2) القوة المرجعية (الإعجاب والقدوة)، 3) الكاريزما والجاذبية، 4) قوة الإقناع، 5) قوة العلاقات والتأثير", "نابعة من شخصية القائد وكفاءته وهي الأبقى والأكثر تأثيراً"]]}]}, {"title": "3. نظريات القيادة (السمات، السلوكية، الموقفية) + الاتجاهات الحديثة", "badge": "تغطية شاملة", "blocks": [{"type": "list", "heading": "النظريات الأساسية في الكتاب:", "items": ["نظرية السمات (Traits): تفترض أن القادة يولدون بصفات فطرية تميزهم (الذكاء، الثقة، الحزم، الجاذبية)، وانتُقدت لأنها أغفلت دور التدريب والموقف.", "النظرية السلوكية (Behavioral): تركز على ما «يفعله» القائد لا ما «يمتلكه» من صفات، وتصنف السلوك لبعدين: الاهتمام بالإنتاج/المهمة والاهتمام بالعاملين/العلاقات.", "النظرية الموقفية (Situational): تؤكد أن فعالية القائد تعتمد على تكييف أسلوبه مع طبيعة الموقف ونضج المرؤوسين (وتتسم بـ 8 خصائص أبرزها المرونة، تشخيص الموقف، ملاءمة النمط لمستوى الأتباع، والتركيز على النتائج)."]}, {"type": "concept", "heading": "إضافة أكاديمية تكميلية: الاتجاهات الحديثة في القيادة (رسمة ص123)", "text": "أورد الكتاب رسمة لخمسة اتجاهات حديثة دون شرح تفصيلي، وإليك خلاصتها للاختبار: (1) القيادة التحويلية: تُلهم الأتباع برؤية ملهمة لتجاوز مصالحهم الشخصية وإحداث نقلة نوعية؛ (2) القيادة التبادلية: تقوم على التبادل المشروط (مكافأة مقابل أداء)؛ (3) القيادة الكاريزمية: تعتمد على الجاذبية الشخصية الاستثنائية والثقة العالية؛ (4) القيادة التشاركية: تشرك الفريق في صنع القرار؛ (5) القيادة الخادمة: تضع خدمة وتطوير الأتباع في المقام الأول."}, {"type": "example", "heading": "كيف تضمن سؤال القائد vs المدير؟", "text": "احفظها بهذه الصورة: المدير يدير «الأوراق والأنظمة واليوم»، والقائد يحرّك «البشر والرؤية والمستقبل». وأي قوة تأتي من الكرسي والمنصب (شرعية، عقاب، مكافأة، معلومات) تزول بمجرد ترك المنصب، أما الخبرة والقدوة فتبقى مع الشخص أينما ذهب."}, {"type": "concept", "heading": "إضافة أكاديمية تكميلية: الاتصالات الإدارية (لتغطية س7–س10 في ص124)", "text": "الاتصال الإداري هو عملية تبادل المعلومات والأفكار لتحقيق فهم مشترك. عناصره الستة: المرسل، الرسالة، الوسيلة/القناة، المستقبل، التغذية الراجعة (الأهم لضمان الفهم)، والتشويش. اتجاهاته: نازل (أوامر وتوجيهات من الأعلى للأسفل)، صاعد (تقارير ومقترحات من الأسفل للأعلى)، وأفقي (تنسيق بين نفس المستوى). ومن معوقاته: المعوقات اللغوية، النفسية، التنظيمية (كثرة المستويات)، والمادية/البيئية."}]}], "essays": [{"q": "فرّق بين القائد والمدير في خمسة محاور رئيسية وفق جدول الكتاب.", "keywords": ["البشر", "الأنظمة", "الثقة", "الرقابة", "الرؤية بعيدة المدى", "التغيير", "الاستقرار"], "answer": "1) التركيز: المدير يركز على الأنظمة والهياكل، والقائد يركز على البشر.\n2) الأسلوب: المدير يعتمد على الرقابة والسلطة الرسمية، والقائد يعتمد على الثقة والتأثير.\n3) الأفق الزمني: المدير نظرته قصيرة المدى، والقائد نظرته بعيدة المدى.\n4) العلاقة بالوضع الراهن: المدير يقبله ويحافظ على استقراره، والقائد يتحداه ويبتكر التغيير.\n5) الكفاءة والفاعلية: المدير يفعل الأشياء بطريقة صحيحة، والقائد يفعل الأشياء الصحيحة."}, {"q": "صنّف مصادر قوة القائد إلى وظيفية وشخصية، مع التمثيل لكل نوع.", "keywords": ["الشرعية", "المكافأة", "الإكراه", "المعلومات", "الخبرة", "المرجعية", "الكاريزما"], "answer": "• المصادر الوظيفية (تستمد من المنصب): (1) القوة الشرعية، (2) قوة المكافأة، (3) قوة الإكراه/العقاب، (4) قوة المعلومات والموقع.\n• المصادر الشخصية (تستمد من ذات القائد): (1) قوة الخبرة والمعرفة، (2) القوة المرجعية (القدوة والإعجاب)، (3) الكاريزما، (4) قوة الإقناع، (5) قوة العلاقات."}]}, {"id": 6, "part": "الباب الثاني: وظائف الإدارة", "title": "وظيفة الرقابة", "subtitle": "المفهوم، المبادئ الـ5، خطوات الرقابة الـ5 وأدواتها الـ11، أنماط واستراتيجيات الرقابة، والرقابة الفعالة", "pages": "ص 125 – 138", "est_minutes": 30, "summary": "يشرح الفصل وظيفة الرقابة بوصفها التوأم الملازم للتخطيط؛ يستعرض مبادئها الخمسة، وخطواتها الخمس وأدواتها الإحدى عشرة، وتصنيف أنماط الرقابة حسب 5 معايير (التوقيت، المصدر، الهدف، التنظيم، المستوى)، ثم علاقة المعلومات بالمستويات الإدارية وخصائص الرقابة الفعالة.", "mindmap": {"center": "وظيفة الرقابة", "nodes": [{"title": "المفهوم والمبادئ الـ 5", "color": "#0071E3", "points": ["التأكد من أن التنفيذ يطابق الخطط والمعايير وتصحيح الانحرافات", "علاقة توأمة مع التخطيط (لا رقابة بلا تخطيط)", "5 مبادئ: الوضوح، الموضوعية، المرونة، الاقتصادية، والتركيز على الاستثناءات"], "tip": "الرقابة ليست «تصيد أخطاء وعقاب»؛ هدفها الحقيقي الوقاية وتصحيح المسار وتحسين الأداء."}, {"title": "خطوات الرقابة الـ 5", "color": "#0D9488", "points": ["1) وضع المعايير (مادية/كمية وغير مادية/نوعية)", "2) قياس الأداء الفعلي ومقارنته بالمعيار", "3) تحليل وتصويب الانحرافات", "4) اقتراح الحلول البديلة (11 أداة رقابية)", "5) المتابعة لضمان عدم تكرار الخطأ"], "tip": "الأدوات الرقابية الـ 11 تشمل: الموازنات التقديرية، التقارير، الملاحظة الشخصية، نقطة التعادل، النسب المالية، المراجعة الداخلية والخارجية، خرائط جانت وبيرت."}, {"title": "أنماط الرقابة (5 معايير)", "color": "#5856D6", "points": ["التوقيت: قبل التنفيذ (وقائية)، أثناء (متزامنة)، بعد (لاحقة)", "المصدر: داخلية (من المنظمة) وخارجية (جهات حكومية/مراجع خارجي)", "الهدف: وقائية وعلاجية | التنظيم: مفاجئة، دورية، مستمرة", "المستوى: أفراد، وحدات/أقسام، مؤسسة ككل"], "tip": "أفضل أنواع الرقابة من حيث التوقيت هي «الرقابة السابقة/الوقائية» لأنها تمنع الخطأ قبل وقوعه."}, {"title": "المعلومات ونظام الرقابة", "color": "#D97706", "points": ["نظام الرقابة: مدخلات ← عمليات ← مخرجات", "جدول (6-1): نوع المعلومات يختلف حسب المستوى (إجمالية للعليا، تفصيلية للتنفيذية)", "الرقابة الفعالة تحتاج معلومات دقيقة وفي الوقت المناسب"], "tip": "كلما ارتفعنا للمستوى الأعلى، أصبحت التقارير الرقابية أكثر إجمالاً وأطول مدى زمنياً."}, {"title": "خصائص الرقابة الفعالة الـ 6", "color": "#DC2626", "points": ["الدقة والوضوح | التوقيت المناسب | الاقتصادية", "المرونة | الموضوعية والعدالة | القبول لدى العاملين"], "tip": "مبدأ الاقتصادية في الرقابة يعني ألا تزيد تكلفة النظام الرقابي عن العائد والوفورات المتحققة منه."}]}, "lessons": [{"title": "1. مفهوم الرقابة، المبادئ الـ 5، وخطوات الرقابة الـ 5 وأدواتها الـ 11", "badge": "أساسي جداً", "blocks": [{"type": "concept", "heading": "مفهوم الرقابة وعلاقتها بالتخطيط", "text": "الرقابة هي عملية قياس الأداء الفعلي ومقارنته بالمعايير المخططة لاكتشاف الانحرافات وتحليل أسبابها واتخاذ الإجراءات التصحيحية. وهي مرتبطة عضوياً بالتخطيط؛ فالتخطيط يضع المعايير والرقابة تتحقق من الالتزام بها. ومبادئها الـ 5: الوضوح، الموضوعية، المرونة، الاقتصادية، والتركيز على النقاط الحرجة والاستثناءات."}, {"type": "list", "heading": "الخطوات الخمس للرقابة:", "items": ["1) تحديد المعايير الرقابية: وتنقسم لمعايير مادية/كمية (وحدات إنتاج، تكلفة، زمن، مبيعات) ومعايير غير مادية/نوعية (الروح المعنوية، رضا العميل، السمعة).", "2) قياس الأداء الفعلي ومقارنته بالمعايير لتحديد وجود انحراف (موجب أو سالب).", "3) تحليل أسباب الانحرافات وتصويبها (هل الخطأ في التنفيذ أم في المعيار نفسه؟).", "4) اقتراح الحلول البديلة وتوظيف أدوات الرقابة الـ 11 (مثل: الموازنات التقديرية، البيانات المالية ونسب التحليل المالي، نقطة التعادل، التقارير الإحصائية، الملاحظة الشخصية، المراجعة الداخلية، المراجعة الخارجية، شبكات بيرت PERT وخرائط غانت، والرقابة على الجودة والمخزون).", "5) المتابعة المستمرة للتأكد من فاعلية التصحيح."]}]}, {"title": "2. أنماط واستراتيجيات الرقابة، نظام الرقابة، وخصائص الرقابة الفعالة", "badge": "موضع صح وخطأ", "blocks": [{"type": "compare", "headers": ["معيار التصنيف", "أنماط الرقابة", "المعنى التطبيقي"], "rows": [["حسب التوقيت", "قبلية (وقائية) / متزامنة (أثناء) / بعدية (لاحقة)", "القبلية تمنع الخطأ قبل وقوعه (فحص خامات)، المتزامنة تصحح أثناء العمل، والبعدية تقيّم المخرجات النهائية"], ["حسب المصدر", "داخلية / خارجية", "الداخلية من داخل المنظمة (التدقيق الداخلي)، والخارجية من جهات مستقلة (مراجع قانوني، هيئة حكومية)"], ["حسب الهدف", "وقائية / علاجية", "الوقائية تمنع الانحراف مسبقاً، والعلاجية تعالج الانحراف بعد حدوثه"], ["حسب التنظيم", "مفاجئة / دورية / مستمرة", "المفاجئة دون إشعار مسبق (جرد صندوق)، الدورية في مواعيد ثابتة، والمستمرة يومياً"], ["حسب المستوى", "أفراد / وحدات / مؤسسة", "تتدرج من تقييم الموظف الفرد إلى القسم ثم المنظمة ككل"]]}, {"type": "example", "heading": "مثال سريع لأنواع الرقابة حسب التوقيت", "text": "في مطعم: فحص جودة اللحوم والخضار قبل الطبخ (رقابة قبلية/وقائية)، تذوّق الشيف للطبق أثناء الطهي وتعديل الملح (رقابة متزامنة)، واستبيان رأي الزبون بعد الأكل (رقابة بعدية/لاحقة)."}, {"type": "concept", "heading": "جدول (6-1): المعلومات والمستويات الإدارية وخصائص الرقابة الفعالة الـ 6", "text": "تحتاج الإدارة العليا لمعلومات رقابية إجمالية وملخصة وتغطي فترات طويلة، بينما تحتاج الإدارة التنفيذية لمعلومات تفصيلية ودقيقة ويومية. ولكي تكون الرقابة فعالة يجب أن تتسم بـ 6 خصائص: (1) الدقة والوضوح، (2) التوقيت المناسب، (3) الاقتصادية (التكلفة < العائد)، (4) المرونة، (5) الموضوعية والعدالة، (6) القبول والتفهم من العاملين."}]}], "essays": [{"q": "اذكر خطوات عملية الرقابة الخمس، مع توضيح الفرق بين المعايير المادية والمعايير غير المادية.", "keywords": ["وضع المعايير", "قياس الأداء", "تصويب الانحرافات", "الحلول البديلة", "المتابعة", "كمية", "نوعية"], "answer": "الخطوات الخمس: 1) وضع المعايير، 2) قياس الأداء الفعلي ومقارنته بالمعيار، 3) تحليل وتصويب الانحرافات، 4) اقتراح الحلول البديلة وتطبيق أدوات الرقابة، 5) المتابعة.\n• المعايير المادية (الكمية): قابلة للقياس الرقمي المباشر مثل عدد الوحدات، التكلفة، والوقت.\n• المعايير غير المادية (النوعية): يصعب قياسها رقمياً بشكل مباشر مثل الروح المعنوية وسمعة المنظمة وولاء العملاء."}, {"q": "صنّف أنماط الرقابة حسب معيار التوقيت ومعيار المصدر، وبيّن أربعاً من خصائص الرقابة الفعالة.", "keywords": ["قبلية", "أثناء التنفيذ", "بعدية", "داخلية", "خارجية", "الاقتصادية", "التوقيت المناسب", "المرونة"], "answer": "• حسب التوقيت: (1) رقابة قبلية/وقائية (قبل التنفيذ)، (2) رقابة متزامنة (أثناء التنفيذ)، (3) رقابة بعدية/لاحقة (بعد التنفيذ).\n• حسب المصدر: (1) رقابة داخلية (من داخل المنظمة)، (2) رقابة خارجية (من جهات مستقلة أو حكومية).\n• من خصائص الرقابة الفعالة: الدقة، التوقيت المناسب، الاقتصادية، المرونة، الموضوعية، وقبول العاملين."}]}, {"id": 7, "part": "الباب الثاني: وظائف الإدارة", "title": "اتخاذ القرارات", "subtitle": "مفهوم القرار وموقعه، أنواع القرارات (المبرمجة وغير المبرمجة)، الخطوات الـ5، الأسلوب الجماعي، نظم المعلومات، والمعوقات", "pages": "ص 139 – 161", "est_minutes": 35, "summary": "يتناول الفصل جوهر العمل الإداري؛ يشرح موقع اتخاذ القرار داخل كل وظائف الإدارة والمشروع، ويصنف القرارات وفق 3 معايير أبرزها (المبرمجة vs غير المبرمجة)، ويستعرض خطوات اتخاذ القرار الخمس، والأسلوب الجماعي، ونظم دعم القرار (DSS/ESS/ES/GSS)، والمعوقات وإرشادات تيري وديل ودراكر.", "mindmap": {"center": "اتخاذ القرارات", "nodes": [{"title": "المفهوم والأنواع الرئيسية", "color": "#0071E3", "points": ["اختيار البديل الأنسب من بين عدة بدائل لحل مشكلة أو اغتنام فرصة", "نتائج (غايات) vs وسائل (طرق تنفيذ)", "استراتيجية (عليا)، إدارية/تكتيكية (وسطى)، تشغيلية (تنفيذية)"], "tip": "اتخاذ القرار ليس وظيفة منفصلة معزولة بل هو «لب وجوهر» كل وظائف الإدارة الأربع."}, {"title": "المبرمجة vs غير المبرمجة", "color": "#DC2626", "points": ["المبرمجة: متكررة، روتينية، لها قواعد جاهزة، تتخذها الإدارة التنفيذية", "غير المبرمجة: جديدة، معقدة، غير متكررة، تحتاج إبداعاً، تتخذها الإدارة العليا"], "tip": "فخ متكرر: «القرارات غير المبرمجة تتخذها الإدارة الدنيا وفق إجراءات ثابتة» ← خطأ! تتخذها الإدارة العليا وتحتاج إبداعاً وحكماً شخصياً."}, {"title": "خطوات القرار والأسلوب الجماعي", "color": "#0D9488", "points": ["5 خطوات: تحديد المشكلة ← جمع البيانات ← تطوير البدائل ← تقييم واختيار الأنسب ← التنفيذ والمتابعة", "الجماعي (5 مزايا): تنوع الخبرات، دقة أعلى، قبول أفضل، التزام بالتنفيذ، وتدريب", "الجماعي (3 عيوب): بطء واستهلاك وقت، هيمنة بعض الأعضاء، وتشتت المسؤولية"], "tip": "التفكير الجماعي المفرط قد يضعف النقد البناء ويؤدي لقرارات وسطية غير حاسمة."}, {"title": "نظم المعلومات والقرارات", "color": "#5856D6", "points": ["DSS: نظم دعم القرار (تحليل بيانات و«ماذا لو؟»)", "ESS: نظم دعم الإدارة العليا (ملخصات استراتيجية ومؤشرات)", "ES: النظم الخبيرة (محاكاة عقل الخبير بالذكاء الاصطناعي)", "GSS: نظم دعم القرارات الجماعية (تسهيل عمل الفرق)"], "tip": "خطأ مطبعي بالكتاب ص157: الشكل الخاص بأنواع النظم (ESS/ES/GSS) كُتب تحته عنوان «عيوب الأسلوب الجماعي» بالخطأ!"}, {"title": "المعوقات وزيادة الفعالية", "color": "#D97706", "points": ["معوقات داخلية: مالية، بشرية (تحيز وتسرع)، فنية (نقص بيانات)", "معوقات خارجية: اقتصادية، قانونية، تنافسية، تكنولوجية", "إرشادات الفعالية: جورج تيري، أرنست ديل، وبيتر دراكر"], "tip": "بيتر دراكر يؤكد أن «عدم اتخاذ قرار» في وقت الأزمة هو في حد ذاته قرار سيئ."}]}, "lessons": [{"title": "1. مفهوم اتخاذ القرار، أنواعه، والمقارنة بين المبرمجة وغير المبرمجة", "badge": "مهم جداً", "blocks": [{"type": "concept", "heading": "موقع اتخاذ القرار وأنواعه", "text": "اتخاذ القرار هو الاختيار الواعي لأفضل بديل متاح من بين بديلين أو أكثر لتحقيق هدف محدد. وهو يتخلل كل وظائف الإدارة ووظائف المشروع. وتُصنّف القرارات إلى: (1) قرارات نتائج/غايات vs قرارات وسائل/أدوات، (2) قرارات استراتيجية (إدارة عليا) vs إدارية/تكتيكية (إدارة وسطى) vs تشغيلية (إدارة تنفيذية)، (3) قرارات مبرمجة vs غير مبرمجة."}, {"type": "compare", "headers": ["وجه المقارنة", "القرارات المبرمجة (Programmed)", "القرارات غير المبرمجة (Non-Programmed)"], "rows": [["طبيعة المشكلة", "متكررة، روتينية، ومهيكلة بوضوح", "جديدة، معقدة، فريدة، وغير مهيكلة"], ["طريقة الحل", "تُحل بقواعد وإجراءات وسياسات جاهزة مسبقاً", "تحتاج تحليلاً عميقاً، إبداعاً، وحكماً شخصياً"], ["المستوى الإداري", "غالباً الإدارة التنفيذية والوسطى", "غالباً الإدارة العليا"], ["مثال عملي", "منح إجازة اعتيادية لموظف أو إعادة طلب مخزون", "الاندماج مع شركة منافسة أو دخول سوق دولي جديد"]]}]}, {"title": "2. الخطوات الـ 5، الأسلوب الجماعي، ونظم المعلومات (DSS / ESS / ES / GSS)", "badge": "فخ كتابي ص157", "blocks": [{"type": "list", "heading": "خطوات اتخاذ القرار الخمس:", "items": ["1) تشخيص وتحديد المشكلة الحقيقية (وليس مجرد أعراضها).", "2) جمع البيانات والمعلومات ذات الصلة.", "3) ابتكار وتطوير البدائل الممكنة.", "4) تقييم البدائل واختيار البديل الأنسب.", "5) تنفيذ القرار ومتابعته وتقييم نتائجه."]}, {"type": "concept", "heading": "الأسلوب الجماعي في اتخاذ القرار", "text": "مزاياه الـ 5: توفير معلومات ومعارف أوسع، توليد بدائل أكثر تنوعاً، رفع جودة ودقة القرار، زيادة قبول الموظفين وحماسهم للتنفيذ، وتنمية قدرات الأعضاء. عيوبه الـ 3: استغراق وقت وتكلفة أكبر، احتمالية سيطرة وهيمنة بعض الأعضاء، وتشتت المسؤولية عند الفشل."}, {"type": "list", "heading": "نظم المعلومات المساندة لاتخاذ القرار:", "items": ["DSS (نظم دعم القرار): أدوات تفاعلية تساعد المديرين في تحليل البيانات وإجراء سيناريوهات «ماذا لو؟» للقرارات شبه المهيكلة.", "ESS (نظم دعم التنفيذيين): تزوّد الإدارة العليا بلوحات قيادة ومؤشرات استراتيجية مختصرة للقرارات غير المبرمجة.", "ES (النظم الخبيرة): نظم ذكاء اصطناعي تختزن معرفة الخبراء البشريين لتقديم توصيات متخصصة.", "GSS (نظم دعم القرارات الجماعية): منصات إلكترونية تسهل العصف الذهني والتصويت الجماعي."]}, {"type": "trap", "text": "خطأ مطبعي بالكتاب (ص157): وُضع عنوان «عيوب الأسلوب الجماعي» خطأً على الرسم التوضيحي الخاص بأنواع نظم المعلومات المساندة للقرار (ESS / ES / GSS). احفظ الاختصارات الأربع ووظيفة كل نظام بدقة!"}]}, {"title": "3. معوقات اتخاذ القرار وإرشادات زيادة فعاليته", "badge": "مقالي متوقع", "blocks": [{"type": "example", "heading": "اختصار ذكي لحفظ النظم الأربعة (DSS / ESS / ES / GSS)", "text": "احفظ الحرف الأول من كل اختصار بالإنجليزية: (D) Decision = دعم القرار وسيناريو ماذا لو | (E) Executive = لوحات الإدارة العليا | (E) Expert = خبير ذكاء اصطناعي | (G) Group = قرارات جماعية للفرق."}, {"type": "concept", "heading": "المعوقات وسبل رفع الفعالية", "text": "تنقسم المعوقات إلى: داخلية (نقص الموارد المالية، معوقات بشرية كالتحيز والتردد ونقص الكفاءة، ومعوقات فنية كنقص البيانات) وخارجية (تغيرات اقتصادية، تشريعات حكومية، ضغوط المنافسة، وتطورات تكنولوجية). ولزيادة فعالية القرارات قدّم كل من جورج تيري، وأرنست ديل، وبيتر دراكر إرشادات أبرزها: تحديد المشكلة بدقة، توفير المعلومات الموثوقة، إشراك المعنيين، التوقيت المناسب، والشجاعة في الحسم وتحمل المسؤولية."}]}], "essays": [{"q": "قارن بين القرارات المبرمجة والقرارات غير المبرمجة من حيث طبيعة المشكلة، أسلوب الحل، المستوى الإداري، مع مثال لكل منهما.", "keywords": ["متكررة وروتينية", "قواعد جاهزة", "الإدارة التنفيذية", "جديدة ومعقدة", "الإبداع", "الإدارة العليا"], "answer": "• القرارات المبرمجة: تتعامل مع مشكلات روتينية متكررة، تُحل عبر قواعد وإجراءات محددة مسبقاً، وتتخذها الإدارة التنفيذية غالباً (مثل: الموافقة على إجازة اعتيادية).\n• القرارات غير المبرمجة: تتعامل مع مشكلات جديدة ومعقدة وغير متكررة، تحتاج إبداعاً وحكماً شخصياً، وتتخذها الإدارة العليا غالباً (مثل: الاندماج مع شركة أخرى أو افتتاح فرع دولي)."}, {"q": "ما مزايا وعيوب الأسلوب الجماعي في اتخاذ القرار؟ واذكر أربعة من نظم المعلومات المساندة لاتخاذ القرار.", "keywords": ["تنوع الخبرات", "قبول التنفيذ", "استهلاك الوقت", "هيمنة", "تشتت المسؤولية", "DSS", "ESS", "ES", "GSS"], "answer": "• مزايا الأسلوب الجماعي: تنوع المعلومات والخبرات، بدائل أكثر، دقة أعلى، زيادة قبول القرار والالتزام بتنفيذه، وتدريب الأعضاء.\n• عيوبه: استغراق وقت أطول، هيمنة بعض الأفراد على النقاش، وتشتت المسؤولية.\n• نظم المعلومات المساندة: (1) نظم دعم القرار DSS، (2) نظم دعم التنفيذيين ESS، (3) النظم الخبيرة ES، (4) نظم دعم القرارات الجماعية GSS."}]}, {"id": 8, "part": "الباب الثالث: وظائف المشروع", "title": "إدارة الموارد البشرية", "subtitle": "الفرق بين الوظيفة والإدارة، الأهمية الـ4، نظرية صفيحة الزبالة، أنماط التنظيم الـ4، والوظائف الـ9 للموارد البشرية", "pages": "ص 163 – 184", "est_minutes": 40, "summary": "يفتتح الفصل الباب الثالث (وظائف المشروع) بالتركيز على أثمن أصول المنظمة: العنصر البشري. يميّز بين وظيفة وإدارة الموارد البشرية، ويستعرض الأهمية الأربع والتحديات ونظرية صفيحة الزبالة، وأنماط التنظيم الأربعة، ثم يفصّل الوظائف التسع الأساسية من تحليل الوظيفة حتى تخطيط المسار الوظيفي.", "mindmap": {"center": "إدارة الموارد البشرية", "nodes": [{"title": "المفهوم والأهمية الـ 4", "color": "#0071E3", "points": ["وظيفة HR: النشاط الذي يمارسه كل مدير مع مرؤوسيه", "إدارة HR: الوحدة الإدارية المتخصصة والاستشارية", "الأهمية الـ 4: مورد بشري مستقر، كفء، فعال، ومتكيف"], "tip": "فرّق في الصح والخطأ: «وظيفة الموارد البشرية» شاملة لكل المديرين، أما «إدارة الموارد البشرية» فهي القسم المتخصص."}, {"title": "التحديات وأنماط التنظيم", "color": "#5856D6", "points": ["نظرية صفيحة الزبالة (Garbage Can Theory): تداخل المشكلات والحلول العشوائي في المنظمات المعقدة", "4 أنماط تنظيم: مركزية، أقسام، مصانع/فروع، ومختلط"], "tip": "«نظرية صفيحة الزبالة» مصطلح مميز جداً في الكتاب ص167؛ احفظ ارتباطه بفوضى وتداخل قرارات المنظمات المعقدة."}, {"title": "التحليل والتخطيط والاستقطاب", "color": "#0D9488", "points": ["1) تحليل ووصف الوظيفة (المهام + المواصفات)", "2) تخطيط الموارد البشرية (8 خطوات للتنبؤ بالطلب والعرض)", "3) الاستقطاب (جذب الكفاءات) ← الاختيار ← التعيين"], "tip": "تحليل الوظيفة هو الأساس لكل الوظائف اللاحقة؛ لا يمكن استقطاب أو تدريب أو تقييم موظف قبل وصف وظيفته."}, {"title": "الأجور والحوافز والخدمات", "color": "#D97706", "points": ["4) الأجور: المرتب (شهري ثابت للإداريين) vs الأجر (بالساعة/اليوم/القطعة للعمال) | نقدي vs عيني", "5) الحوافز (مادية ومعنوية، فردية وجماعية)", "6) الخدمات والمزايا (تأمين طبي، تقاعد، سكن، مواصلات)"], "tip": "فخ اختباري: المرتب يُدفع شهرياً للوظائف الإدارية والكتابية، بينما الأجر يُحسب بالساعة أو اليوم أو القطعة للعمال."}, {"title": "التقييم والتدريب والمسار", "color": "#DC2626", "points": ["7) تقييم الأداء (7 خطوات لقياس الكفاءة وتحديد الفجوات)", "8) التدريب (مهارات الوظيفة الحالية) والتنمية (الاستعداد لمناصب مستقبلية)", "9) تخطيط المسار الوظيفي (توافق طموح الفرد مع احتياج المنظمة)"], "tip": "التدريب يركز على «الوظيفة الحالية» قصيرة المدى، أما التنمية فتركز على «المستقبل الوظيفي» طويل المدى."}]}, "lessons": [{"title": "1. الفرق بين وظيفة وإدارة الموارد البشرية، الأهمية الـ 4، والتنظيم", "badge": "موضع صح وخطأ", "blocks": [{"type": "concept", "heading": "وظيفة الموارد البشرية vs إدارة الموارد البشرية", "text": "«وظيفة الموارد البشرية» هي النشاط الإداري المتعلق بقيادة وتحفيز وتوجيه الأفراد، ويمارسها كل مدير في موقعه. أما «إدارة الموارد البشرية» فهي الوحدة/الإدارة المتخصصة داخل الهيكل التنظيمي التي تضع السياسات وتقدم الدعم والاستشارة (الاستقطاب، الرواتب، التدريب). وتحقق 4 ركائز للأهمية: بناء قوة عمل (1) مستقرة، (2) كفؤة، (3) فعالة، (4) متكيفة مع التغيرات."}, {"type": "concept", "heading": "التحديات، نظرية صفيحة الزبالة، وأنماط التنظيم الـ 4", "text": "تواجه إدارة الموارد البشرية تحديات العولمة والتقنية والتنوع الثقافي، وقد أشار الكتاب إلى «نظرية صفيحة الزبالة» (Garbage Can Theory) لتفسير كيف تتداخل المشكلات والحلول والمشاركون بشكل غير خطي في البيئات التنظيمية المعقدة. وتُنظم إدارة الموارد البشرية وفق 4 أنماط: (1) المركزية (إدارة واحدة لكل الفروع)، (2) حسب الأقسام، (3) حسب المصانع/الفروع، (4) النمط المختلط."}]}, {"title": "2. الوظائف التسع (9) لإدارة الموارد البشرية بالتفصيل", "badge": "مقالي رئيسي", "blocks": [{"type": "list", "heading": "الوظائف التسع الأساسية لإدارة الموارد البشرية:", "items": ["1) تحليل ووصف الوظيفة: دراسة جمع بيانات الوظيفة لإخراج «الوصف الوظيفي» (الواجبات والمسؤوليات) و«المواصفات الوظيفية» (المؤهلات والخبرات المطلوبة في شاغلها).", "2) تخطيط الموارد البشرية (8 خطوات): التنبؤ بالاحتياجات المستقبلية (الطلب) ومقارنتها بالمتاح (العرض) لمعالجة العجز أو الفائض.", "3) الاستقطاب والاختيار والتعيين: الاستقطاب هو جذب أكبر عدد من المؤهلين (داخلياً أو خارجياً)، ثم الاختيار عبر المقابلات والاختبارات، ثم التعيين والتهيئة.", "4) نظام الأجور والتعويضات: «المرتب» يُدفع غالباً شهرياً للإداريين والكتبيين، بينما «الأجر» يُحسب بالساعة أو اليوم أو القطعة للعمال؛ والتعويض قد يكون «نقدياً» (مال مباشر) أو «عينياً» (سكن، سيارة، وجبات).", "5) الحوافز: أدوات مادية أو معنوية (فردية أو جماعية) لإثارة دافعية العاملين، ويشترك في نجاحها مدير HR (تصميم النظام) والمديرون التنفيذيون (التطبيق العادل).", "6) الخدمات والمزايا الاجتماعية: كالتأمين الصحي، التقاعد، الإجازات المدفوعة، والنوادي.", "7) تقييم الأداء (7 خطوات): قياس موضوعي لأداء الموظف مقارنة بالمعايير لتحديد الترقيات والحوافز والاحتياجات التدريبية.", "8) التدريب والتنمية: «التدريب» يرفع مهارات الوظيفة الحالية، بينما «التنمية» تُعِدّ الموظف لمسؤوليات ومناصب قيادية مستقبلية.", "9) تخطيط المسار الوظيفي: مساعدة الموظف على رسم مستقبله المهني بما يتواءم مع احتياجات المنظمة."]}, {"type": "example", "heading": "ثلاثة فروقات يركّز عليها الدكاترة في الفصل الثامن", "text": "1) وظيفة HR يمارسها كل مدير، أما إدارة HR فهي القسم المختص. 2) المرتب شهري ثابت للإداري، والأجر بالساعة أو القطعة للعامل. 3) التدريب يطوّر أداءك في وظيفتك اليوم، والتنمية تجهّزك لمنصب أعلى غداً."}]}], "essays": [{"q": "فرّق بين كل مما يلي في إدارة الموارد البشرية: (أ) وظيفة الموارد البشرية وإدارة الموارد البشرية، (ب) المرتب والأجر، (ج) التدريب والتنمية.", "keywords": ["كل مدير", "وحدة متخصصة", "شهري للإداريين", "ساعة أو قطعة للعمال", "الوظيفة الحالية", "مناصب مستقبلية"], "answer": "(أ) وظيفة HR هي النشاط البشري الذي يمارسه كل مدير مع فريقه، بينما إدارة HR هي الوحدة المتخصصة التي تضع السياسات وتقدم الدعم.\n(ب) المرتب تعويض ثابت يُدفع شهرياً للموظفين الإداريين والكتبيين، أما الأجر فيُحسب بالساعة أو اليوم أو القطعة للعمال.\n(ج) التدريب يهدف لإكساب مهارات للوظيفة الحالية، بينما التنمية تُعدّ الموظف لتولي مهام ومناصب أكبر في المستقبل."}, {"q": "اذكر ستاً من الوظائف التسع لإدارة الموارد البشرية مع شرح مختصر لوظيفة تحليل الوظيفة والاستقطاب والاختيار.", "keywords": ["تحليل الوظيفة", "التخطيط", "الاستقطاب والاختيار", "الأجور", "الحوافز", "تقييم الأداء", "التدريب", "المسار الوظيفي"], "answer": "من الوظائف التسع: تحليل ووصف الوظيفة، تخطيط الموارد البشرية، الاستقطاب والاختيار والتعيين، الأجور، الحوافز، تقييم الأداء، التدريب والتنمية، وتخطيط المسار الوظيفي.\n• تحليل الوظيفة: جمع معلومات عن الواجبات والمسؤوليات (الوصف الوظيفي) والمؤهلات اللازمة لشاغلها (المواصفات الوظيفية).\n• الاستقطاب والاختيار: الاستقطاب هو جذب المرشحين المؤهلين داخلياً أو خارجياً، والاختيار هو المفاضلة بينهم عبر الاختبارات والمقابلات لتعيين الأنسب."}]}, {"id": 9, "part": "الباب الثالث: وظائف المشروع", "title": "إدارة التسويق", "subtitle": "المفهوم والأهمية، المزيج التسويقي 4Ps و 7Ps، العملية الإدارية ومصفوفة الفرص، الرقابة التسويقية، وبحوث ونظم التسويق", "pages": "ص 185 – 207", "est_minutes": 40, "summary": "يختتم الفصل المقرر بواحدة من أكثر وظائف المشروع حيوية؛ يميّز بين التسويق والمفهوم التسويقي وإدارة التسويق، ويفصّل المزيج التسويقي الرباعي 4Ps والسباعي للخدمات 7Ps (بومز وبيتنر 1981)، ومصفوفة النجاح والجاذبية، وتجزئة السوق، والرقابة التسويقية الأربع، وبحوث التسويق ومثال Apple iPod، والتوجهات الرقمية المعاصرة.", "mindmap": {"center": "إدارة التسويق", "nodes": [{"title": "المفهوم والأهمية (4 مستويات)", "color": "#0071E3", "points": ["الجمعية الأمريكية وفيليب كوتلر: خلق وتبادل القيمة لإشباع حاجات العملاء", "الفرق بين: التسويق (النشاط) vs المفهوم التسويقي (فلسفة التركيز على العميل) vs إدارة التسويق (تخطيط وتنظيم ورقابة النشاط)", "الأهمية لـ 4 أطراف: المجتمع، المنظمة، الجهة المالكة، والمستهلك"], "tip": "المفهوم التسويقي الحديث يبدأ من «حاجة العميل» وليس من «المصنع»، على عكس مفهوم البيع التقليدي."}, {"title": "المزيج التسويقي 4Ps و 7Ps", "color": "#0D9488", "points": ["4Ps للسلع: المنتج (Product)، السعر (Price)، المكان/التوزيع (Place)، الترويج (Promotion)", "7Ps للخدمات (بومز وبيتنر 1981): + الأشخاص (People)، العمليات (Process)، الأدلة المادية (Physical Evidence)", "المزيج الترويجي الـ 5: الإعلان، البيع الشخصي، تنشيط المبيعات، العلاقات العامة، التسويق المباشر"], "tip": "احفظ تاريخ وأسماء واضعي الـ 7Ps: بومز وبيتنر (Booms & Bitner) عام 1981 بإضافة 3 عناصر للخدمات."}, {"title": "العملية الإدارية ومصفوفة الفرص", "color": "#5856D6", "points": ["مصفوفة النجاح والجاذبية (أ، ب، ج، د): المربع (أ) أعلى جاذبية ونجاح", "تجزئة السوق: تقسيم السوق الكلي لقطاعات متجانسة", "الاستراتيجية (خطة عامة طويلة) vs التكتيك (خطوات تنفيذية قصيرة)"], "tip": "في مصفوفة الفرص التسويقية: الفئة (أ) تمثل أفضل الفرص (جاذبية عالية + احتمالية نجاح عالية)، والفئة (د) هي الأضعف."}, {"title": "الرقابة التسويقية الـ 4", "color": "#D97706", "points": ["1) رقابة الخطة السنوية (تحليل المبيعات والحصة السوقية)", "2) رقابة الربحية (ربحية المنتج/المنطقة/العميل)", "3) رقابة الكفاءة (كفاءة قوى البيع والإعلان والتوزيع)", "4) الرقابة الاستراتيجية (التدقيق التسويقي الشامل)"], "tip": "جدول (9-1) يربط كل نوع رقابة تسويقية بالمسؤول عنه وهدفه؛ فالرقابة الاستراتيجية مسؤولية الإدارة العليا والمراجع التسويقي."}, {"title": "بحوث التسويق والتوجهات الحديثة", "color": "#DC2626", "points": ["بحوث تحديد المشكلات (مثل Apple iPod لاكتشاف فرص السوق) vs بحوث حل المشكلات", "نظم المعلومات التسويقية (تدفق مستمر) vs نظم دعم القرار («ماذا يحدث لو؟»)", "التوجهات الحديثة: الإنترنت، العالمية، مستودعات البيانات، الاستخبارات التنافسية"], "tip": "مثال الكتاب الشهير: استخدمت Apple بحوث السوق لتطوير جهاز iPod استجابة لحاجة المستهلكين."}]}, "lessons": [{"title": "1. مفهوم التسويق وأهميته، والمزيج التسويقي 4Ps و 7Ps", "badge": "محوري جداً", "blocks": [{"type": "concept", "heading": "الفرق بين المصطلحات الثلاثة", "text": "عرّف فيليب كوتلر والجمعية الأمريكية للتسويق التسويق بأنه عملية خلق وتوصيل وتبادل عروض ذات قيمة للعملاء والمجتمع. وهناك فرق دقيق بين: (1) التسويق: مجموعة الأنشطة التي تربط المنتج بالعميل، (2) المفهوم التسويقي: فلسفة إدارية تجعل إشباع حاجات المستهلك نقطة البداية لتحقيق الربح، (3) إدارة التسويق: تخطيط وتنظيم وتوجيه ورقابة الأنشطة التسويقية. وتتجلى أهميته على 4 مستويات: المجتمع، المنظمة، الجهة المالكة، والمستهلك."}, {"type": "compare", "headers": ["العنصر", "المضمون الأساسي في الكتاب", "تفاصيل هامة للاختبار"], "rows": [["1) المنتج (Product)", "السلع (استهلاكية أو صناعية) والخدمات والأفكار", "يشمل الجودة، التصميم، العلامة التجارية، التغليف، والضمان"], ["2) السعر (Price)", "القيمة النقدية التي يدفعها العميل مقابل المنتج", "له 3 أهداف تسعير (ربحية، مبيعات/حصة، بقاء) ويتأثر بـ 6 عوامل"], ["3) المكان/التوزيع (Place)", "إيصال المنتج للعميل في الوقت والمكان المناسبين", "3 قنوات رئيسية: مباشر (منتِج←مستهلك)، عبر تجار تجزئة، وعبر تجار جملة وتجزئة"], ["4) الترويج (Promotion)", "الاتصال الإقناعي لتعريف وإقناع المستهلك", "مزيجه الـ 5: الإعلان، البيع الشخصي، تنشيط المبيعات، العلاقات العامة، التسويق المباشر"], ["+ 3Ps للخدمات (7Ps)", "أضافها بومز وبيتنر (1981) لطبيعة الخدمات", "5) الأشخاص (People)، 6) العمليات (Process)، 7) الأدلة المادية (Physical Evidence)"]]}]}, {"title": "2. العملية الإدارية للتسويق، الرقابة التسويقية الـ 4، وبحوث ونظم التسويق", "badge": "مقالي متوقع", "blocks": [{"type": "list", "heading": "العملية الإدارية للتسويق ومصفوفة الفرص:", "items": ["تحليل الفرص التسويقية عبر «مصفوفة النجاح والجاذبية» ذات المربعات الأربعة: (أ) جاذبية عالية ونجاح عالٍ ← الأفضل والأولى بالاستثمار، (ب) جاذبية عالية ونجاح منخفض، (ج) جاذبية منخفضة ونجاح عالٍ، (د) جاذبية منخفضة ونجاح منخفض ← يُتجنب.", "تجزئة السوق (Market Segmentation): تقسيم السوق الكلي غير المتجانس إلى شرائح متجانسة لخدمة كل شريحة بمزيج مناسب.", "الفرق بين الاستراتيجية والتكتيك: الاستراتيجية توجه عام طويل الأجل لتحقيق الميزة التنافسية، والتكتيك إجراءات قصيرة الأجل لتنفيذ الاستراتيجية."]}, {"type": "list", "heading": "أنواع الرقابة التسويقية الأربعة (جدول 9-1):", "items": ["1) رقابة الخطة السنوية: تتأكد من تحقيق أهداف المبيعات والحصة السوقية (الإدارة العليا والوسطى).", "2) رقابة الربحية: تقيس ربحية كل منتج ومنطقة وقناة توزيع (المراقب التسويقي).", "3) رقابة الكفاءة: تقيّم كفاءة الإنفاق على الإعلان وقوى البيع والتوزيع.", "4) الرقابة الاستراتيجية: مراجعة شاملة لمدى استغلال المنظمة لأفضل الفرص (الإدارة العليا والمراجع التسويقي)."]}, {"type": "example", "heading": "مثال حي للـ 7Ps في الخدمات (مستشفى أو مقهى)", "text": "السلع تكتفي بـ 4Ps (منتج، سعر، مكان، ترويج)، لكن في مقهى أو عيادة أنت لا تلمس الخدمة قبل تجربتها، فتضيف 3Ps: تعامل الموظفين (الأشخاص)، سرعة وسلاسة الطلب (العمليات)، ونظافة المكان والديكور واللوحة (الأدلة المادية)."}, {"type": "concept", "heading": "بحوث التسويق، النظم، والتوجهات الحديثة", "text": "تنقسم بحوث التسويق إلى: (1) بحوث تحديد المشكلات (مثل دراسة السوق والطلب وتجربة Apple iPod في فهم حاجات المستهلك)، و(2) بحوث حل المشكلات (التسعير، الترويج، التوزيع، المنتج). وتوفر «نظم المعلومات التسويقية» تدفقاً مستمراً ومنتظماً للبيانات، بينما تتيح «نظم دعم القرار التسويقي» نماذج تفاعلية تجيب على سؤال «ماذا يحدث لو؟». ومن أبرز التوجهات الحديثة: التسويق عبر الإنترنت، العالمية، مستودعات البيانات (Data Warehouses)، والاستخبارات التنافسية."}]}], "essays": [{"q": "اشرح عناصر المزيج التسويقي الرباعي (4Ps)، وبيّن العناصر الثلاثة التي أضافها بومز وبيتنر (1981) للمزيج التسويقي السباعي للخدمات (7Ps).", "keywords": ["المنتج", "السعر", "المكان", "الترويج", "الأشخاص", "العمليات", "الأدلة المادية"], "answer": "• المزيج الرباعي (4Ps): (1) المنتج (سلعة أو خدمة)، (2) السعر (القيمة المقابلة)، (3) المكان/التوزيع (إيصاله للعميل)، (4) الترويج (الإعلان، البيع الشخصي، تنشيط المبيعات، العلاقات العامة، التسويق المباشر).\n• العناصر الثلاثة المضافة للخدمات (7Ps — بومز وبيتنر 1981): (5) الأشخاص (مقدمو الخدمة)، (6) العمليات (إجراءات تقديم الخدمة)، (7) الأدلة المادية (البيئة الملموسة والديكور والشعار التي تطمئن العميل)."}, {"q": "اذكر أنواع الرقابة التسويقية الأربعة، ووضّح الفرق بين بحوث تحديد المشكلات وبحوث حل المشكلات.", "keywords": ["الخطة السنوية", "الربحية", "الكفاءة", "الاستراتيجية", "تحديد المشكلات", "حل المشكلات"], "answer": "• أنواع الرقابة التسويقية الـ 4: (1) رقابة الخطة السنوية، (2) رقابة الربحية، (3) رقابة الكفاءة، (4) الرقابة الاستراتيجية.\n• بحوث تحديد المشكلات: تهدف لاكتشاف الفرص والتحديات الكامنة في السوق والحصة السوقية (كمثال Apple iPod).\n• بحوث حل المشكلات: تهدف لاتخاذ قرارات محددة حول عناصر المزيج التسويقي (تعديل السعر، اختيار قناة توزيع، تصميم حملة إعلانية)."}]}];
+    const TRAPS = [{"ch": 1, "title": "الفاعلية vs الكفاءة", "trap": "يأتي في الصح والخطأ: «الكفاءة تعني عمل الأشياء الصحيحة».", "truth": "خطأ! الكفاءة = عمل الأشياء بطريقة صحيحة (أقل تكلفة وهدر). أما الفاعلية = عمل الأشياء الصحيحة (تحقيق الأهداف)."}, {"ch": 1, "title": "خطأ مطبعي بالكتاب ص 15 (المستويات الإدارية)", "trap": "وردت عبارة «الإدارة الوسطى» خطأً تحت شرح الإدارة التنفيذية في الكتاب.", "truth": "المستوى الأدنى هو «الإدارة التنفيذية / الإشرافية» التي تشرف مباشرة على العاملين غير الإداريين وتحتاج أعلى مهارة فنية."}, {"ch": 1, "title": "المسؤولية القانونية في شركات الأشخاص vs الأموال", "trap": "الخلط بين مسؤولية الشريك المتضامن والشريك الموصي أو المساهم.", "truth": "المشروع الفردي وشركة التضامن: مسؤولية «غير محدودة» تمتد للأموال الخاصة (كمثال محمد سعيد 250 ألف / 100 ألف). أما المساهمة وذات المسؤولية المحدودة: مسؤولية «محدودة» بالحصص/الأسهم."}, {"ch": 2, "title": "خطأ مطبعي بالكتاب ص 43 (فايول vs تايلور)", "trap": "كُتب في الكتاب «هنري تايلور» خطأً عند تقسيم أنشطة المنظمة.", "truth": "احفظ القاعدة الذهبية: فريديريك تايلور = الإدارة العلمية (الوقت والحركة)، هنري فايول = النظرية الإدارية (5 وظائف و14 مبدأ)."}, {"ch": 2, "title": "كايزن vs إعادة الهندسة (الهندرة)", "trap": "الخلط بين التحسين التدريجي والتغيير الجذري في إدارة الجودة.", "truth": "كايزن = تحسين مستمر تدريجي صغير بمشاركة الجميع. إعادة الهندسة = إعادة تصميم جذرية وشاملة للعمليات."}, {"ch": 3, "title": "السياسة vs القاعدة vs الإجراء", "trap": "الاعتقاد بأن السياسة أمر صارم لا يقبل الاجتهاد.", "truth": "السياسة «مرنة» وتوجه التفكير؛ أما «القاعدة» فصارمة لا تقبل الاجتهاد (افعل أو لا تفعل)، و«الإجراء» خطوات متسلسلة للتنفيذ."}, {"ch": 4, "title": "إلغاء التنظيم غير الرسمي", "trap": "عبارة: «تستطيع الإدارة العليا إلغاء التنظيم غير الرسمي بقرار رسمي».", "truth": "خطأ! التنظيم غير الرسمي ظاهرة اجتماعية تلقائية لا يمكن إلغاؤها، بل يجب تفهمها وتوجيهها لخدمة أهداف المنظمة."}, {"ch": 5, "title": "القائد vs المدير + تكرار س4 وس5 بالكتاب ص124", "trap": "الخلط بين خصائص القائد والمدير، أو الارتباك من تكرار س4 وس5 بأسئلة الكتاب.", "truth": "المدير يحافظ على الوضع الراهن ويركز على الأنظمة والرقابة (الكفاءة)؛ القائد يتحدى الواقع ويركز على البشر والثقة والرؤية (الفاعلية)."}, {"ch": 6, "title": "أفضل نوع رقابة حسب التوقيت", "trap": "الظن بأن الرقابة البعدية هي الأفضل لأنها تقيس النتيجة النهائية.", "truth": "الرقابة القبلية (الوقائية) هي الأكثر كفاءة لأنها تمنع وقوع الخطأ والهدر قبل حدوثه أصلاً."}, {"ch": 7, "title": "القرارات المبرمجة vs غير المبرمجة + خطأ شكل ص 157", "trap": "نسبة القرارات غير المبرمجة للإدارة الدنيا، أو التباس عنوان شكل ص 157.", "truth": "المبرمجة = روتينية متكررة (إدارة تنفيذية). غير المبرمجة = جديدة معقدة (إدارة عليا). وشكل ص157 خاص بنظم المعلومات (ESS/ES/GSS) وليس عيوب الأسلوب الجماعي."}, {"ch": 8, "title": "المرتب vs الأجر — والتدريب vs التنمية", "trap": "استخدام المرتب والأجر أو التدريب والتنمية كمترادفين تماماً في الاختبار.", "truth": "المرتب: شهري ثابت للإداريين؛ الأجر: بالساعة/اليوم/القطعة للعمال. التدريب: للوظيفة الحالية؛ التنمية: لمناصب مستقبلية."}, {"ch": 9, "title": "المزيج 4Ps vs 7Ps ومصفوفة الفرص (أ، ب، ج، د)", "trap": "نسيان العناصر الثلاثة الإضافية للخدمات أو عكس مربع الفرص الأفضل.", "truth": "بومز وبيتنر (1981) أضافوا للخدمات: الأشخاص، العمليات، الأدلة المادية. وفي مصفوفة الفرص: الفئة (أ) هي الأعلى جاذبية والأعلى نجاحاً."}];
+    const RESCUE_PLAN = [{"minute": "الدقيقة 1 – 3", "title": "قواعد الذهب في الباب الأول (الفصل 1 و 2)", "items": ["الفاعلية = عمل الأشياء الصحيحة (الأهداف) | الكفاءة = عمل الأشياء بطريقة صحيحة (الموارد/التكلفة).", "المستويات: عليا (فكرية)، وسطى (تكتيكية)، تنفيذية (فنية) — والإنسانية متساوية في الثلاثة.", "الرواد: تايلور (علمية)، فايول (14 مبدأ)، فيبر (بيروقراطية)، مايو (هاوثورن)، ماسلو (هرم)، ماكريغور (X/Y)، فيدلر (موقفية)، ديمينج (PDCA).", "الشركات: تضامن وفردي = مسؤولية غير محدودة | مساهمة ومحدودة = مسؤولية محدودة."]}, {"minute": "الدقيقة 4 – 7", "title": "تثبيت التخطيط والتنظيم (الفصل 3 و 4)", "items": ["مدد التخطيط: طويل (3–10 سنوات)، متوسط (1–أقل من 3)، قصير (سنة فأقل).", "عناصر التخطيط: أهداف (SMART)، سياسات (مرنة)، قواعد (صارمة)، إجراءات (خطوات متسلسلة).", "التنظيم الرسمي (مخطط/سلطة منصب/11 مبدأ) vs غير الرسمي (تلقائي/لا يُلغى/حاجات اجتماعية).", "تصميم الخرائط: وظيفي (تخصص)، قطاعي (منتج/جغرافيا/عملاء)، مختلط (يدمجهما)."]}, {"minute": "الدقيقة 8 – 11", "title": "مفاتيح التوجيه والرقابة والقرارات (الفصل 5 و 6 و 7)", "items": ["القائد (بشر/ثقة/تغيير/رؤية) vs المدير (أنظمة/رقابة/استقرار/قصير المدى).", "قوة القائد: وظيفية 4 (شرعية، مكافأة، إكراه، معلومات) | شخصية 5 (خبرة، مرجعية، كاريزما، إقناع، علاقات).", "الرقابة 5 خطوات: معايير ← قياس ← تصويب ← حلول بديلة (11 أداة) ← متابعة. وأفضلها الوقائية/القبلية.", "القرارات: مبرمجة (روتينية/تنفيذية) vs غير مبرمجة (معقدة/عليا). ونظم القرار: DSS، ESS، ES، GSS."]}, {"minute": "الدقيقة 12 – 15", "title": "حسم وظائف المشروع: HR والتسويق (الفصل 8 و 9)", "items": ["HR: الوظيفة (يمارسها كل مدير) vs الإدارة (قسم متخصص). المرتب (شهري) vs الأجر (ساعة/قطعة). التدريب (حالي) vs التنمية (مستقبلي).", "التسويق 4Ps: منتج، سعر، مكان، ترويج (مزيجه الـ5). والخدمات 7Ps (+ أشخاص، عمليات، أدلة مادية — بومز وبيتنر 1981).", "الرقابة التسويقية الـ 4: خطة سنوية، ربحية، كفاءة، استراتيجية. ومصفوفة الفرص: (أ) هي الأعلى جاذبية ونجاحاً.", "تذكير أخير في المقالي: اكتب بنقاط مرقمة واضحة + عرّف المصطلح + اذكر مثالاً قصيراً لضمان الدرجة الكاملة."]}];
+    const QUESTIONS = [{"id": 1, "ch": 1, "type": "tf", "q": "تعني «الفاعلية» عمل الأشياء بطريقة صحيحة وبأقل تكلفة ممكنة.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: هذا تعريف «الكفاءة». أما الفاعلية فتعني «عمل الأشياء الصحيحة» أي مدى تحقيق الأهداف."}, {"id": 2, "ch": 1, "type": "tf", "q": "المهارة الإنسانية مطلوبة بدرجة متساوية ومرتفعة في جميع المستويات الإدارية الثلاثة.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: كل مدير في أي مستوى يتعامل مع البشر ويحتاج مهارات التواصل والتحفيز والقيادة."}, {"id": 3, "ch": 1, "type": "tf", "q": "تزداد حاجة الإدارة العليا إلى المهارات الفنية مقارنة بالإدارة التنفيذية.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: الإدارة العليا تحتاج أعلى قدر من المهارات «الفكرية والإدراكية»، بينما الإدارة التنفيذية تحتاج أعلى قدر من المهارات «الفنية»."}, {"id": 4, "ch": 1, "type": "tf", "q": "يُعدّ المشروع الفردي وشركة التضامن من المشروعات التي تكون فيها مسؤولية المالك غير محدودة.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: في المشروع الفردي وشركة التضامن تمتد المسؤولية إلى الأموال الشخصية للمالك/الشريك المتضامن لسداد ديون المشروع."}, {"id": 5, "ch": 1, "type": "tf", "q": "في شركة التوصية البسيطة، يحق للشريك الموصي التدخل في إدارة الشركة اليومية.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: الشريك الموصي يقدّم المال فقط ومسؤوليته محدودة بحصته ولا يتولى الإدارة؛ الإدارة من حق الشريك المتضامن."}, {"id": 6, "ch": 1, "type": "tf", "q": "تُعدّ الإدارة علماً وفناً في الوقت نفسه، كما أن المدير يُصنع بالتعليم والتدريب والخبرة.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: للإدارة نظريات ومبادئ علمية، وتطبيقها يتطلب فناً ومهارة شخصية تُصقل بالتعلم والتجربة."}, {"id": 7, "ch": 1, "type": "tf", "q": "تُصنّف الشركة ذات المسؤولية المحدودة ضمن شركات الأشخاص وليس شركات الأموال.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: تُصنّف في الكتاب ضمن «شركات الأموال» (مع المساهمة والتوصية بالأسهم) ومسؤولية الشريك فيها محدودة بحصته."}, {"id": 8, "ch": 1, "type": "tf", "q": "من ممارسات بيتر دراكر للمدير الفعال أنه يفكر ويتحدث بضمير «نحن» بدلاً من «أنا».", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: هذه هي الممارسة الثامنة لدى بيتر دراكر لتعزيز روح الفريق والانتماء للمنظمة."}, {"id": 9, "ch": 1, "type": "mcq", "q": "أيٌّ مما يلي ليس من الموارد الأربعة الأساسية للإدارة؟", "options": ["الموارد البشرية", "الموارد المعلوماتية", "الموارد الطبيعية الجغرافية", "الموارد المالية"], "ans": 2, "why": "الموارد الأربعة للإدارة في الكتاب هي: البشرية، المادية، المالية، والمعلوماتية."}, {"id": 10, "ch": 1, "type": "mcq", "q": "طبّق جاك ويلش في شركة جنرال إلكتريك قاعدة تقييم للمديرين تُعرف بنسبة:", "options": ["30 / 50 / 20", "20 / 70 / 10", "10 / 80 / 10", "25 / 50 / 25"], "ans": 1, "why": "قاعدة جاك ويلش الشهيرة هي (20 / 70 / 10): أعلى 20% للمكافأة والترقية، 70% للتطوير، وأدنى 10% للاستبعاد أو إعادة التأهيل."}, {"id": 11, "ch": 1, "type": "mcq", "q": "أيٌّ من التالي يُعدّ من «وظائف المشروع» وليس من «وظائف الإدارة»؟", "options": ["التخطيط", "التنظيم", "التسويق", "الرقابة"], "ans": 2, "why": "وظائف الإدارة (4): التخطيط، التنظيم، التوجيه، الرقابة. أما التسويق والمالية والإنتاج وHR والبحوث والتطوير فهي وظائف المشروع (5)."}, {"id": 12, "ch": 1, "type": "mcq", "q": "الشركة المستترة التي ليس لها شخصية اعتبارية مستقلة ولا سجل تجاري وتُنشأ غالباً لصفقة محددة هي:", "options": ["شركة التضامن", "شركة المحاصة", "شركة المساهمة", "الشركة ذات المسؤولية المحدودة"], "ans": 1, "why": "شركة المحاصة هي شركة أشخاص مستترة تقتصر على العلاقة بين الشركاء ولا تظهر للغير بشخصية اعتبارية."}, {"id": 13, "ch": 1, "type": "mcq", "q": "المستوى الإداري الذي يعمل كحلقة وصل ويترجم الخطط الاستراتيجية إلى خطط تكتيكية هو:", "options": ["الإدارة العليا", "الإدارة الوسطى", "الإدارة التنفيذية", "الجمعية العمومية"], "ans": 1, "why": "الإدارة الوسطى (مديرو الإدارات والفروع) تربط بين الإدارة العليا والتنفيذية وتترجم الاستراتيجيات إلى خطط تكتيكية."}, {"id": 14, "ch": 1, "type": "mcq", "q": "في مثال محمد سعيد (استثمار 250,000 ريال ومديونية إضافية 100,000 ريال)، متى لا يُطالب محمد بسداد الـ 100,000 من أمواله الخاصة؟", "options": ["إذا كان مشروعاً فردياً", "إذا كان شريكاً متضامناً", "إذا كانت شركة ذات مسؤولية محدودة أو مساهمة", "في جميع الأحوال يُطالب بها"], "ans": 2, "why": "في شركات الأموال (المساهمة وذات المسؤولية المحدودة) تقتصر مسؤولية الشريك على حصته المستثمرة فقط."}, {"id": 15, "ch": 1, "type": "mcq", "q": "أيٌّ مما يلي يُعدّ من أنماط المدير الفعال الأربعة المذكورة في الكتاب؟", "options": ["نمط الإكراه المطلق", "نمط التمكين", "نمط الانعزال", "نمط الفوضى الموجهة"], "ans": 1, "why": "الأنماط الأربعة للمدير الفعال في الكتاب هي: التمكين، المشاركة، الإرشاد، والسلطة بالموافقة."}, {"id": 16, "ch": 2, "type": "tf", "q": "يُعدّ فريديريك تايلور مؤسس مدرسة الإدارة العلمية، بينما وضع هنري فايول 14 مبدأً إدارياً.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: تايلور ركز على الإدارة العلمية ودراسة الوقت والحركة، وفايول وضع الوظائف الـ5 والمبادئ الـ14."}, {"id": 17, "ch": 2, "type": "tf", "q": "أثبتت تجارب الهاوثورن لإلتون مايو أن الإضاءة والأجر المادي هما العامل الوحيد المؤثر في الإنتاجية.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: أثبتت تجارب الهاوثورن أن العلاقات الاجتماعية والروح المعنوية والاهتمام بالعاملين تؤثر بقوة تفوق العوامل المادية وحدها."}, {"id": 18, "ch": 2, "type": "tf", "q": "تفترض نظرية (X) لدوغلاس ماكريغور أن الإنسان يحب العمل بطبعه ويميل لتحمل المسؤولية.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: هذا افتراض نظرية (Y) المتفائلة. أما نظرية (X) فتفترض أن الإنسان يكره العمل ويحتاج رقابة وعقاباً."}, {"id": 19, "ch": 2, "type": "tf", "q": "تؤكد المدرسة الموقفية (الظرفية) أنه توجد طريقة إدارية واحدة مثلى تصلح لجميع المنظمات.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: المدرسة الموقفية (فراد فيدلر) ترفض القالب الواحد وتؤكد أن الأسلوب الأمثل يعتمد على طبيعة الموقف والبيئة."}, {"id": 20, "ch": 2, "type": "tf", "q": "يهدف أسلوب «كايزن» إلى التغيير الجذري الشامل والمفاجئ لعمليات المنظمة دفعة واحدة.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: هذا تعريف «إعادة الهندسة» (الهندرة). أما «كايزن» فهو التحسين المستمر التدريجي الصغير."}, {"id": 21, "ch": 2, "type": "tf", "q": "تنظر مدرسة النظم (فون بيرتالانفي) إلى المنظمة بوصفها نظاماً مفتوحاً يتفاعل مع بيئته.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: المنظمة نظام مفتوح يتلقى مدخلات من البيئة ويعالجها ليقدم مخرجات مع تغذية راجعة."}, {"id": 22, "ch": 2, "type": "mcq", "q": "مؤسس النموذج البيروقراطي القائم على القواعد المكتوبة والتدرج الوظيفي والحيادية هو:", "options": ["إلتون مايو", "ماكس فيبر", "أبراهام ماسلو", "بيتر دراكر"], "ans": 1, "why": "ماكس فيبر هو عالم الاجتماع الألماني واضع النظرية البيروقراطية ضمن المدرسة الكلاسيكية."}, {"id": 23, "ch": 2, "type": "mcq", "q": "أيٌّ مما يلي يمثل الترتيب الصحيح لمراحل عجلة ديمينج (PDCA) لإدارة الجودة؟", "options": ["نفّذ ← خطط ← صحّح ← افحص", "خطط ← نفّذ ← افحص ← صحّح", "افحص ← خطط ← نفّذ ← صحّح", "خطط ← افحص ← صحّح ← نفّذ"], "ans": 1, "why": "عجلة ديمينج (PDCA): خطط (Plan) ← نفّذ (Do) ← افحص (Check) ← صحّح (Act)."}, {"id": 24, "ch": 2, "type": "mcq", "q": "في الإدارة الرشيقة (Lean)، الأداة التي تعني «الإنتاج في الوقت المحدد» لتقليل هدر المخزون هي:", "options": ["5S", "JIT", "SMED", "Jidoka"], "ans": 1, "why": "JIT تعني Just-In-Time أي الإنتاج في الوقت المحدد وبالكمية المطلوبة لتقليل تكلفة المخزون."}, {"id": 25, "ch": 2, "type": "mcq", "q": "صاحب «نظرية النضج» الذي انتقد المنظمة البيروقراطية لمعاملتها الموظف كطفل هو:", "options": ["كريس أرغيريس", "تشيستر برنارد", "هنري غانت", "روبرت أوين"], "ans": 0, "why": "كريس أرغيريس (المدرسة السلوكية) وضع نظرية النضج وتناول مفهوم التكلفة الغارقة."}, {"id": 26, "ch": 2, "type": "mcq", "q": "تقع «الحاجة إلى تحقيق الذات» في هرم أبراهام ماسلو للحاجات في:", "options": ["قاعدة الهرم", "المستوى الثاني", "منتصف الهرم", "قمة الهرم"], "ans": 3, "why": "ترتيب هرم ماسلو من القاعدة للقمة: فسيولوجية ← أمان ← اجتماعية ← تقدير ← تحقيق الذات."}, {"id": 27, "ch": 2, "type": "mcq", "q": "من ابتكر «خرائط الجدولة الزمنية للإنتاج» التي لا تزال تُستخدم في إدارة المشاريع حتى اليوم؟", "options": ["هنري غانت", "فرانك جيلبريث", "هيربرت سايمون", "فراد فيدلر"], "ans": 0, "why": "هنري غانت ابتكر خرائط غانت (Gantt Charts) لجدولة الأعمال وربط الأجر بالمكافأة."}, {"id": 28, "ch": 3, "type": "tf", "q": "التخطيط عملية مؤقتة تنتهي فور اعتماد الخطة وطباعتها.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: من أهم خصائص التخطيط «الاستمرارية» والتجدد المستمر مع تغير الظروف."}, {"id": 29, "ch": 3, "type": "tf", "q": "يغطي التخطيط طويل الأجل في الكتاب فترة زمنية تتراوح بين 3 إلى 10 سنوات.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: حسب الكتاب: طويل الأجل (3–10 سنوات)، متوسط (1–أقل من 3)، وقصير (سنة فأقل)."}, {"id": 30, "ch": 3, "type": "tf", "q": "تتسم «السياسات» بأنها أوامر صارمة ومحددة لا تسمح بأي قدر من الاجتهاد.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: هذا وصف «القواعد». أما السياسات فهي خطوط عريضة مرنة توجه التفكير وتسمح بالاجتهاد."}, {"id": 31, "ch": 3, "type": "tf", "q": "تُعدّ وظيفة التخطيط الوظيفة الأولى والأساس الذي تُبنى عليه الرقابة.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: التخطيط يضع الأهداف والمعايير التي تقيس الرقابة الأداء الفعلي بناءً عليها."}, {"id": 32, "ch": 3, "type": "tf", "q": "كلما اتجهنا إلى قاعدة هرم عناصر التخطيط (القواعد والإجراءات) زاد التفصيل وقلّ الشمول.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: الأهداف والسياسات في القمة أكثر شمولاً، بينما القواعد والإجراءات في القاعدة أكثر تفصيلاً."}, {"id": 33, "ch": 3, "type": "tf", "q": "تتولى الإدارة التنفيذية وضع التخطيط الاستراتيجي طويل الأجل للمنظمة.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: التخطيط الاستراتيجي من مسؤولية الإدارة العليا، بينما التخطيط التشغيلي من مسؤولية الإدارة التنفيذية."}, {"id": 34, "ch": 3, "type": "tf", "q": "يعني حرف (M) في معيار صياغة الأهداف SMART أن يكون الهدف قابلاً للقياس.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: M = Measurable (قابل للقياس الكمي أو النوعي للتحقق من إنجازه)."}, {"id": 35, "ch": 3, "type": "tf", "q": "مبدأ «كفاءة التخطيط» يعني أن تكون فوائد الخطة وعوائدها أكبر من تكلفة إعدادها وتنفيذها.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: الخطة الكفؤة تحقق عائداً يفوق التكاليف المادية والزمنية لإعدادها."}, {"id": 36, "ch": 3, "type": "mcq", "q": "الخطوة الأولى في عملية التخطيط المنهجية هي:", "options": ["جمع المعلومات", "تحديد الأهداف", "تقييم البدائل", "متابعة التنفيذ"], "ans": 1, "why": "تبدأ عملية التخطيط دائماً بتحديد الأهداف بوضوح، ثم جمع المعلومات، ثم وضع وتقييم البدائل."}, {"id": 37, "ch": 3, "type": "mcq", "q": "عبارة «يُمنع التدخين منعاً باتاً داخل مباني الشركة» تُصنّف ضمن عناصر التخطيط كـ:", "options": ["هدف", "سياسة", "قاعدة", "إجراء"], "ans": 2, "why": "لأنها أمر/نهي صارم ومحدد لا يحتمل الاجتهاد، فهي «قاعدة» (Rule)."}, {"id": 38, "ch": 3, "type": "mcq", "q": "الخطوات التفصيلية المرتبة زمنياً لصرف فاتورة أو تسجيل طالب جديد تُسمّى:", "options": ["السياسات", "القواعد", "الإجراءات", "الاستراتيجيات"], "ans": 2, "why": "الإجراءات (Procedures) هي سلسلة الخطوات التفصيلية المتتابعة لإنجاز عمل روتيني."}, {"id": 39, "ch": 3, "type": "mcq", "q": "التخطيط الذي يغطي فترة «سنة إلى أقل من 3 سنوات» وتنفذه غالباً الإدارة الوسطى هو:", "options": ["التخطيط طويل الأجل", "التخطيط متوسط الأجل", "التخطيط قصير الأجل", "التخطيط الطارئ"], "ans": 1, "why": "وفق تصنيف الكتاب الزمني: المتوسط من سنة إلى أقل من 3 سنوات."}, {"id": 40, "ch": 4, "type": "tf", "q": "ينشأ التنظيم غير الرسمي بقرار مكتوب ومعتمد من الإدارة العليا.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: التنظيم غير الرسمي ينشأ تلقائياً وعفوياً من العلاقات الاجتماعية بين العاملين."}, {"id": 41, "ch": 4, "type": "tf", "q": "يعني مبدأ «وحدة الأمر» أن يتلقى الموظف أوامره من رئيس واحد فقط منعاً للتضارب.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: وحدة الأمر تمنع الازدواجية وتضارب التوجيهات على المرؤوس."}, {"id": 42, "ch": 4, "type": "tf", "q": "عندما يفوّض المدير سلطته لأحد مرؤوسيه، فإن المسؤولية النهائية تسقط تماماً عن المدير.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: القاعدة الإدارية الذهبية: «السلطة تُفوّض، أما المسؤولية النهائية فلا تُفوّض وتبقى على عاتق المدير»."}, {"id": 43, "ch": 4, "type": "tf", "q": "تُعدّ الخريطة التنظيمية الرأسية (الهرمية) هي الشكل الأكثر شيوعاً واستخداماً في المنظمات.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: الخريطة الرأسية هي الأشهر لوضوح تدرج السلطة فيها من الأعلى للأسفل."}, {"id": 44, "ch": 4, "type": "tf", "q": "يُمكن للإدارة العليا إلغاء التنظيم غير الرسمي نهائياً بإصدار لائحة تمنع التجمعات.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: التنظيم غير الرسمي ظاهرة إنسانية طبيعية لا تُلغى، والقيادة الحكيمة تستثمره إيجابياً."}, {"id": 45, "ch": 4, "type": "tf", "q": "يُعدّ الدليل التنظيمي أشمل وأكثر تفصيلاً من الخريطة التنظيمية.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: الخريطة رسم تخطيطي مختصر، بينما الدليل التنظيمي وثيقة شاملة تضم الخريطة والوصف الوظيفي والصلاحيات."}, {"id": 46, "ch": 4, "type": "mcq", "q": "المبدأ التنظيمي الذي ينص على ضرورة التناسب بين صلاحيات الموظف وواجباته هو:", "options": ["نطاق الإشراف", "تكافؤ السلطة والمسؤولية", "المركزية المطلقة", "المرونة التنظيمية"], "ans": 1, "why": "لا يجوز محاسبة موظف على مسؤولية لم يُمنح السلطة الكافية لإنجازها."}, {"id": 47, "ch": 4, "type": "mcq", "q": "عدد المرؤوسين الذين يستطيع المدير الإشراف عليهم بكفاءة وفاعلية يُسمّى:", "options": ["التدرج الرئاسي", "نطاق الإشراف", "وحدة التوجيه", "التفويض"], "ans": 1, "why": "نطاق الإشراف (Span of Control) يحدد عدد التابعين المباشرين لمدير واحد."}, {"id": 48, "ch": 4, "type": "mcq", "q": "من عيوب الهيكل التنظيمي القطاعي (Divisional) مقارنة بالوظيفي:", "options": ["ضعف الاستجابة للعملاء", "ازدواجية الموارد والوظائف وارتفاع التكلفة", "عدم إمكانية تطبيقه جغرافياً", "انعدام التخصص"], "ans": 1, "why": "في الهيكل القطاعي تتكرر وظائف (مثل التسويق أو المالية) داخل كل قطاع مما يرفع التكلفة."}, {"id": 49, "ch": 4, "type": "mcq", "q": "الخريطة التنظيمية التي تضع الإدارة العليا في المركز وتتسع الدوائر نحو التنفيذ هي:", "options": ["الخريطة الرأسية", "الخريطة الأفقية", "الخريطة الدائرية", "الخريطة المصفوفية"], "ans": 2, "why": "الخريطة الدائرية تضع قمة الإدارة في المركز لإبراز التكامل والعمل الجماعي."}, {"id": 50, "ch": 4, "type": "mcq", "q": "تبدأ مراحل بناء الهيكل التنظيمي التسع بـ:", "options": ["تعيين الموظفين", "رسم الخريطة التنظيمية", "تحديد الأهداف الرئيسية للمنظمة", "إعداد الدليل التنظيمي"], "ans": 2, "why": "يُبنى الهيكل التنظيمي لخدمة الأهداف؛ لذا تبدأ المراحل بتحديد الأهداف ثم حصر الأنشطة."}, {"id": 51, "ch": 5, "type": "tf", "q": "يركز القائد على البشر وبناء الثقة وإحداث التغيير، بينما يركز المدير على الأنظمة والرقابة.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: هذا جوهر جدول المقارنة بين القائد والمدير في الكتاب ص118."}, {"id": 52, "ch": 5, "type": "tf", "q": "تستمر «القوة الشرعية» مع القائد حتى بعد تركه لمنصبه الإداري.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: القوة الشرعية من مصادر «القوة الوظيفية» المرتبطة بالمنصب وتزول بزواله؛ أما قوة الخبرة والمرجعية فهي شخصية وباقية."}, {"id": 53, "ch": 5, "type": "tf", "q": "تُعدّ «قوة الخبرة» و«القوة المرجعية» من مصادر القوة الشخصية للقائد.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: القوة الشخصية تشمل الخبرة، المرجعية، الكاريزما، الإقناع، والعلاقات."}, {"id": 54, "ch": 5, "type": "tf", "q": "تعتمد «الرئاسة» على القبول الطوعي والإقناع، بينما تعتمد «القيادة» على السلطة الرسمية فقط.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ (معكوسة!): الرئاسة تُمنح بسلطة رسمية من أعلى، بينما القيادة تُكتسب بالتأثير والقبول الطوعي من الأتباع."}, {"id": 55, "ch": 5, "type": "tf", "q": "ترى النظرية الموقفية في القيادة أن النمط القيادي الأمثل يتغير بتغير الموقف ومستوى نضج الأتباع.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: لا يوجد نمط قيادي واحد مثالي لكل المواقف وفق النظرية الموقفية."}, {"id": 56, "ch": 5, "type": "tf", "q": "في عملية الاتصال الإداري، تُعدّ «التغذية الراجعة» العنصر الحاسم للتأكد من فهم المستقبل للرسالة.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: التغذية الراجعة تغلق دائرة الاتصال وتكشف مدى وصول المعنى المقصود بدقة."}, {"id": 57, "ch": 5, "type": "tf", "q": "الاتصال الصاعد هو انتقال الأوامر والتعليمات من الإدارة العليا إلى المرؤوسين.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: انتقال الأوامر من أعلى لأسفل هو «الاتصال النازل»؛ أما «الصاعد» فينقل التقارير والمقترحات من المرؤوسين للإدارة."}, {"id": 58, "ch": 5, "type": "tf", "q": "تفترض «نظرية السمات» في القيادة أن القادة يُولدون بصفات فطرية تميزهم عن غيرهم.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: ركزت نظرية السمات على الصفات الفطرية والشخصية، وانتُقدت لإهمالها دور الموقف والتدريب."}, {"id": 59, "ch": 5, "type": "mcq", "q": "أيٌّ مما يلي يُعدّ من مصادر «القوة الوظيفية» (الرسمية) للقائد؟", "options": ["قوة الخبرة", "القوة المرجعية", "قوة الإكراه والعقاب", "الكاريزما"], "ans": 2, "why": "المصادر الوظيفية الـ4 هي: الشرعية، المكافأة، الإكراه/العقاب، والمعلومات/الموقع."}, {"id": 60, "ch": 5, "type": "mcq", "q": "القيادة التي تُلهم الأتباع برؤية استثنائية لتجاوز مصالحهم الذاتية وإحداث نقلة نوعية هي:", "options": ["القيادة التبادلية", "القيادة التحويلية", "القيادة البيروقراطية", "القيادة التسلطية"], "ans": 1, "why": "القيادة التحويلية (Transformational) تصنع التغيير والإلهام، أما التبادلية فتقوم على المقايضة (أداء مقابل مكافأة)."}, {"id": 61, "ch": 5, "type": "mcq", "q": "تتكون عملية القيادة من ثلاثة عناصر رئيسية هي:", "options": ["المدير، الميزانية، الخطة", "القائد، الأتباع، والموقف/الهدف", "السلطة، العقاب، والرقابة", "المبنى، الهيكل، واللوائح"], "ans": 1, "why": "لا تقوم القيادة إلا بوجود قائد مؤثر، وأتباع، وموقف أو هدف مشترك."}, {"id": 62, "ch": 5, "type": "mcq", "q": "الاتصال الذي يتم بين مديري الإدارات في نفس المستوى الإداري لتنسيق الأعمال يُسمّى:", "options": ["اتصالاً نازلاً", "اتصالاً صاعداً", "اتصالاً أفقياً", "اتصالاً عشوائياً"], "ans": 2, "why": "الاتصال الأفقي يربط الوحدات والأقسام المتساوية في المستوى التنظيمي لتعزيز التنسيق."}, {"id": 63, "ch": 6, "type": "tf", "q": "يمكن ممارسة وظيفة الرقابة بفاعلية حتى في حال عدم وجود تخطيط أو معايير مسبقة.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: التخطيط والرقابة توأمان لا ينفصلان؛ بدون معايير موضوعة في الخطة لا يوجد أساس لقياس الأداء."}, {"id": 64, "ch": 6, "type": "tf", "q": "تُعدّ «الرقابة القبلية (الوقائية)» أفضل من الرقابة البعدية لأنها تمنع وقوع الخطأ قبل حدوثه.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: الوقاية قبل التنفيذ توفر تكلفة التالف والوقت مقارنة باكتشاف الخطأ بعد فوات الأوان."}, {"id": 65, "ch": 6, "type": "tf", "q": "تُصنّف «الروح المعنوية ورضا العملاء» ضمن المعايير الرقابية المادية (الكمية).", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: تُصنّف ضمن المعايير «غير المادية (النوعية)» لصعوبة قياسها رقمياً بشكل مباشر."}, {"id": 66, "ch": 6, "type": "tf", "q": "يعني مبدأ «اقتصادية الرقابة» أن تكون تكلفة النظام الرقابي أقل من العائد المتحقق منه.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: لا جدوى من نظام رقابي يكلف المنظمة أكثر مما يحفظه لها من خسائر."}, {"id": 67, "ch": 6, "type": "tf", "q": "تحتاج الإدارة العليا إلى تقارير رقابية تفصيلية يومية لكل عامل على حدة.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: وفق جدول (6-1)، الإدارة العليا تحتاج تقارير «إجمالية وملخصة»، بينما الإدارة التنفيذية تحتاج تقارير «تفصيلية ويومية»."}, {"id": 68, "ch": 6, "type": "tf", "q": "الرقابة التي تقوم بها الجهات الحكومية أو مكاتب المراجعة القانونية المستقلة تُعدّ رقابة خارجية.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: الرقابة حسب المصدر تنقسم لداخلية (من داخل المنظمة) وخارجية (من جهات مستقلة خارجها)."}, {"id": 69, "ch": 6, "type": "mcq", "q": "الخطوة الأولى في عملية الرقابة هي:", "options": ["تصويب الانحرافات", "وضع المعايير الرقابية", "المتابعة", "تطبيق الجزاءات"], "ans": 1, "why": "تبدأ الرقابة بوضع المعايير، ثم قياس الأداء الفعلي، ثم تصويب الانحرافات، فالحلول البديلة، فالمتابعة."}, {"id": 70, "ch": 6, "type": "mcq", "q": "الجرد غير المعلن لصندوق النقدية في أحد الفروع يُصنّف حسب معيار «التنظيم» كرقابة:", "options": ["دورية", "مستمرة", "مفاجئة", "قبلية"], "ans": 2, "why": "الرقابة المفاجئة تتم دون إشعار مسبق لكشف أي تلاعب أو خلل حقيقي."}, {"id": 71, "ch": 6, "type": "mcq", "q": "أيٌّ مما يلي يُعدّ من الأدوات الرقابية الـ 11 المذكورة في الكتاب؟", "options": ["الموازنات التقديرية ونقطة التعادل", "التنظيم غير الرسمي", "هرم ماسلو", "المزيج الترويجي"], "ans": 0, "why": "الموازنات التقديرية، نقطة التعادل، النسب المالية، التقارير، والمراجعة الداخلية والخارجية من أبرز أدوات الرقابة."}, {"id": 72, "ch": 6, "type": "mcq", "q": "يتكون «نظام الرقابة» من ثلاثة عناصر رئيسية متسلسلة هي:", "options": ["مدخلات ← عمليات ← مخرجات", "تخطيط ← تنظيم ← تسويق", "أفراد ← مبانٍ ← أسهم", "سعر ← منتج ← ترويج"], "ans": 0, "why": "كأي نظام، يتكون نظام الرقابة من مدخلات (معايير وبيانات)، عمليات (قياس ومقارنة)، ومخرجات (تقارير وتصحيح)."}, {"id": 73, "ch": 7, "type": "tf", "q": "تُتخذ القرارات غير المبرمجة غالباً في الإدارة العليا وتتعامل مع مشكلات جديدة ومعقدة.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: القرارات غير المبرمجة غير روتينية ولا توجد لها قواعد جاهزة، فتتولاها الإدارة العليا."}, {"id": 74, "ch": 7, "type": "tf", "q": "من مزايا الأسلوب الجماعي في اتخاذ القرار أنه يوفر الوقت ويُسرّع إصدار القرار مقارنة بالفردي.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: استهلاك الوقت والبطء من أبرز «عيوب» الأسلوب الجماعي وليس مزاياه."}, {"id": 75, "ch": 7, "type": "tf", "q": "تُعدّ عملية اتخاذ القرار محوراً مشتركاً يتخلل جميع وظائف الإدارة ووظائف المشروع.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: المدير يتخذ قرارات في التخطيط والتنظيم والتوجيه والرقابة وفي التسويق والمالية وغيرها."}, {"id": 76, "ch": 7, "type": "tf", "q": "تختزن «النظم الخبيرة (ES)» معرفة وخبرة المتخصصين البشريين لتقديم توصيات للقرارات.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: Expert Systems تحاكي تفكير الخبير البشري في مجال تخصصي محدد."}, {"id": 77, "ch": 7, "type": "tf", "q": "تُصنّف التغيرات التشريعية والقانونية وضغوط المنافسة ضمن المعوقات الداخلية لاتخاذ القرار.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: هذه «معوقات خارجية» نابعة من البيئة المحيطة؛ أما الداخلية فتشمل الموارد المالية والبشرية والفنية داخل المنظمة."}, {"id": 78, "ch": 7, "type": "tf", "q": "تتمتع القرارات المبرمجة بقواعد وإجراءات جاهزة ومحددة مسبقاً لتكرار حدوثها.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: مثل صرف الرواتب أو الموافقة على الإجازات الاعتيادية."}, {"id": 79, "ch": 7, "type": "mcq", "q": "الخطوة الأولى في عملية اتخاذ القرار السليم هي:", "options": ["تطوير البدائل", "تشخيص وتحديد المشكلة الحقيقية", "اختيار البديل الأرخص", "متابعة التنفيذ"], "ans": 1, "why": "التشخيص الدقيق للمشكلة (والتمييز بينها وبين أعراضها) هو نصف الحل وأول خطوة."}, {"id": 80, "ch": 7, "type": "mcq", "q": "النظام المعلوماتي الذي يدعم الإدارة العليا بلوحات مؤشرات ملخصة للقرارات الاستراتيجية هو:", "options": ["DSS", "ESS", "ES", "GSS"], "ans": 1, "why": "ESS تعني Executive Support Systems (نظم دعم الإدارة العليا/التنفيذيين)."}, {"id": 81, "ch": 7, "type": "mcq", "q": "أيٌّ مما يلي يُعدّ من «عيوب» الأسلوب الجماعي في اتخاذ القرار؟", "options": ["تنوع الخبرات والمعارف", "زيادة قبول الموظفين للقرار", "تشتت المسؤولية وهيمنة بعض الأعضاء", "توليد بدائل أكثر إبداعاً"], "ans": 2, "why": "تشتت المسؤولية، هيمنة بعض الأعضاء، والبطء هي العيوب الثلاثة الرئيسية للأسلوب الجماعي."}, {"id": 82, "ch": 7, "type": "mcq", "q": "قرار اندماج شركة كبرى مع شركة منافسة يُصنّف كقرار:", "options": ["مبرمج وتشغيلي", "غير مبرمج واستراتيجي", "روتيني وتنفيذي", "وسائل قصيرة الأجل"], "ans": 1, "why": "لأنه قرار فريد ومعقد وبعيد الأثر تتخذه الإدارة العليا، فهو غير مبرمج واستراتيجي."}, {"id": 83, "ch": 8, "type": "tf", "q": "يمارس «وظيفة الموارد البشرية» كل مدير في موقعه، بينما «إدارة الموارد البشرية» هي الوحدة المتخصصة.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: هذا هو التمييز الجوهري في بداية الفصل الثامن."}, {"id": 84, "ch": 8, "type": "tf", "q": "يُقصد بـ «المرتب» التعويض الذي يُحسب للعمال على أساس الساعة أو اليوم أو القطعة.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ (معكوسة!): هذا تعريف «الأجر». أما «المرتب» فيُدفع غالباً بشكل شهري ثابت للموظفين الإداريين والكتبيين."}, {"id": 85, "ch": 8, "type": "tf", "q": "يركز «التدريب» على مهارات الوظيفة الحالية، بينما تركز «التنمية» على إعداد الموظف لمناصب مستقبلية.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: التدريب قصير المدى للوظيفة الحالية، والتنمية طويلة المدى للارتقاء القيادي والوظيفي."}, {"id": 86, "ch": 8, "type": "tf", "q": "يُعدّ توفير السكن أو التأمين الطبي أو السيارة للموظف من أشكال التعويض «العيني».", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: التعويض النقدي مال مباشر، والتعويض العيني منافع ومزايا غير نقدية."}, {"id": 87, "ch": 8, "type": "tf", "q": "يسبق «الاختيار والتعيين» عملية «الاستقطاب» في وظائف إدارة الموارد البشرية.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: أولاً يتم «الاستقطاب» لجذب المرشحين المؤهلين، ثم «الاختيار» للمفاضلة بينهم، ثم «التعيين»."}, {"id": 88, "ch": 8, "type": "tf", "q": "تُشير «نظرية صفيحة الزبالة» (Garbage Can Theory) إلى التداخل العشوائي للمشكلات والحلول في المنظمات المعقدة.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: وردت هذه النظرية في الفصل الثامن ضمن التطور والتحديات التنظيمية."}, {"id": 89, "ch": 8, "type": "mcq", "q": "العملية التي ينتج عنها «الوصف الوظيفي» و«المواصفات الوظيفية» هي:", "options": ["تقييم الأداء", "تحليل الوظيفة", "تخطيط المسار الوظيفي", "الخدمات والمزايا"], "ans": 1, "why": "تحليل الوظيفة يجمع بيانات الوظيفة ليخرج الوصف (المهام) والمواصفات (شروط شاغلها)."}, {"id": 90, "ch": 8, "type": "mcq", "q": "الأهمية الأربع لإدارة الموارد البشرية تهدف لبناء مورد بشري:", "options": ["مستقر، كفء، فعال، ومتكيف", "رخيص، مؤقت، مركزي، وبيروقراطي", "فردي، صامت، روتيني، ومنفذ", "عشوائي، سريع، غير رسمي، ومكلف"], "ans": 0, "why": "الركائز الأربع في الكتاب: مورد بشري مستقر، كفء، فعال، ومتكيف."}, {"id": 91, "ch": 8, "type": "mcq", "q": "عدد خطوات «تخطيط الموارد البشرية» وخطوات «تقييم الأداء» في الكتاب على الترتيب هو:", "options": ["3 و 4 خطوات", "8 و 7 خطوات", "2 و 2 خطوتان", "15 و 12 خطوة"], "ans": 1, "why": "فصّل الكتاب 8 خطوات لتخطيط الموارد البشرية و7 خطوات لتقييم الأداء."}, {"id": 92, "ch": 8, "type": "mcq", "q": "من أنماط تنظيم إدارة الموارد البشرية الأربعة في الكتاب:", "options": ["المركزية، الأقسام، المصانع، والمختلط", "الهرمي، الدائري، المصفوفي، والقطاعي", "الاستراتيجي، التكتيكي، التشغيلي، والطارئ", "النقدي، العيني، الفردي، والجماعي"], "ans": 0, "why": "الأنماط الأربعة المذكورة لتنظيم إدارة HR هي: المركزية، الأقسام، المصانع، والمختلط."}, {"id": 93, "ch": 9, "type": "tf", "q": "يبدأ «المفهوم التسويقي الحديث» من المصنع والمنتج ثم محاولة إقناع المستهلك بشرائه بأي طريقة.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: هذا مفهوم «البيع التقليدي». أما المفهوم التسويقي الحديث فيبدأ بدراسة حاجات ورغبات العميل أولاً."}, {"id": 94, "ch": 9, "type": "tf", "q": "أضاف بومز وبيتنر (1981) ثلاثة عناصر للمزيج التسويقي للخدمات هي: الأشخاص، العمليات، والأدلة المادية.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: لتصبح عناصر المزيج التسويقي للخدمات 7Ps بدلاً من 4Ps."}, {"id": 95, "ch": 9, "type": "tf", "q": "في مصفوفة النجاح والجاذبية للفرص التسويقية، تمثل الفئة (د) أفضل الفرص وأعلاها جاذبية ونجاحاً.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: الفئة (أ) هي الأعلى جاذبية والأعلى نجاحاً؛ أما الفئة (د) فهي الأقل جاذبية ونجاحاً."}, {"id": 96, "ch": 9, "type": "tf", "q": "يُعدّ الإعلان والبيع الشخصي وتنشيط المبيعات والعلاقات العامة والتسويق المباشر عناصر المزيج الترويجي الخمسة.", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: هذه هي العناصر الخمسة للمزيج الترويجي (Promotion Mix)."}, {"id": 97, "ch": 9, "type": "tf", "q": "تُجيب «نظم دعم القرار التسويقي» على أسئلة تفاعلية من نوع «ماذا يحدث لو؟».", "options": ["صح", "خطأ"], "ans": 0, "why": "صح: بخلاف نظم المعلومات التسويقية التي توفر تدفقاً روتينياً للبيانات، تتيح نظم دعم القرار محاكاة السيناريوهات."}, {"id": 98, "ch": 9, "type": "tf", "q": "تعني «تجزئة السوق» بيع منتج واحد بنفس المواصفات والسعر لجميع سكان العالم دون تمييز.", "options": ["صح", "خطأ"], "ans": 1, "why": "خطأ: تجزئة السوق تعني تقسيم السوق الكلي غير المتجانس إلى شرائح متجانسة لخدمة كل شريحة بما يناسبها."}, {"id": 99, "ch": 9, "type": "mcq", "q": "أيٌّ مما يلي ليس من عناصر المزيج التسويقي الرباعي التقليدي (4Ps)؟", "options": ["المنتج (Product)", "السعر (Price)", "العمليات (Process)", "الترويج (Promotion)"], "ans": 2, "why": "العمليات (Process) من العناصر الثلاثة الإضافية في المزيج السباعي للخدمات (7Ps)."}, {"id": 100, "ch": 9, "type": "mcq", "q": "الرقابة التسويقية التي تتولى المراجعة الشاملة لمدى استغلال المنظمة لأفضل الفرص التسويقية هي:", "options": ["رقابة الخطة السنوية", "رقابة الربحية", "رقابة الكفاءة", "الرقابة الاستراتيجية"], "ans": 3, "why": "الرقابة الاستراتيجية (التدقيق التسويقي الشامل) تتولاها الإدارة العليا والمراجع التسويقي."}, {"id": 101, "ch": 9, "type": "mcq", "q": "استخدم الكتاب مثال جهاز (Apple iPod) لتوضيح دور:", "options": ["بحوث تحديد المشكلات والفرص التسويقية", "الرقابة على المخزون", "الهيكل التنظيمي الوظيفي", "نظرية صفيحة الزبالة"], "ans": 0, "why": "استُشهد بتجربة Apple iPod في الفصل التاسع ضمن بحوث التسويق (تحديد المشكلات والفرص)."}, {"id": 102, "ch": 9, "type": "mcq", "q": "تتجلى أهمية التسويق في الكتاب على أربعة مستويات هي:", "options": ["المجتمع، المنظمة، الجهة المالكة، والمستهلك", "المصنع، المستودع، الشاحنة، والمتجر", "الموظف، المدير، المشرف، والعميل", "الإعلان، السعر، التغليف، والضمان"], "ans": 0, "why": "المستويات الأربعة لأهمية التسويق في الكتاب: المجتمع، المنظمة، الجهة المالكة، والمستهلك."}, {"id": 103, "ch": 9, "type": "mcq", "q": "من التوجهات الحديثة في نظم وبحوث التسويق المذكورة في نهاية الفصل التاسع:", "options": ["مستودعات البيانات والاستخبارات التنافسية", "البيع بالمقايضة التقليدية", "إلغاء التسويق الإلكتروني", "الاعتماد على الورق فقط"], "ans": 0, "why": "التوجهات الحديثة الأربع: الإنترنت، العالمية، مستودعات البيانات، والاستخبارات التنافسية."}, {"id": 104, "ch": 9, "type": "mcq", "q": "التسويق عبر «تجار الجملة ثم تجار التجزئة ثم المستهلك» يُصنّف ضمن عنصر:", "options": ["المنتج", "السعر", "المكان (قنوات التوزيع)", "الأدلة المادية"], "ans": 2, "why": "قنوات التوزيع الثلاث (المباشر، عبر التجزئة، عبر الجملة والتجزئة) تندرج تحت عنصر المكان (Place)."}];
+
+    const STORAGE_KEY = IS_FREE_SAMPLE ? 'roshd_mgmt_free_v2' : 'roshd_mgmt_full_v2';
+    const DEFAULT_EXAM_ISO = '2026-12-31T13:00';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        theme: 'light',
+        examDate: DEFAULT_EXAM_ISO,
+        completedChapters: [],
+        quizAnswers: {},
+        masteredEssays: [],
+        pomoSessions: 0,
+        charterAccepted: false
+      };
+    }
+
+    let state = loadState();
+    let activeView = 'home';
+    let activeChapterId = 1;
+    let activeChapterSubTab = 'map'; // 'map' | 'lessons' | 'practice'
+    let activeMindNodeIdx = 0;
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      const m = document.getElementById('toastMsg');
+      if (!t || !m) return;
+      m.textContent = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        t.classList.add('hidden');
+        t.classList.remove('flex');
+      }, 2400);
+    }
+
+    function copyText(text, label) {
+      const clean = text.replace(/\s+/g, '');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(clean).then(() => showToast('تم نسخ ' + label)).catch(() => fallbackCopy(clean, label));
+      } else {
+        fallbackCopy(clean, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('تم نسخ ' + label); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // --- Theme ---
+    function applyTheme() {
+      const root = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      if (state.theme === 'dark') {
+        root.classList.add('dark');
+        if (icon) icon.textContent = '☀️';
+      } else {
+        root.classList.remove('dark');
+        if (icon) icon.textContent = '🌙';
+      }
+    }
+
+    // --- Countdown ---
+    function updateCountdown() {
+      const targetStr = state.examDate || DEFAULT_EXAM_ISO;
+      const target = new Date(targetStr);
+      const now = new Date();
+      let diff = target.getTime() - now.getTime();
+      if (isNaN(diff) || diff < 0) diff = 0;
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+
+      const lbl = document.getElementById('examDateLabel');
+      if (lbl && !isNaN(target.getTime())) {
+        try {
+          lbl.textContent = target.toLocaleDateString('ar-SA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' • ' + target.toLocaleTimeString('ar-SA', { hour: 'numeric', minute: '2-digit' });
+        } catch (e) {
+          lbl.textContent = targetStr.replace('T', ' • ');
+        }
+      }
+    }
+
+    // --- Pomodoro Timer ---
+    let pomoPresetMin = 25;
+    let pomoBreakMin = 5;
+    let pomoIsBreak = false;
+    let pomoSecondsLeft = 25 * 60;
+    let pomoInterval = null;
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.25);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.6);
+      } catch (e) {}
+    }
+
+    function renderPomo() {
+      const mins = Math.floor(pomoSecondsLeft / 60);
+      const secs = pomoSecondsLeft % 60;
+      const str = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+      document.getElementById('pomoMainDisplay').textContent = str;
+      document.getElementById('pomoHeaderDisplay').textContent = str;
+      document.getElementById('pomoSessions').textContent = state.pomoSessions || 0;
+      document.getElementById('pomoModeLabel').textContent = pomoIsBreak ? 'استراحة قصيرة' : 'جلسة تركيز';
+      document.getElementById('pomoToggleBtn').textContent = pomoInterval ? 'إيقاف مؤقت' : 'ابدأ';
+      const dot = document.getElementById('pomoDot');
+      if (dot) {
+        dot.className = pomoInterval ? 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse' : 'w-2 h-2 rounded-full bg-neutral-400';
+      }
+    }
+
+    function togglePomo() {
+      if (pomoInterval) {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        renderPomo();
+        return;
+      }
+      pomoInterval = setInterval(() => {
+        if (pomoSecondsLeft > 0) {
+          pomoSecondsLeft--;
+          renderPomo();
+        } else {
+          clearInterval(pomoInterval);
+          pomoInterval = null;
+          playChime();
+          if (!pomoIsBreak) {
+            state.pomoSessions = (state.pomoSessions || 0) + 1;
+            saveState();
+            pomoIsBreak = true;
+            pomoSecondsLeft = pomoBreakMin * 60;
+            showToast('أحسنت! أتممت جلسة تركيز — خذ استراحة قصيرة.');
+          } else {
+            pomoIsBreak = false;
+            pomoSecondsLeft = pomoPresetMin * 60;
+            showToast('انتهت الاستراحة — جاهز لجلسة تركيز جديدة.');
+          }
+          renderPomo();
+        }
+      }, 1000);
+      renderPomo();
+    }
+
+    function resetPomo() {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      pomoIsBreak = false;
+      pomoSecondsLeft = pomoPresetMin * 60;
+      renderPomo();
+    }
+
+    // --- Readiness Gauge ---
+    function updateReadiness() {
+      const totalChapters = IS_FREE_SAMPLE ? 1 : CHAPTERS.length;
+      const doneCh = (state.completedChapters || []).filter(id => !IS_FREE_SAMPLE || id === 1).length;
+      const availQs = IS_FREE_SAMPLE ? QUESTIONS.filter(q => q.ch === 1) : QUESTIONS;
+      const correctQs = availQs.filter(q => state.quizAnswers && state.quizAnswers[q.id] === q.ans).length;
+      const availEssays = (IS_FREE_SAMPLE ? [CHAPTERS[0]] : CHAPTERS).reduce((acc, c) => acc + c.essays.length, 0);
+      const doneEssays = (state.masteredEssays || []).length;
+
+      const chScore = totalChapters ? (doneCh / totalChapters) * 40 : 0;
+      const qScore = availQs.length ? (correctQs / availQs.length) * 40 : 0;
+      const eScore = availEssays ? (Math.min(doneEssays, availEssays) / availEssays) * 20 : 0;
+      const pct = Math.min(100, Math.round(chScore + qScore + eScore));
+
+      document.getElementById('statChapters').textContent = doneCh + '/' + totalChapters;
+      document.getElementById('statQuiz').textContent = correctQs + '/' + availQs.length;
+      document.getElementById('statEssays').textContent = Math.min(doneEssays, availEssays) + '/' + availEssays;
+      document.getElementById('readinessPct').textContent = pct + '%';
+
+      const arc = document.getElementById('readinessArc');
+      if (arc) {
+        const circumference = 207.35;
+        arc.style.strokeDashoffset = String(circumference - (circumference * pct) / 100);
+      }
+    }
+
+    // --- Top-Level View Router ---
+    function setView(viewName) {
+      activeView = viewName;
+      document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.dataset.nav === viewName) {
+          btn.classList.add('nav-active');
+        } else {
+          btn.classList.remove('nav-active');
+        }
+      });
+
+      if (viewName === 'chapters') {
+        renderChapterNav();
+        renderChapterReader();
+      }
+      if (viewName === 'essays') renderEssays();
+      if (viewName === 'bank') renderBank();
+      if (viewName === 'traps') renderTraps();
+      if (viewName === 'mock') renderMockHome();
+      if (viewName === 'rescue') renderRescue();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- Lock Gate Helper ---
+    function renderLockedCard(title, desc) {
+      return `
+        <div class="relative overflow-hidden rounded-3xl border border-[#0071E3]/25 bg-gradient-to-br from-white via-[#F5F8FF] to-[#EEF4FF] dark:from-[#1C1C1E] dark:via-[#161B26] dark:to-[#111827] p-8 sm:p-10 text-center space-y-4">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-[#0071E3]/10 text-[#0071E3] dark:text-[#2997FF] flex items-center justify-center text-2xl">🔒</div>
+          <h3 class="text-xl sm:text-2xl font-bold">${title}</h3>
+          <p class="text-sm text-[#6E6E73] dark:text-[#A1A1A6] max-w-lg mx-auto leading-relaxed">${desc}</p>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold pt-1">
+            <span class="px-3 py-1 rounded-full bg-white dark:bg-white/10 shadow-sm">✓ الفصل 1 مجاني بالكامل</span>
+            <span class="px-3 py-1 rounded-full bg-white dark:bg-white/10 shadow-sm">✓ بقية الفصول (2–9) بـ 10 ريال فقط</span>
+            <span class="px-3 py-1 rounded-full bg-white dark:bg-white/10 shadow-sm">✓ 104 سؤال + مقالي + فاينل تجريبي</span>
+          </div>
+          <div class="pt-3">
+            <button onclick="openPaymentModal()" class="px-7 py-3.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-bold shadow-lg shadow-[#0071E3]/25 transition">
+              افتح النسخة الكاملة الآن — 10 ريال فقط
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- Chapter Sidebar + Mobile Bar ---
+    function renderChapterNav() {
+      const sidebar = document.getElementById('chapterSidebar');
+      const mobileBar = document.getElementById('chapterMobileBar');
+      if (!sidebar || !mobileBar) return;
+
+      sidebar.innerHTML = CHAPTERS.map(ch => {
+        const locked = IS_FREE_SAMPLE && ch.id > 1;
+        const isDone = (state.completedChapters || []).includes(ch.id);
+        const isActive = ch.id === activeChapterId;
+        return `
+          <button onclick="selectChapter(${ch.id})" class="w-full text-right px-3.5 py-3 rounded-2xl transition flex items-start justify-between gap-2 ${isActive ? 'bg-[#0071E3] text-white shadow-md shadow-[#0071E3]/20' : 'hover:bg-black/[0.04] dark:hover:bg-white/[0.06]'}">
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold ${isActive ? 'text-white/80' : 'text-[#6E6E73] dark:text-[#A1A1A6]'}">الفصل ${ch.id} ${ch.id === 1 && IS_FREE_SAMPLE ? '• مجاني' : ''}</div>
+              <div class="text-xs sm:text-sm font-bold truncate mt-0.5">${ch.title}</div>
+            </div>
+            <span class="text-xs shrink-0 mt-1">${locked ? '🔒' : (isDone ? '✓' : '')}</span>
+          </button>
+        `;
+      }).join('');
+
+      mobileBar.innerHTML = CHAPTERS.map(ch => {
+        const locked = IS_FREE_SAMPLE && ch.id > 1;
+        const isActive = ch.id === activeChapterId;
+        return `
+          <button onclick="selectChapter(${ch.id})" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition ${isActive ? 'bg-[#0071E3] text-white shadow-sm' : 'bg-white dark:bg-[#1C1C1E] border border-black/[0.08] dark:border-white/[0.1]'}">
+            ف${ch.id}: ${ch.title} ${locked ? '🔒' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectChapter(id) {
+      activeChapterId = id;
+      activeMindNodeIdx = 0;
+      activeChapterSubTab = 'map';
+      renderChapterNav();
+      renderChapterReader();
+    }
+
+    function setChapterSubTab(tab) {
+      activeChapterSubTab = tab;
+      renderChapterReader();
+    }
+
+    // --- Interactive SVG Mind Map ---
+    function buildMindMapSVG(ch) {
+      const nodes = ch.mindmap.nodes;
+      const cx = 360, cy = 175;
+      const positions = [
+        { x: 130, y: 58 },
+        { x: 590, y: 58 },
+        { x: 105, y: 175 },
+        { x: 615, y: 175 },
+        { x: 360, y: 298 }
+      ];
+      let lines = '';
+      let rects = '';
+      nodes.forEach((n, idx) => {
+        const pos = positions[idx % positions.length];
+        const active = idx === activeMindNodeIdx;
+        lines += `<line x1="${cx}" y1="${cy}" x2="${pos.x}" y2="${pos.y}" stroke="${n.color}" stroke-width="${active ? 3.5 : 2}" stroke-opacity="${active ? 0.95 : 0.35}" stroke-dasharray="${active ? 'none' : '5,4'}"/>`;
+        rects += `
+          <g class="mindmap-node" onclick="selectMindNode(${idx})">
+            <rect x="${pos.x - 102}" y="${pos.y - 24}" width="204" height="48" rx="14" fill="${active ? n.color : 'var(--mm-bg, #FFFFFF)'}" stroke="${n.color}" stroke-width="${active ? 2.5 : 1.5}" />
+            <text x="${pos.x}" y="${pos.y + 5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${active ? '#FFFFFF' : 'var(--mm-ink, #1D1D1F)'}">${n.title}</text>
+          </g>
+        `;
+      });
+      return `
+        <svg viewBox="0 0 720 345" class="w-full h-auto max-h-[340px]" style="--mm-bg: ${state.theme === 'dark' ? '#2C2C2E' : '#FFFFFF'}; --mm-ink: ${state.theme === 'dark' ? '#F5F5F7' : '#1D1D1F'};">
+          ${lines}
+          <g>
+            <rect x="${cx - 98}" y="${cy - 30}" width="196" height="60" rx="20" fill="#1D1D1F" />
+            <text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">${ch.mindmap.center}</text>
+          </g>
+          ${rects}
+        </svg>
+      `;
+    }
+
+    function selectMindNode(idx) {
+      activeMindNodeIdx = idx;
+      renderChapterReader();
+    }
+
+    function toggleChapterComplete(id) {
+      const list = state.completedChapters || [];
+      if (list.includes(id)) {
+        state.completedChapters = list.filter(x => x !== id);
+        showToast('تم إلغاء تحديد الفصل كمكتمل');
+      } else {
+        state.completedChapters = [...list, id];
+        showToast('أحسنت! تم تسجيل إتمام الفصل في مؤشر الجاهزية');
+      }
+      saveState();
+      updateReadiness();
+      renderChapterNav();
+      renderChapterReader();
+    }
+
+    // --- Render Active Chapter Reader (Clean 3-Subtab Architecture) ---
+    function renderChapterReader() {
+      const ch = CHAPTERS.find(c => c.id === activeChapterId) || CHAPTERS[0];
+      const reader = document.getElementById('chapterReader');
+      if (!reader) return;
+
+      if (IS_FREE_SAMPLE && ch.id > 1) {
+        reader.innerHTML = renderLockedCard(
+          `الفصل ${ch.id}: ${ch.title}`,
+          `الفصل الأول مفتوح لك مجاناً بالكامل، وبقية الفصول (من الفصل 2 إلى الفصل 9) متاحة في النسخة الكاملة بـ 10 ريال فقط مع الخرائط التفاعلية وبنك الـ 104 أسئلة والفاينل التجريبي.`
+        );
+        return;
+      }
+
+      const isDone = (state.completedChapters || []).includes(ch.id);
+      const selectedNode = ch.mindmap.nodes[activeMindNodeIdx] || ch.mindmap.nodes[0];
+      const chQuestionsCount = QUESTIONS.filter(q => q.ch === ch.id).length;
+
+      let subTabBody = '';
+
+      if (activeChapterSubTab === 'map') {
+        subTabBody = `
+          <div class="space-y-4 animate-fade-up">
+            <div class="flex flex-wrap gap-1.5">
+              ${ch.mindmap.nodes.map((n, idx) => `
+                <button onclick="selectMindNode(${idx})" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${idx === activeMindNodeIdx ? 'text-white shadow-sm' : 'bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#6E6E73] dark:text-[#A1A1A6]'}" style="${idx === activeMindNodeIdx ? 'background:' + n.color : ''}">${n.title}</button>
+              `).join('')}
+            </div>
+
+            <div class="bg-[#FBFBFD] dark:bg-[#111113] rounded-3xl p-3 sm:p-5 border border-black/[0.06] dark:border-white/[0.08]">
+              ${buildMindMapSVG(ch)}
+            </div>
+
+            <div class="rounded-3xl bg-[#F5F5F7]/70 dark:bg-[#242426] p-5 border-r-4 space-y-3" style="border-right-color: ${selectedNode.color}">
+              <div class="font-bold text-base" style="color: ${selectedNode.color}">${selectedNode.title}</div>
+              <ul class="space-y-2 text-sm text-[#1D1D1F] dark:text-[#E5E5EA] leading-7">
+                ${selectedNode.points.map(p => `<li class="flex items-start gap-2.5"><span class="font-bold">•</span><span>${p}</span></li>`).join('')}
+              </ul>
+              <div class="text-xs sm:text-sm font-medium bg-amber-500/10 text-amber-900 dark:text-amber-200 rounded-2xl px-4 py-3">
+                📌 <strong>ملاحظة للمذاكرة والاختبار:</strong> ${selectedNode.tip}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (activeChapterSubTab === 'lessons') {
+        subTabBody = `
+          <div class="space-y-5 animate-fade-up">
+            ${ch.lessons.map(lesson => {
+              const blocksHtml = lesson.blocks.map(b => {
+                if (b.type === 'concept') {
+                  return `
+                    <div class="rounded-2xl bg-[#F5F5F7]/80 dark:bg-[#2C2C2E]/70 p-4 sm:p-5 space-y-1.5">
+                      <h5 class="font-bold text-sm text-[#1D1D1F] dark:text-white">${b.heading}</h5>
+                      <p class="text-sm text-[#3A3A3C] dark:text-[#D1D1D6] leading-7">${b.text}</p>
+                    </div>
+                  `;
+                }
+                if (b.type === 'list') {
+                  return `
+                    <div class="space-y-2">
+                      <h5 class="font-bold text-sm text-[#1D1D1F] dark:text-white">${b.heading}</h5>
+                      <ul class="space-y-2">
+                        ${b.items.map(it => `<li class="flex items-start gap-2.5 text-sm text-[#3A3A3C] dark:text-[#D1D1D6] leading-7"><span class="w-1.5 h-1.5 rounded-full bg-[#0071E3] mt-2.5 shrink-0"></span><span>${it}</span></li>`).join('')}
+                      </ul>
+                    </div>
+                  `;
+                }
+                if (b.type === 'compare') {
+                  return `
+                    <div class="overflow-x-auto rounded-2xl border border-black/[0.07] dark:border-white/[0.1]">
+                      <table class="w-full text-right text-xs sm:text-sm border-collapse">
+                        <thead>
+                          <tr class="bg-[#F5F5F7] dark:bg-[#2C2C2E]">
+                            ${b.headers.map(h => `<th class="p-3 font-bold border-b border-black/[0.06] dark:border-white/[0.08]">${h}</th>`).join('')}
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-black/[0.05] dark:divide-white/[0.06]">
+                          ${b.rows.map(r => `<tr class="hover:bg-black/[0.015] dark:hover:bg-white/[0.02]">${r.map((cell, ci) => `<td class="p-3 leading-6 ${ci === 0 ? 'font-semibold text-[#1D1D1F] dark:text-white' : 'text-[#3A3A3C] dark:text-[#D1D1D6]'}">${cell}</td>`).join('')}</tr>`).join('')}
+                        </tbody>
+                      </table>
+                    </div>
+                  `;
+                }
+                if (b.type === 'trap') {
+                  return `
+                    <div class="rounded-2xl border border-amber-500/30 bg-amber-500/[0.08] p-4 flex items-start gap-3">
+                      <span class="text-lg shrink-0">⚠️</span>
+                      <p class="text-xs sm:text-sm font-medium text-amber-900 dark:text-amber-200 leading-6">${b.text}</p>
+                    </div>
+                  `;
+                }
+                if (b.type === 'example') {
+                  return `
+                    <div class="rounded-2xl border border-[#0071E3]/25 bg-[#0071E3]/[0.05] p-4 sm:p-5 space-y-1">
+                      <div class="text-xs font-bold text-[#0071E3] dark:text-[#2997FF]">💡 ${b.heading}</div>
+                      <p class="text-sm text-[#1D1D1F] dark:text-[#E5E5EA] leading-7">${b.text}</p>
+                    </div>
+                  `;
+                }
+                return '';
+              }).join('');
+
+              return `
+                <div class="border border-black/[0.06] dark:border-white/[0.08] rounded-3xl p-5 sm:p-6 space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-base sm:text-lg font-bold">${lesson.title}</h4>
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#0071E3]/10 text-[#0071E3] dark:text-[#2997FF]">${lesson.badge}</span>
+                  </div>
+                  <div class="space-y-4">${blocksHtml}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        subTabBody = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 animate-fade-up">
+            <div class="rounded-3xl bg-[#F5F5F7] dark:bg-[#2C2C2E] p-6 space-y-3">
+              <div class="text-2xl">🎯</div>
+              <h4 class="text-base font-bold">أسئلة الصح والخطأ والاختيارات للفصل ${ch.id}</h4>
+              <p class="text-xs sm:text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">يحتوي هذا الفصل على <strong>${chQuestionsCount} سؤالاً</strong> محلولاً مع التعليل الفوري.</p>
+              <button onclick="jumpToBank(${ch.id})" class="px-5 py-2.5 rounded-full bg-[#0071E3] text-white text-xs font-bold hover:opacity-90">ابدأ حل أسئلة الفصل ${ch.id} ←</button>
+            </div>
+            <div class="rounded-3xl bg-[#F5F5F7] dark:bg-[#2C2C2E] p-6 space-y-3">
+              <div class="text-2xl">✍️</div>
+              <h4 class="text-base font-bold">الأسئلة المقالية النموذجية للفصل ${ch.id}</h4>
+              <p class="text-xs sm:text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">يضم <strong>${ch.essays.length} أسئلة مقالية</strong> متوقعة مع الكلمات المفتاحية للتصحيح.</p>
+              <button onclick="jumpToEssays(${ch.id})" class="px-5 py-2.5 rounded-full bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] text-xs font-bold hover:opacity-90">تدرّب على مقالي الفصل ${ch.id} ←</button>
+            </div>
+          </div>
+        `;
+      }
+
+      reader.innerHTML = `
+        <!-- Chapter Header -->
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-black/[0.06] dark:border-white/[0.08]">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#0071E3] dark:text-[#2997FF]">
+              <span>${ch.part}</span>
+              <span>•</span>
+              <span>${ch.pages}</span>
+              <span>•</span>
+              <span>الوقت المقترح: ${ch.est_minutes} د</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold">الفصل ${ch.id}: ${ch.title}</h3>
+            <p class="text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">${ch.summary}</p>
+          </div>
+          <button onclick="toggleChapterComplete(${ch.id})" class="shrink-0 px-4 py-2.5 rounded-full text-xs font-bold transition ${isDone ? 'bg-emerald-600 text-white' : 'bg-[#F5F5F7] dark:bg-[#2C2C2E] hover:bg-black/10'}">
+            ${isDone ? '✓ تم إتمام الفصل' : 'تحديد كمكتمل'}
+          </button>
+        </div>
+
+        <!-- Clean 3-Subtab Switcher -->
+        <div class="flex flex-wrap items-center gap-2 bg-[#F5F5F7] dark:bg-[#2C2C2E] p-1.5 rounded-2xl">
+          <button onclick="setChapterSubTab('map')" class="flex-1 min-w-[130px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition ${activeChapterSubTab === 'map' ? 'subtab-active' : 'text-[#6E6E73] dark:text-[#A1A1A6]'}">🗺️ الخريطة الذهنية</button>
+          <button onclick="setChapterSubTab('lessons')" class="flex-1 min-w-[130px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition ${activeChapterSubTab === 'lessons' ? 'subtab-active' : 'text-[#6E6E73] dark:text-[#A1A1A6]'}">📖 الشرح الجامعي (${ch.lessons.length})</button>
+          <button onclick="setChapterSubTab('practice')" class="flex-1 min-w-[130px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition ${activeChapterSubTab === 'practice' ? 'subtab-active' : 'text-[#6E6E73] dark:text-[#A1A1A6]'}">🎯 أسئلة ومقالي الفصل</button>
+        </div>
+
+        <!-- Active Subtab Body -->
+        <div>${subTabBody}</div>
+
+        <!-- Bottom Chapter Pager -->
+        <div class="flex items-center justify-between gap-3 pt-5 border-t border-black/[0.06] dark:border-white/[0.08]">
+          ${ch.id > 1 ? `<button onclick="selectChapter(${ch.id - 1})" class="px-4 py-2 rounded-full bg-[#F5F5F7] dark:bg-[#2C2C2E] text-xs font-bold">→ الفصل ${ch.id - 1}</button>` : '<div></div>'}
+          ${ch.id < CHAPTERS.length ? `<button onclick="selectChapter(${ch.id + 1})" class="px-5 py-2.5 rounded-full bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] text-xs font-bold">الفصل التالي (${ch.id + 1}) ←</button>` : '<div></div>'}
+        </div>
+      `;
+    }
+
+    function jumpToBank(chId) {
+      document.getElementById('bankChapterFilter').value = String(chId);
+      setView('bank');
+    }
+
+    function jumpToEssays(chId) {
+      document.getElementById('essayChapterFilter').value = String(chId);
+      setView('essays');
+    }
+
+    // --- Essay Simulator ---
+    function populateFilters() {
+      const eSel = document.getElementById('essayChapterFilter');
+      const bSel = document.getElementById('bankChapterFilter');
+      CHAPTERS.forEach(c => {
+        const label = `الفصل ${c.id}: ${c.title}` + (IS_FREE_SAMPLE && c.id > 1 ? ' 🔒' : '');
+        eSel.innerHTML += `<option value="${c.id}">${label}</option>`;
+        bSel.innerHTML += `<option value="${c.id}">${label}</option>`;
+      });
+    }
+
+    function toggleEssayMastered(key) {
+      const arr = state.masteredEssays || [];
+      if (arr.includes(key)) {
+        state.masteredEssays = arr.filter(x => x !== key);
+      } else {
+        state.masteredEssays = [...arr, key];
+        showToast('تم تسجيل إتقان السؤال المقالي');
+      }
+      saveState();
+      updateReadiness();
+      renderEssays();
+    }
+
+    function renderEssays() {
+      const filter = document.getElementById('essayChapterFilter').value;
+      const container = document.getElementById('essayContainer');
+
+      if (IS_FREE_SAMPLE && filter !== 'all' && Number(filter) > 1) {
+        container.innerHTML = renderLockedCard('الأسئلة المقالية لهذا الفصل متاحة في النسخة الكاملة', 'الفصل الأول مجاني بالكامل، وافتح جميع الأسئلة المقالية للفصول 2–9 مع الكلمات المفتاحية بـ 10 ريال فقط.');
+        return;
+      }
+
+      const list = [];
+      CHAPTERS.forEach(ch => {
+        if (filter !== 'all' && ch.id !== Number(filter)) return;
+        if (IS_FREE_SAMPLE && ch.id > 1) return;
+        ch.essays.forEach((es, idx) => list.push({ ch, es, key: `${ch.id}_${idx}` }));
+      });
+
+      let html = list.map(({ ch, es, key }, i) => {
+        const mastered = (state.masteredEssays || []).includes(key);
+        return `
+          <div class="apple-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#0071E3]/10 text-[#0071E3] dark:text-[#2997FF]">الفصل ${ch.id}: ${ch.title}</span>
+              <button onclick="toggleEssayMastered('${key}')" class="px-3 py-1 rounded-full text-[11px] font-bold transition ${mastered ? 'bg-emerald-600 text-white' : 'bg-[#F5F5F7] dark:bg-[#2C2C2E]'}">
+                ${mastered ? '✓ أتقنت هذا السؤال' : 'تحديد كمتقن'}
+              </button>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold leading-7">${i + 1}. ${es.q}</h3>
+            <textarea rows="3" placeholder="اكتب مسودة إجابتك هنا لتختبر استدعاءك للمعلومات قبل كشف الإجابة النموذجية..." class="w-full rounded-2xl p-3.5 text-sm bg-[#F5F5F7] dark:bg-[#2C2C2E] border border-black/[0.06] dark:border-white/[0.08] focus:outline-none focus:ring-2 focus:ring-[#0071E3]"></textarea>
+            <div>
+              <button onclick="document.getElementById('es_ans_${key}').classList.toggle('hidden')" class="px-4 py-2 rounded-full bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] text-xs font-bold hover:opacity-90 transition">
+                كشف / إخفاء الإجابة النموذجية والكلمات المفتاحية
+              </button>
+            </div>
+            <div id="es_ans_${key}" class="hidden space-y-3 pt-2 border-t border-black/[0.06] dark:border-white/[0.08]">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-bold text-[#6E6E73] dark:text-[#A1A1A6]">كلمات مفتاحية للتصحيح:</span>
+                ${es.keywords.map(k => `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">${k}</span>`).join('')}
+              </div>
+              <div class="rounded-2xl bg-[#F5F5F7] dark:bg-[#2C2C2E] p-4 text-sm leading-7 whitespace-pre-line text-[#1D1D1F] dark:text-[#E5E5EA]">${es.answer}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (IS_FREE_SAMPLE) {
+        html += renderLockedCard('بقية الأسئلة المقالية (الفصول 2 – 9)', 'الفصل الأول مجاني بالكامل — افتح جميع الأسئلة المقالية النموذجية لبقية الفصول بـ 10 ريال فقط.');
+      }
+      container.innerHTML = html;
+    }
+
+    // --- Question Bank ---
+    function answerBankQuestion(qId, optIdx) {
+      state.quizAnswers = state.quizAnswers || {};
+      state.quizAnswers[qId] = optIdx;
+      saveState();
+      updateReadiness();
+      renderBank();
+    }
+
+    function renderBank() {
+      const chF = document.getElementById('bankChapterFilter').value;
+      const typeF = document.getElementById('bankTypeFilter').value;
+      const container = document.getElementById('bankContainer');
+      const scoreBar = document.getElementById('bankScoreBar');
+
+      if (IS_FREE_SAMPLE && chF !== 'all' && Number(chF) > 1) {
+        scoreBar.innerHTML = '<span>محتوى النسخة الكاملة</span>';
+        container.innerHTML = renderLockedCard('بنك أسئلة هذا الفصل متاح في النسخة الكاملة', 'الفصل الأول مجاني بالكامل، وافتح كامل بنك الـ 104 أسئلة مع التعليل الأكاديمي بـ 10 ريال فقط.');
+        return;
+      }
+
+      const filtered = QUESTIONS.filter(q => {
+        if (IS_FREE_SAMPLE && q.ch > 1) return false;
+        if (chF !== 'all' && q.ch !== Number(chF)) return false;
+        if (typeF !== 'all' && q.type !== typeF) return false;
+        return true;
+      });
+
+      const answered = filtered.filter(q => state.quizAnswers && state.quizAnswers[q.id] !== undefined);
+      const correct = answered.filter(q => state.quizAnswers[q.id] === q.ans);
+
+      scoreBar.innerHTML = `
+        <div class="flex flex-wrap items-center gap-4">
+          <span>المعروض: <strong class="num">${filtered.length}</strong> سؤال</span>
+          <span>تم الحل: <strong class="num text-[#0071E3] dark:text-[#2997FF]">${answered.length}</strong></span>
+          <span>إجابات صحيحة: <strong class="num text-emerald-600 dark:text-emerald-400">${correct.length}</strong></span>
+          <span>نسبة الدقة: <strong class="num">${answered.length ? Math.round((correct.length / answered.length) * 100) : 0}%</strong></span>
+        </div>
+        ${IS_FREE_SAMPLE ? '<button onclick="openPaymentModal()" class="text-[#0071E3] dark:text-[#2997FF] font-bold underline">فتح باقي الـ 89 سؤالاً (10 ريال فقط)</button>' : ''}
+      `;
+
+      let html = filtered.map((q, idx) => {
+        const chosen = state.quizAnswers ? state.quizAnswers[q.id] : undefined;
+        const isAnswered = chosen !== undefined;
+        return `
+          <div class="apple-card rounded-3xl p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#6E6E73] dark:text-[#A1A1A6]">الفصل ${q.ch} • ${q.type === 'tf' ? 'صح وخطأ' : 'اختيار من متعدد'}</span>
+              <span class="num text-[#6E6E73] dark:text-[#A1A1A6]">#${idx + 1}</span>
+            </div>
+            <p class="text-sm sm:text-base font-bold leading-7">${q.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${q.options.map((opt, oi) => {
+                let cls = 'bg-[#F5F5F7] dark:bg-[#2C2C2E] border-transparent hover:border-[#0071E3]/40';
+                if (isAnswered) {
+                  if (oi === q.ans) cls = 'bg-emerald-500/15 border-emerald-500 text-emerald-800 dark:text-emerald-200 font-bold';
+                  else if (oi === chosen) cls = 'bg-red-500/15 border-red-500 text-red-800 dark:text-red-200';
+                  else cls = 'bg-[#F5F5F7]/60 dark:bg-[#2C2C2E]/50 opacity-60 border-transparent';
+                }
+                return `<button onclick="answerBankQuestion(${q.id}, ${oi})" class="text-right px-4 py-3 rounded-2xl border text-xs sm:text-sm transition ${cls}">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${isAnswered ? `
+              <div class="rounded-2xl p-3.5 text-xs sm:text-sm leading-6 ${chosen === q.ans ? 'bg-emerald-500/10 text-emerald-900 dark:text-emerald-200' : 'bg-red-500/10 text-red-900 dark:text-red-200'}">
+                <strong>${chosen === q.ans ? '✓ إجابة صحيحة:' : '✕ إجابة خاطئة:'}</strong> ${q.why}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      if (IS_FREE_SAMPLE) {
+        html += renderLockedCard('89 سؤالاً إضافياً للفصول 2 – 9', 'الفصل الأول مجاني بالكامل — افتح بقية أسئلة المقرر مع التعليل الأكاديمي بـ 10 ريال فقط.');
+      }
+      container.innerHTML = html;
+    }
+
+    // --- Exam Traps ---
+    function renderTraps() {
+      const container = document.getElementById('trapsContainer');
+      const visible = IS_FREE_SAMPLE ? TRAPS.filter(t => t.ch === 1) : TRAPS;
+      let html = visible.map(t => `
+        <div class="apple-card rounded-3xl p-5 sm:p-6 space-y-3 border-t-4 border-t-amber-500">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-800 dark:text-amber-300">الفصل ${t.ch}</span>
+            <span class="text-xs font-semibold text-red-600 dark:text-red-400">رادار الفخاخ</span>
+          </div>
+          <h3 class="text-base font-bold">${t.title}</h3>
+          <div class="text-xs sm:text-sm rounded-2xl bg-red-500/[0.07] text-red-900 dark:text-red-200 p-3 leading-6">
+            <strong>الفخ الشائع:</strong> ${t.trap}
+          </div>
+          <div class="text-xs sm:text-sm rounded-2xl bg-emerald-500/[0.08] text-emerald-900 dark:text-emerald-200 p-3 leading-6">
+            <strong>الحقيقة العلمية:</strong> ${t.truth}
+          </div>
+        </div>
+      `).join('');
+
+      if (IS_FREE_SAMPLE) {
+        html += `<div class="md:col-span-2">${renderLockedCard('9 فخاخ قاتلة وتنبيهات أخطاء الكتاب (الفصول 2 – 9)', 'الفصل الأول مجاني بالكامل — افتح كامل رادار الفخاخ للفصول التسعة بـ 10 ريال فقط.')}</div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    // --- Timed Mock Final Exam ---
+    let mockQuestions = [];
+    let mockAnswers = {};
+    let mockSeconds = 1800;
+    let mockTimer = null;
+
+    function renderMockHome() {
+      const box = document.getElementById('mockContainer');
+      if (IS_FREE_SAMPLE) {
+        box.innerHTML = renderLockedCard('الاختبار التجريبي المحاكي للفاينل (20 سؤالاً بوقت محدد)', 'اختبر جاهزيتك الحقيقية قبل دخول القاعة مع مؤقت 30 دقيقة وتشخيص آلي لنقاط ضعفك في كل فصل — متاح مع بقية الفصول بـ 10 ريال فقط.');
+        return;
+      }
+      clearInterval(mockTimer);
+      box.innerHTML = `
+        <div class="text-center max-w-xl mx-auto py-4 space-y-5">
+          <div class="w-16 h-16 mx-auto rounded-3xl bg-[#0071E3]/10 text-[#0071E3] dark:text-[#2997FF] flex items-center justify-center text-3xl">🎓</div>
+          <h3 class="text-2xl font-bold">محاكاة الاختبار النهائي الكامل</h3>
+          <p class="text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">
+            سيتم اختيار <strong>20 سؤالاً عشوائياً</strong> موزعة على الفصول التسعة (صح وخطأ + اختيار من متعدد) بمدة <strong>30 دقيقة</strong>، مع تشخيص دقيق لنقاط ضعفك حسب كل فصل.
+          </p>
+          <button onclick="startMockExam()" class="px-8 py-3.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-bold shadow-lg shadow-[#0071E3]/25 transition">
+            ابدأ الاختبار التجريبي الآن
+          </button>
+        </div>
+      `;
+    }
+
+    function startMockExam() {
+      const shuffled = [...QUESTIONS].sort(() => Math.random() - 0.5);
+      mockQuestions = shuffled.slice(0, 20);
+      mockAnswers = {};
+      mockSeconds = 1800;
+      clearInterval(mockTimer);
+      mockTimer = setInterval(() => {
+        mockSeconds--;
+        const el = document.getElementById('mockClock');
+        if (el) {
+          const m = Math.floor(Math.max(0, mockSeconds) / 60);
+          const s = Math.max(0, mockSeconds) % 60;
+          el.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        }
+        if (mockSeconds <= 0) submitMockExam();
+      }, 1000);
+      renderMockActive();
+    }
+
+    function selectMockOpt(idx, oi) {
+      mockAnswers[idx] = oi;
+      renderMockActive();
+    }
+
+    function renderMockActive() {
+      const box = document.getElementById('mockContainer');
+      const m = Math.floor(mockSeconds / 60), s = mockSeconds % 60;
+      const answeredCount = Object.keys(mockAnswers).length;
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-black/[0.06] dark:border-white/[0.08]">
+          <div class="text-sm font-bold">تم حل <span class="num text-[#0071E3]">${answeredCount}</span> من 20 سؤالاً</div>
+          <div class="flex items-center gap-3">
+            <span class="px-3.5 py-1.5 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 num text-sm font-bold">⏱ <span id="mockClock">${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}</span></span>
+            <button onclick="submitMockExam()" class="px-5 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold hover:opacity-90">تسليم الاختبار</button>
+          </div>
+        </div>
+        <div class="space-y-5">
+          ${mockQuestions.map((q, idx) => `
+            <div class="rounded-2xl bg-[#F5F5F7]/70 dark:bg-[#2C2C2E]/60 p-4 sm:p-5 space-y-3">
+              <div class="text-xs font-bold text-[#6E6E73] dark:text-[#A1A1A6]">سؤال ${idx + 1} • الفصل ${q.ch}</div>
+              <p class="text-sm sm:text-base font-bold">${q.q}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${q.options.map((opt, oi) => `
+                  <button onclick="selectMockOpt(${idx}, ${oi})" class="text-right px-4 py-2.5 rounded-xl border text-xs sm:text-sm transition ${mockAnswers[idx] === oi ? 'bg-[#0071E3] text-white border-[#0071E3] font-bold' : 'bg-white dark:bg-[#1C1C1E] border-black/10 dark:border-white/10'}">${opt}</button>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="mt-6 text-center">
+          <button onclick="submitMockExam()" class="px-8 py-3.5 rounded-full bg-[#0071E3] text-white text-sm font-bold shadow-lg">اعتماد الإجابات وعرض التشخيص</button>
+        </div>
+      `;
+    }
+
+    function submitMockExam() {
+      clearInterval(mockTimer);
+      let correct = 0;
+      const chStats = {};
+      mockQuestions.forEach((q, idx) => {
+        chStats[q.ch] = chStats[q.ch] || { total: 0, ok: 0 };
+        chStats[q.ch].total++;
+        if (mockAnswers[idx] === q.ans) {
+          correct++;
+          chStats[q.ch].ok++;
+        }
+      });
+      const pct = Math.round((correct / mockQuestions.length) * 100);
+      const box = document.getElementById('mockContainer');
+      box.innerHTML = `
+        <div class="space-y-6">
+          <div class="text-center space-y-2 pb-5 border-b border-black/[0.06] dark:border-white/[0.08]">
+            <div class="text-4xl sm:text-5xl font-bold num ${pct >= 80 ? 'text-emerald-600' : (pct >= 60 ? 'text-amber-500' : 'text-red-600')}">${pct}%</div>
+            <p class="text-base font-bold">نتيجتك: ${correct} من ${mockQuestions.length} إجابة صحيحة</p>
+            <p class="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">${pct >= 85 ? 'جاهزية ممتازة للفاينل! راجع الفخاخ السريعة فقط.' : 'راجع الفصول ذات النسبة المنخفضة أدناه ثم أعد المحاكاة.'}</p>
+            <button onclick="startMockExam()" class="mt-2 px-6 py-2.5 rounded-full bg-[#0071E3] text-white text-xs font-bold">إعادة الاختبار بأسئلة جديدة</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            ${Object.keys(chStats).sort((a,b)=>a-b).map(c => {
+              const st = chStats[c];
+              const cp = Math.round((st.ok / st.total) * 100);
+              return `<div class="rounded-2xl bg-[#F5F5F7] dark:bg-[#2C2C2E] p-3.5 text-center"><div class="text-xs font-bold">الفصل ${c}</div><div class="num text-lg font-bold mt-1 ${cp >= 75 ? 'text-emerald-600' : 'text-red-500'}">${st.ok}/${st.total} (${cp}%)</div></div>`;
+            }).join('')}
+          </div>
+          <div class="space-y-3">
+            <h4 class="font-bold text-sm">مراجعة الإجابات والتعليل:</h4>
+            ${mockQuestions.map((q, idx) => {
+              const ok = mockAnswers[idx] === q.ans;
+              return `
+                <div class="rounded-2xl p-4 border ${ok ? 'border-emerald-500/30 bg-emerald-500/[0.05]' : 'border-red-500/30 bg-red-500/[0.05]'} text-xs sm:text-sm space-y-1">
+                  <div class="font-bold">${ok ? '✓' : '✕'} ${idx + 1}. ${q.q}</div>
+                  <div>الإجابة الصحيحة: <strong>${q.options[q.ans]}</strong></div>
+                  <div class="text-[#6E6E73] dark:text-[#A1A1A6]">${q.why}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 15-Minute Rescue Plan ---
+    function renderRescue() {
+      const container = document.getElementById('rescueContainer');
+      if (IS_FREE_SAMPLE) {
+        container.innerHTML = `<div class="md:col-span-2">${renderLockedCard('خطة الإنقاذ السريعة (15 دقيقة ليلة الاختبار)', 'ملخص تكتيكي مضغوط لجميع الفصول التسعة مقسّم بالدقائق للمراجعة الأخيرة قبل دخول القاعة — متاح مع بقية الفصول بـ 10 ريال فقط.')}</div>`;
+        return;
+      }
+      container.innerHTML = RESCUE_PLAN.map(step => `
+        <div class="apple-card rounded-3xl p-5 sm:p-6 space-y-3">
+          <div class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-[#0071E3]/10 text-[#0071E3] dark:text-[#2997FF]">${step.minute}</div>
+          <h3 class="text-base sm:text-lg font-bold">${step.title}</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-[#3A3A3C] dark:text-[#D1D1D6] leading-6">
+            ${step.items.map(it => `<li class="flex items-start gap-2"><span class="text-[#0071E3] font-bold">•</span><span>${it}</span></li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    
+    function openPaymentModal() {}
+    function openCharterModal() {
+      const m = document.getElementById('charterModal');
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function acceptCharter() {
+      state.charterAccepted = true;
+      saveState();
+      const m = document.getElementById('charterModal');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+      showToast('تم توثيق إقرارك بميثاق الأمانة العلمية — بالتوفيق في اختبارك');
+    }
+
+
+    // --- Initialization ---
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      populateFilters();
+      updateReadiness();
+      updateCountdown();
+      renderPomo();
+      setInterval(updateCountdown, 1000);
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.addEventListener('click', () => setView(btn.dataset.nav));
+      });
+      setView('home');
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+        if (activeView === 'chapters') renderChapterReader();
+      });
+
+      document.getElementById('heroStartBtn').addEventListener('click', () => {
+        setView('chapters');
+        selectChapter(1);
+      });
+
+      document.getElementById('editExamDateBtn').addEventListener('click', () => {
+        const ed = document.getElementById('examDateEditor');
+        const inp = document.getElementById('examDateInput');
+        inp.value = state.examDate || DEFAULT_EXAM_ISO;
+        ed.classList.toggle('hidden');
+      });
+
+      document.getElementById('saveExamDateBtn').addEventListener('click', () => {
+        const val = document.getElementById('examDateInput').value;
+        if (val) {
+          state.examDate = val;
+          saveState();
+          updateCountdown();
+          document.getElementById('examDateEditor').classList.add('hidden');
+          showToast('تم تحديث موعد اختبارك وحفظه بنجاح');
+        }
+      });
+
+      document.getElementById('pomoToggleBtn').addEventListener('click', togglePomo);
+      document.getElementById('pomoHeaderBtn').addEventListener('click', togglePomo);
+      document.getElementById('pomoResetBtn').addEventListener('click', resetPomo);
+
+      document.querySelectorAll('.pomo-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pomoPresetMin = Number(btn.dataset.pomoPreset);
+          pomoBreakMin = pomoPresetMin === 50 ? 10 : 5;
+          document.querySelectorAll('.pomo-preset').forEach(b => {
+            b.classList.remove('bg-white', 'dark:bg-[#1C1C1E]', 'shadow-sm');
+            b.classList.add('text-[#6E6E73]', 'dark:text-[#A1A1A6]');
+          });
+          btn.classList.add('bg-white', 'dark:bg-[#1C1C1E]', 'shadow-sm');
+          btn.classList.remove('text-[#6E6E73]', 'dark:text-[#A1A1A6]');
+          resetPomo();
+        });
+      });
+
+      document.getElementById('essayChapterFilter').addEventListener('change', renderEssays);
+      document.getElementById('bankChapterFilter').addEventListener('change', renderBank);
+      document.getElementById('bankTypeFilter').addEventListener('change', renderBank);
+      document.getElementById('resetBankBtn').addEventListener('click', () => {
+        state.quizAnswers = {};
+        saveState();
+        updateReadiness();
+        renderBank();
+        showToast('تم تصفير إجابات بنك الأسئلة');
+      });
+
+      if (!state.charterAccepted) { openCharterModal(); }
+    });
+  </script>
+</body>
+</html>
